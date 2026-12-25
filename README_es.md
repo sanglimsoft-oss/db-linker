@@ -18,7 +18,7 @@
 
 DB Linker es una aplicación móvil Flutter que se conecta directamente a bases de datos externas como **Supabase** y **Pinecone** desde tu dispositivo. Sin servidor backend, sin inicio de sesión, sin recopilación de datos — solo tus credenciales de base de datos almacenadas de forma segura en tu teléfono.
 
-Piensa en ello como un **cliente de base de datos portátil** con funciones de IA integradas.
+Piensa en ello como un **cliente de base de datos portátil**.
 
 ---
 
@@ -122,7 +122,7 @@ flutter run
 - Las claves API se almacenan en almacenamiento cifrado a nivel del SO vía **flutter_secure_storage**
   - iOS: Keychain
   - Android: EncryptedSharedPreferences
-- Solo información no sensible (URLs de conexión) se almacena en texto plano en Hive
+- Las conexiones guardadas y el historial del shell se cifran en el dispositivo
 - Toda la comunicación externa usa HTTPS
 - Sin analíticas, sin telemetría, sin recopilación de datos
 

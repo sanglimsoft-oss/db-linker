@@ -18,7 +18,7 @@
 
 DB Linker 是一款 Flutter 移动应用，可以从您的设备直接连接到 **Supabase** 和 **Pinecone** 等外部数据库。无需后端服务器、无需登录、无数据收集 — 您的数据库凭据安全存储在手机本地。
 
-可以把它想象成一个**便携式数据库客户端**，内置了 AI 功能。
+可以把它想象成一个**便携式数据库客户端**。
 
 ---
 
@@ -122,7 +122,7 @@ flutter run
 - API 密钥通过 **flutter_secure_storage** 保存在操作系统级加密存储中
   - iOS: Keychain
   - Android: EncryptedSharedPreferences
-- 仅非敏感信息（连接 URL）以明文存储在 Hive 中
+- 已保存的连接和 Shell 历史记录在设备上加密存储
 - 所有外部通信均使用 HTTPS
 - 无分析、无遥测、无数据收集
 
