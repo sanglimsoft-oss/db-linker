@@ -69,17 +69,6 @@ void main() {
     });
   });
 
-  group('LlmProviderType', () {
-    test('provider type serialization', () {
-      const raw = 'anthropic';
-      final isAnthropic = raw == 'anthropic';
-      expect(isAnthropic, isTrue);
-
-      const raw2 = 'openai';
-      expect(raw2 == 'anthropic', isFalse);
-    });
-  });
-
   group('SQL tokenizer', () {
     test('identifies SQL keywords', () {
       const keywords = {

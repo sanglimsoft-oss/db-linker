@@ -41,9 +41,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final locale = ref.watch(localeProvider);
     final themeMode = ref.watch(themeProvider);
     final hasEmbeddingKey = (ref.watch(embeddingKeyProvider) ?? '').isNotEmpty;
-    final hasLlmKey =
-        (ref.watch(llmKeyProvider) ?? '').isNotEmpty ||
-        (ref.watch(anthropicKeyProvider) ?? '').isNotEmpty;
 
     return Scaffold(
       appBar: AppBar(title: Text(tr('settings'))),
@@ -89,22 +86,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               context,
               MaterialPageRoute(
                 builder: (_) =>
-                    const ApiSetupScreen(type: ApiSetupType.embedding),
-              ),
-            ),
-          ),
-
-          ListTile(
-            leading: const Icon(Icons.chat),
-            title: Text(tr('llm_api_setup')),
-            subtitle: Text(
-              hasLlmKey ? tr('configured') : tr('not_set_optional'),
-            ),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => const ApiSetupScreen(type: ApiSetupType.llm),
+                    const ApiSetupScreen(),
               ),
             ),
           ),

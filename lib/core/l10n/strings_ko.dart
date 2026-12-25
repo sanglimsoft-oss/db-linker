@@ -162,7 +162,6 @@ const koStrings = {
   'not_set_optional': '미설정 (선택)',
   'api_settings': 'API 설정',
   'embedding_api_setup': '임베딩 API 설정',
-  'llm_api_setup': 'LLM API 설정',
   'terms_disclaimer': '이용약관 및 면책조항',
   'terms_no_collection_title': '데이터 수집 없음',
   'terms_no_collection_body': '개발사는 어떤 데이터도 수집하지 않습니다. 데이터는 사용자가 연결한 서비스(데이터베이스, 설정한 AI 제공자)로만 전송됩니다.',
@@ -173,9 +172,6 @@ const koStrings = {
   'terms_security_body':
       'API 키는 OS 수준의 암호화 저장소(iOS Keychain / Android EncryptedSharedPreferences)를 사용하여 저장됩니다. 그러나 어떤 시스템도 100% 안전하지는 않습니다.',
 
-  // Chat
-  'chat': '채팅',
-  'chat_with_db': 'DB와 채팅',
   'run': '실행',
   'run_func_confirm': '"{name}" 실행하시겠습니까?',
   'no_params_dot': '파라미터가 없습니다.',
@@ -205,18 +201,17 @@ const koStrings = {
   'terms_external_api_title': '외부 API 통신',
   'terms_external_api_desc':
       'OpenAI, Supabase, Pinecone 등 외부 서비스 이용 시 해당 서비스의 이용약관과 요금이 적용됩니다.',
-  'terms_ai_data_title': 'AI 채팅 시 데이터 전송',
-  'terms_ai_data_desc': 'AI 채팅을 쓰면 질문, 대화 이력, 테이블·컬럼 이름, Pinecone 검색 결과의 메타데이터가 설정한 AI 제공자에게 전송됩니다.',
-    'ai_consent_title': 'AI 제공자에게 데이터를 보낼까요?',
-    'ai_consent_body': '질문, 대화 이력, 테이블·컬럼 이름, Pinecone 사용 시 검색 결과의 메타데이터가 직접 입력한 API 키·주소의 AI 제공자에게 전송됩니다. 개인정보나 민감한 정보는 넣지 마세요.',
+  'terms_ai_data_title': 'AI 로 보내는 데이터',
+  'terms_ai_data_desc': 'Pinecone 글자 검색을 쓰면 검색어가 설정한 임베딩 API 로 전송됩니다.',
+    'ai_consent_title': '검색어를 AI 제공자에게 보낼까요?',
+    'ai_consent_body': '검색하는 글이 직접 입력한 키·주소의 임베딩 API 로 전송됩니다. 개인정보나 민감한 정보는 넣지 마세요.',
     'ai_consent_agree': '동의',
-    'report_answer': '이 답변 신고',
     'privacy_policy': '개인정보 처리방침',
   'terms_disclaimer_title': '면책 조항',
   'terms_disclaimer_desc':
       '본 앱을 통한 데이터베이스 조회·수정·삭제 등 모든 작업의 결과에 대한 책임은 사용자에게 있습니다.',
   'terms_privacy_title': '개인정보',
-  'terms_privacy_desc': '개발사는 개인정보를 수집하지 않습니다. AI 채팅을 쓰면 질문과 관련 데이터가 설정한 AI 제공자에게 전송됩니다.',
+  'terms_privacy_desc': '개발사는 개인정보를 수집하지 않습니다. Pinecone 글자 검색을 쓰면 검색어가 설정한 임베딩 API 로 전송됩니다.',
   'terms_agree': '위 내용을 확인하였으며 동의합니다',
 
   // Setup pages
@@ -226,8 +221,6 @@ const koStrings = {
   'custom_api': '직접 입력',
   'model': '모델',
   'optional_skip_note': '선택사항입니다. 건너뛰어도 앱을 사용할 수 있습니다.',
-  'llm_setup_title': 'LLM API 설정 (챗봇)',
-  'llm_setup_desc': 'DB 챗봇 기능에 사용됩니다.\n나중에 설정에서 변경할 수 있습니다.',
 
   // Shell
   'shell': '셸',
@@ -260,18 +253,8 @@ const koStrings = {
   'checking': '확인 중...',
   'check_connection': '연결 확인',
 
-  // LLM provider
-  'llm_provider': 'LLM 제공자',
-  'anthropic': 'Anthropic (Claude)',
-  'openai_compatible': 'OpenAI 호환',
-  'anthropic_api_key': 'Anthropic API 키',
-  'anthropic_model': 'Anthropic 모델',
+  // AI data
 
-  // Chat
-  'chat_history_cleared': '채팅 히스토리 삭제됨',
-  'pinecone_chat_title': 'Pinecone에 질문',
-  'pinecone_chat_hint': '찾고 있는 내용을 설명하세요...',
-  'pinecone_chat_desc': '자연어로 질문하면 유사한 벡터를 검색합니다.',
   'pinecone_no_embedding': '임베딩 API가 설정되지 않았습니다. 설정 > 임베딩 API 설정으로 이동하세요.',
   'top_results': '상위 {k}개 결과',
 

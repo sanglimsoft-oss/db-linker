@@ -162,7 +162,6 @@ const zhStrings = {
   'not_set_optional': '未设置（可选）',
   'api_settings': 'API 设置',
   'embedding_api_setup': '嵌入 API 设置',
-  'llm_api_setup': 'LLM API 设置',
   'terms_disclaimer': '条款与免责声明',
   'terms_no_collection_title': '不收集数据',
   'terms_no_collection_body': '开发者不收集任何数据。数据仅发送到您连接的服务（您的数据库以及您设置的 AI 提供商）。',
@@ -173,9 +172,6 @@ const zhStrings = {
   'terms_security_body':
       'API 密钥使用操作系统级加密存储（iOS Keychain / Android EncryptedSharedPreferences）。但没有任何系统是 100% 安全的。',
 
-  // Chat
-  'chat': '聊天',
-  'chat_with_db': '与数据库聊天',
   'run': '运行',
   'run_func_confirm': '运行"{name}"？',
   'no_params_dot': '无参数。',
@@ -203,17 +199,16 @@ const zhStrings = {
   'terms_security_resp_desc': '您有责任管理API密钥和数据库访问权限。开发者不对密钥泄露或数据丢失负责。',
   'terms_external_api_title': '外部API调用',
   'terms_external_api_desc': '使用外部服务（OpenAI、Supabase、Pinecone）时，适用其各自的条款和定价。',
-  'terms_ai_data_title': '发送至AI的数据',
-  'terms_ai_data_desc': '使用 AI 聊天时，您的问题、聊天记录、表名和列名、Pinecone 搜索结果的元数据会发送到您设置的 AI 提供商。',
-    'ai_consent_title': '要将数据发送给 AI 提供商吗？',
-    'ai_consent_body': '您的问题、聊天记录、表名和列名，以及使用 Pinecone 时的搜索结果元数据，会发送到您填写密钥和地址的 AI 提供商。请勿包含个人或敏感信息。',
+  'terms_ai_data_title': '发送给 AI 的数据',
+  'terms_ai_data_desc': '使用 Pinecone 文字搜索时，搜索内容会发送到您设置的嵌入 API。',
+    'ai_consent_title': '要将搜索内容发送给 AI 提供商吗？',
+    'ai_consent_body': '您搜索的文字会发送到您填写密钥和地址的嵌入 API。请勿包含个人或敏感信息。',
     'ai_consent_agree': '同意',
-    'report_answer': '举报此回答',
     'privacy_policy': '隐私政策',
   'terms_disclaimer_title': '免责声明',
   'terms_disclaimer_desc': '通过本应用执行的所有数据库操作（查询、修改、删除）的结果由用户自行负责。',
   'terms_privacy_title': '隐私',
-  'terms_privacy_desc': '开发者不收集个人数据。使用 AI 聊天时，您的问题及相关数据会发送到您设置的 AI 提供商。',
+  'terms_privacy_desc': '开发者不收集个人数据。使用 Pinecone 文字搜索时，搜索内容会发送到您设置的嵌入 API。',
   'terms_agree': '我已阅读并同意以上内容',
 
   // Setup pages
@@ -222,8 +217,6 @@ const zhStrings = {
   'custom_api': '自定义API',
   'model': '模型',
   'optional_skip_note': '可选。您可以跳过此步骤继续使用应用。',
-  'llm_setup_title': 'LLM API设置（聊天机器人）',
-  'llm_setup_desc': '用于数据库聊天功能。\n您可以稍后在设置中更改。',
 
   // Shell
   'shell': '终端',
@@ -250,16 +243,6 @@ const zhStrings = {
   'connection_offline': 'Offline',
   'checking': 'Checking...',
   'check_connection': 'Check Connection',
-  'llm_provider': 'LLM Provider',
-  'anthropic': 'Anthropic (Claude)',
-  'openai_compatible': 'OpenAI Compatible',
-  'anthropic_api_key': 'Anthropic API Key',
-  'anthropic_model': 'Anthropic Model',
-  'chat_history_cleared': 'Chat history cleared',
-  'pinecone_chat_title': 'Ask Pinecone',
-  'pinecone_chat_hint': 'Describe what you are looking for...',
-  'pinecone_chat_desc':
-      'Type a natural language query to search for similar vectors.',
   'pinecone_no_embedding': 'Embedding API not configured.',
   'top_results': 'Top {k} results',
   'theme_mode': 'Theme',

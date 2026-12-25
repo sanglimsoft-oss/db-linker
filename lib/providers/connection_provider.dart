@@ -1,4 +1,3 @@
-import '../services/chat_history_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/db_connection.dart';
 import '../services/connection_repository.dart';
@@ -52,7 +51,6 @@ class ConnectionsNotifier extends StateNotifier<List<DbConnection>> {
 
   Future<void> delete(String id) async {
     await _repo.delete(id);
-    await ChatHistoryService.clear(id);
     refresh();
   }
 }

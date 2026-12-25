@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import '../services/secure_storage_service.dart';
 import '../services/embedding_service.dart';
-import '../services/llm_service.dart';
 
 final _secureStorage = SecureStorageService();
 
@@ -62,59 +61,6 @@ final embeddingModelProvider =
   return _HiveStringNotifier('embedding_model');
 });
 
-// ─── LLM Provider Type ───
-
-enum LlmProviderType { openaiCompatible, anthropic }
-
-final llmProviderTypeProvider =
-    StateNotifierProvider<_LlmProviderTypeNotifier, LlmProviderType>((ref) {
-  final raw = Hive.box('settings')
-      .get('llm_provider_type', defaultValue: 'openai') as String;
-  final type =
-      raw == 'anthropic' ? LlmProviderType.anthropic : LlmProviderType.openaiCompatible;
-  return _LlmProviderTypeNotifier(type);
-});
-
-class _LlmProviderTypeNotifier extends StateNotifier<LlmProviderType> {
-  _LlmProviderTypeNotifier(super.initial);
-
-  void set(LlmProviderType type) {
-    final raw =
-        type == LlmProviderType.anthropic ? 'anthropic' : 'openai';
-    Hive.box('settings').put('llm_provider_type', raw);
-    state = type;
-  }
-}
-
-// ─── LLM (OpenAI Compatible) ───
-
-final llmKeyProvider =
-    StateNotifierProvider<_SecureKeyNotifier, String?>((ref) {
-  return _SecureKeyNotifier('llm_api_key');
-});
-
-final llmBaseUrlProvider =
-    StateNotifierProvider<_HiveStringNotifier, String>((ref) {
-  return _HiveStringNotifier('llm_base_url');
-});
-
-final llmModelProvider =
-    StateNotifierProvider<_HiveStringNotifier, String>((ref) {
-  return _HiveStringNotifier('llm_model');
-});
-
-// ─── LLM (Anthropic) ───
-
-final anthropicKeyProvider =
-    StateNotifierProvider<_SecureKeyNotifier, String?>((ref) {
-  return _SecureKeyNotifier('anthropic_api_key');
-});
-
-final anthropicModelProvider =
-    StateNotifierProvider<_HiveStringNotifier, String>((ref) {
-  return _HiveStringNotifier('anthropic_model');
-});
-
 // ─── Services ───
 
 final embeddingServiceProvider = Provider<EmbeddingService?>((ref) {
@@ -131,28 +77,6 @@ final embeddingServiceProvider = Provider<EmbeddingService?>((ref) {
   );
   ref.onDispose(() => service.dispose());
   return service;
-});
-
-/// Returns a BaseLlmService based on the selected provider type.
-final llmServiceProvider = Provider<BaseLlmService?>((ref) {
-  final providerType = ref.watch(llmProviderTypeProvider);
-
-  if (providerType == LlmProviderType.anthropic) {
-    final key = ref.watch(anthropicKeyProvider);
-    if (key == null || key.isEmpty) return null;
-    final model = ref.watch(anthropicModelProvider);
-    final service = AnthropicLlmService(apiKey: key, model: model);
-    ref.onDispose(() => service.dispose());
-    return service;
-  } else {
-    final key = ref.watch(llmKeyProvider);
-    if (key == null || key.isEmpty) return null;
-    final baseUrl = ref.watch(llmBaseUrlProvider);
-    final model = ref.watch(llmModelProvider);
-    final service = LlmService(apiKey: key, baseUrl: baseUrl, model: model);
-    ref.onDispose(() => service.dispose());
-    return service;
-  }
 });
 
 // ─── Hive-backed string notifier ───

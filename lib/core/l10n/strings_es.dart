@@ -169,7 +169,6 @@ const esStrings = {
   'not_set_optional': 'No configurado (opcional)',
   'api_settings': 'Configuración de API',
   'embedding_api_setup': 'Configuración de Embedding API',
-  'llm_api_setup': 'Configuración de LLM API',
   'terms_disclaimer': 'Términos y aviso legal',
   'terms_no_collection_title': 'Sin recopilación de datos',
   'terms_no_collection_body': 'El desarrollador no recopila ningún dato. Los datos solo van a los servicios que conectas (tu base de datos y los proveedores de IA que configures).',
@@ -180,9 +179,6 @@ const esStrings = {
   'terms_security_body':
       'Las claves API se almacenan usando cifrado a nivel del sistema operativo (iOS Keychain / Android EncryptedSharedPreferences). Sin embargo, ningún sistema es 100% seguro.',
 
-  // Chat
-  'chat': 'Chat',
-  'chat_with_db': 'Chatear con BD',
   'run': 'Ejecutar',
   'run_func_confirm': '¿Ejecutar "{name}"?',
   'no_params_dot': 'Sin parámetros.',
@@ -213,18 +209,17 @@ const esStrings = {
   'terms_external_api_title': 'Llamadas a API externas',
   'terms_external_api_desc':
       'Al usar servicios externos (OpenAI, Supabase, Pinecone), se aplican sus términos y precios.',
-  'terms_ai_data_title': 'Datos enviados a AI',
-  'terms_ai_data_desc': 'Al usar el chat de IA, tus preguntas, el historial, los nombres de tablas y columnas y los metadatos de resultados de Pinecone se envían al proveedor de IA que configures.',
-    'ai_consent_title': '¿Enviar datos a tu proveedor de IA?',
-    'ai_consent_body': 'Tus preguntas, el historial, los nombres de tablas y columnas y, con Pinecone, los metadatos de los resultados se envían al proveedor de IA cuya clave y dirección introdujiste. No incluyas datos personales o sensibles.',
+  'terms_ai_data_title': 'Datos enviados a la IA',
+  'terms_ai_data_desc': 'La búsqueda por texto de Pinecone envía tu texto a la API de embeddings que configures.',
+    'ai_consent_title': '¿Enviar la búsqueda a tu proveedor de IA?',
+    'ai_consent_body': 'El texto que buscas se envía a la API de embeddings cuya clave y dirección introdujiste. No incluyas datos personales o sensibles.',
     'ai_consent_agree': 'Aceptar',
-    'report_answer': 'Denunciar respuesta',
     'privacy_policy': 'Política de privacidad',
   'terms_disclaimer_title': 'Aviso legal',
   'terms_disclaimer_desc':
       'Eres el único responsable de todas las operaciones de base de datos (lectura, escritura, eliminación) realizadas a través de esta app.',
   'terms_privacy_title': 'Privacidad',
-  'terms_privacy_desc': 'El desarrollador no recopila datos personales. Al usar el chat de IA, tus preguntas y datos relacionados van al proveedor de IA que configures.',
+  'terms_privacy_desc': 'El desarrollador no recopila datos personales. La búsqueda por texto de Pinecone envía tu texto a la API de embeddings que configures.',
   'terms_agree': 'He leído y acepto lo anterior',
 
   // Setup pages
@@ -234,9 +229,6 @@ const esStrings = {
   'custom_api': 'API personalizada',
   'model': 'Modelo',
   'optional_skip_note': 'Opcional. Puedes omitir esto y seguir usando la app.',
-  'llm_setup_title': 'Configuración de LLM API (Chatbot)',
-  'llm_setup_desc':
-      'Se usa para el chatbot de BD.\nPuedes cambiarlo después en Configuración.',
 
   // Shell
   'shell': 'Terminal',
@@ -263,16 +255,6 @@ const esStrings = {
   'connection_offline': 'Offline',
   'checking': 'Checking...',
   'check_connection': 'Check Connection',
-  'llm_provider': 'LLM Provider',
-  'anthropic': 'Anthropic (Claude)',
-  'openai_compatible': 'OpenAI Compatible',
-  'anthropic_api_key': 'Anthropic API Key',
-  'anthropic_model': 'Anthropic Model',
-  'chat_history_cleared': 'Chat history cleared',
-  'pinecone_chat_title': 'Ask Pinecone',
-  'pinecone_chat_hint': 'Describe what you are looking for...',
-  'pinecone_chat_desc':
-      'Type a natural language query to search for similar vectors.',
   'pinecone_no_embedding': 'Embedding API not configured.',
   'top_results': 'Top {k} results',
   'theme_mode': 'Theme',

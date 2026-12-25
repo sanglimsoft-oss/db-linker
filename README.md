@@ -42,7 +42,7 @@
 ## 소개
 
 **DB Linker**는 Supabase, Pinecone 등 외부 데이터베이스에 서버 없이 모바일 기기에서 직접 연결·쿼리하는 Flutter 앱입니다.
-LLM 챗봇으로 자연어 DB 질의, psql 스타일 셸, 벡터 유사도 검색까지 하나의 앱에서 제공합니다.
+psql 스타일 셸과 벡터 유사도 검색까지 하나의 앱에서 제공합니다.
 
 > 서버도, 로그인도, 데이터 수집도 없이 — 내 DB에 직접 연결.
 
@@ -64,7 +64,6 @@ LLM 챗봇으로 자연어 DB 질의, psql 스타일 셸, 벡터 유사도 검�
 |------|------|
 | **Supabase 연결** | Project URL + Anon Key로 테이블 조회, 필터·정렬, RPC 함수 실행 |
 | **Pinecone 연결** | Index Host + API Key로 벡터 유사도 검색 및 메타데이터 필터링 |
-| **LLM 챗봇** | OpenAI, Anthropic, Groq, Ollama 등 다양한 LLM으로 자연어 DB 질의 |
 | **임베딩 API** | OpenAI / HuggingFace 호환 텍스트 임베딩으로 벡터 검색 |
 | **Shell** | psql 스타일 터미널에서 SQL 쿼리 및 RPC 호출 |
 | **보안 저장** | API 키를 OS 수준 암호화 저장 (iOS Keychain / Android EncryptedSharedPreferences) |
@@ -100,15 +99,15 @@ LLM 챗봇으로 자연어 DB 질의, psql 스타일 셸, 벡터 유사도 검�
 ```
 Feature
 ├── data/
-│   ├── datasources/     # 외부 DB 연결 (Supabase, Pinecone, LLM API)
+│   ├── datasources/     # 외부 DB 연결 (Supabase, Pinecone, 임베딩 API)
 │   ├── models/          # 연결 설정, 쿼리 결과 DTO
 │   └── repositories/    # domain 인터페이스 구현체
 ├── domain/
-│   ├── entities/        # Connection, QueryResult, Message 등
+│   ├── entities/        # Connection, QueryResult 등
 │   ├── repositories/    # 추상 인터페이스
-│   └── usecases/        # 쿼리 실행, 벡터 검색, 챗봇 응답
+│   └── usecases/        # 쿼리 실행, 벡터 검색
 └── presentation/
-    ├── screens/         # 연결 목록, 쿼리 화면, 챗봇, 셸
+    ├── screens/         # 연결 목록, 쿼리 화면, 셸
     ├── viewmodels/      # Riverpod 프로바이더 & 상태 관리
     └── widgets/         # 재사용 UI 컴포넌트
 ```
@@ -124,7 +123,7 @@ final client = SupabaseClient(url, anonKey);
 
 - **Zero Server** — 앱이 DB에 직접 연결, 중간 서버 없음
 - **Secure by Default** — API 키는 OS Keychain / EncryptedSharedPreferences에만 저장
-- **Provider Agnostic** — LLM·임베딩 제공자를 설정으로 교체 가능
+- **Provider Agnostic** — 임베딩 제공자를 설정으로 교체 가능
 
 <div align="right"><a href="#목차">↑ 맨 위로</a></div>
 
@@ -144,18 +143,6 @@ final client = SupabaseClient(url, anonKey);
 Supabase REST API 직접 호출
        ↓
 결과 파싱 → 테이블 UI 렌더링
-```
-
-### LLM 챗봇 흐름
-
-```
-자연어 질문 입력
-       ↓
-임베딩 API → 쿼리 벡터 생성 (선택)
-       ↓
-LLM API 호출 (OpenAI / Anthropic / Groq / Ollama)
-       ↓
-응답 스트리밍 → 채팅 UI 렌더링
 ```
 
 <div align="right"><a href="#목차">↑ 맨 위로</a></div>
@@ -208,7 +195,6 @@ flutter build ipa
 
 - [x] Supabase 연결 (테이블 조회, 필터, 정렬, RPC)
 - [x] Pinecone 연결 (벡터 검색, 메타데이터 필터)
-- [x] LLM 챗봇 (OpenAI, Anthropic, Groq, Ollama)
 - [x] 임베딩 API 연동
 - [x] psql 스타일 Shell
 - [x] OS 수준 API 키 암호화 저장

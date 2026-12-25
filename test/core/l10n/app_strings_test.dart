@@ -39,15 +39,12 @@ void main() {
     test('all locales have the same keys as English', () {
       // Verify that new keys added exist in all locales
       final newKeys = [
-        'chat',
-        'chat_with_db',
         'run',
         'text_search',
         'add_shortcut',
         'delete_shortcut',
         'terms_of_use',
         'embedding_setup_title',
-        'llm_setup_title',
         'optional_skip_note',
         'terms_agree',
       ];

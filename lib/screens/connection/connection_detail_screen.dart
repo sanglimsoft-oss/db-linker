@@ -201,17 +201,6 @@ class _ConnectionDetailScreenState
               ),
             ],
 
-            // Chat button (both Supabase and Pinecone)
-            const SizedBox(height: 12),
-            OutlinedButton.icon(
-              onPressed: () =>
-                  context.push('/connections/${widget.connectionId}/chat'),
-              icon: const Icon(Icons.chat_outlined),
-              label: Text(tr('chat_with_db')),
-              style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-              ),
-            ),
           ],
         ),
       ),

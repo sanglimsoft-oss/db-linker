@@ -169,7 +169,6 @@ const ruStrings = {
   'not_set_optional': 'Не задано (необязательно)',
   'api_settings': 'Настройки API',
   'embedding_api_setup': 'Настройка Embedding API',
-  'llm_api_setup': 'Настройка LLM API',
   'terms_disclaimer': 'Условия и отказ от ответственности',
   'terms_no_collection_title': 'Сбор данных отсутствует',
   'terms_no_collection_body': 'Разработчик не собирает никаких данных. Данные передаются только подключённым вами сервисам (ваша база данных и настроенные ИИ-провайдеры).',
@@ -180,9 +179,6 @@ const ruStrings = {
   'terms_security_body':
       'API-ключи хранятся с использованием шифрования на уровне ОС (iOS Keychain / Android EncryptedSharedPreferences). Однако ни одна система не является на 100% безопасной.',
 
-  // Chat
-  'chat': 'Чат',
-  'chat_with_db': 'Чат с БД',
   'run': 'Запустить',
   'run_func_confirm': 'Запустить "{name}"?',
   'no_params_dot': 'Нет параметров.',
@@ -213,18 +209,17 @@ const ruStrings = {
   'terms_external_api_title': 'Внешние API-вызовы',
   'terms_external_api_desc':
       'При использовании внешних сервисов (OpenAI, Supabase, Pinecone) применяются их условия и тарифы.',
-  'terms_ai_data_title': 'Данные, отправляемые в AI',
-  'terms_ai_data_desc': 'В ИИ-чате вопросы, история диалога, имена таблиц и столбцов и метаданные результатов Pinecone отправляются настроенному вами ИИ-провайдеру.',
-    'ai_consent_title': 'Отправить данные ИИ-провайдеру?',
-    'ai_consent_body': 'Вопросы, история диалога, имена таблиц и столбцов, а для Pinecone и метаданные результатов отправляются ИИ-провайдеру, ключ и адрес которого вы указали. Не включайте персональные или конфиденциальные данные.',
+  'terms_ai_data_title': 'Данные для ИИ',
+  'terms_ai_data_desc': 'Текстовый поиск Pinecone отправляет ваш запрос в настроенный вами API эмбеддингов.',
+    'ai_consent_title': 'Отправить запрос ИИ-провайдеру?',
+    'ai_consent_body': 'Текст запроса отправляется в API эмбеддингов, ключ и адрес которого вы указали. Не включайте персональные или конфиденциальные данные.',
     'ai_consent_agree': 'Согласен',
-    'report_answer': 'Пожаловаться на ответ',
     'privacy_policy': 'Политика конфиденциальности',
   'terms_disclaimer_title': 'Отказ от ответственности',
   'terms_disclaimer_desc':
       'Вы несёте полную ответственность за все операции с базой данных (чтение, запись, удаление), выполненные через это приложение.',
   'terms_privacy_title': 'Конфиденциальность',
-  'terms_privacy_desc': 'Разработчик не собирает персональные данные. В ИИ-чате вопросы и связанные данные передаются настроенному вами ИИ-провайдеру.',
+  'terms_privacy_desc': 'Разработчик не собирает персональные данные. Текстовый поиск Pinecone отправляет ваш запрос в настроенный вами API эмбеддингов.',
   'terms_agree': 'Я прочитал и согласен с вышеизложенным',
 
   // Setup pages
@@ -235,9 +230,6 @@ const ruStrings = {
   'model': 'Модель',
   'optional_skip_note':
       'Необязательно. Вы можете пропустить и продолжить использование приложения.',
-  'llm_setup_title': 'Настройка LLM API (чат-бот)',
-  'llm_setup_desc':
-      'Используется для чат-бота с БД.\nВы можете изменить это позже в настройках.',
 
   // Shell
   'shell': 'Терминал',
@@ -264,16 +256,6 @@ const ruStrings = {
   'connection_offline': 'Offline',
   'checking': 'Checking...',
   'check_connection': 'Check Connection',
-  'llm_provider': 'LLM Provider',
-  'anthropic': 'Anthropic (Claude)',
-  'openai_compatible': 'OpenAI Compatible',
-  'anthropic_api_key': 'Anthropic API Key',
-  'anthropic_model': 'Anthropic Model',
-  'chat_history_cleared': 'Chat history cleared',
-  'pinecone_chat_title': 'Ask Pinecone',
-  'pinecone_chat_hint': 'Describe what you are looking for...',
-  'pinecone_chat_desc':
-      'Type a natural language query to search for similar vectors.',
   'pinecone_no_embedding': 'Embedding API not configured.',
   'top_results': 'Top {k} results',
   'theme_mode': 'Theme',

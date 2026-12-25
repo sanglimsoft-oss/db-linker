@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'widgets/ai_consent.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../core/theme/db_colors.dart';
 import '../../core/utils/debouncer.dart';
@@ -77,6 +78,10 @@ class _PineconeQueryScreenState extends ConsumerState<PineconeQueryScreen> {
       });
 
       try {
+        if (!mounted || !await ensureAiConsent(context)) {
+          if (mounted) setState(() => _isLoading = false);
+          return;
+        }
         vector = await embeddingService.embed(text);
       } on EmbeddingError catch (e) {
         if (!mounted) return;

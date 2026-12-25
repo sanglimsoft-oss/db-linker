@@ -162,7 +162,6 @@ const jaStrings = {
   'not_set_optional': '未設定（任意）',
   'api_settings': 'API設定',
   'embedding_api_setup': 'Embedding API設定',
-  'llm_api_setup': 'LLM API設定',
   'terms_disclaimer': '利用規約と免責事項',
   'terms_no_collection_title': 'データ収集なし',
   'terms_no_collection_body': '開発者はいかなるデータも収集しません。データは接続したサービス（データベースと設定したAIプロバイダー）にのみ送信されます。',
@@ -173,9 +172,6 @@ const jaStrings = {
   'terms_security_body':
       'APIキーはOS レベルの暗号化ストレージ（iOS Keychain / Android EncryptedSharedPreferences）を使用して保存されます。ただし、100%安全なシステムは存在しません。',
 
-  // Chat
-  'chat': 'チャット',
-  'chat_with_db': 'DBとチャット',
   'run': '実行',
   'run_func_confirm': '"{name}"を実行しますか？',
   'no_params_dot': 'パラメータなし。',
@@ -205,17 +201,16 @@ const jaStrings = {
   'terms_external_api_title': '外部API呼び出し',
   'terms_external_api_desc':
       '外部サービス（OpenAI、Supabase、Pinecone）の利用時には、それぞれの利用規約と料金が適用されます。',
-  'terms_ai_data_title': 'AIに送信されるデータ',
-  'terms_ai_data_desc': 'AIチャットでは、質問、会話履歴、テーブル名・カラム名、Pinecone検索結果のメタデータが設定したAIプロバイダーに送信されます。',
-    'ai_consent_title': 'AIプロバイダーにデータを送信しますか？',
-    'ai_consent_body': '質問、会話履歴、テーブル名・カラム名、Pineconeでは検索結果のメタデータが、入力したAPIキーとアドレスのAIプロバイダーに送信されます。個人情報や機密情報は含めないでください。',
+  'terms_ai_data_title': 'AIに送るデータ',
+  'terms_ai_data_desc': 'Pineconeのテキスト検索では、検索語が設定した埋め込みAPIに送信されます。',
+    'ai_consent_title': '検索語をAIプロバイダーに送信しますか？',
+    'ai_consent_body': '検索する文章は、入力したキーとアドレスの埋め込みAPIに送信されます。個人情報や機密情報は含めないでください。',
     'ai_consent_agree': '同意する',
-    'report_answer': 'この回答を報告',
     'privacy_policy': 'プライバシーポリシー',
   'terms_disclaimer_title': '免責事項',
   'terms_disclaimer_desc': 'このアプリを通じて実行されるすべてのデータベース操作（読取、書込、削除）の結果はユーザーの責任です。',
   'terms_privacy_title': 'プライバシー',
-  'terms_privacy_desc': '開発者は個人データを収集しません。AIチャットを使うと、質問と関連データが設定したAIプロバイダーに送信されます。',
+  'terms_privacy_desc': '開発者は個人データを収集しません。Pineconeのテキスト検索では、検索語が設定した埋め込みAPIに送信されます。',
   'terms_agree': '上記の内容を確認し、同意します',
 
   // Setup pages
@@ -224,8 +219,6 @@ const jaStrings = {
   'custom_api': 'カスタムAPI',
   'model': 'モデル',
   'optional_skip_note': '任意です。スキップしてもアプリを使用できます。',
-  'llm_setup_title': 'LLM API設定（チャットボット）',
-  'llm_setup_desc': 'DBチャットボット機能に使用されます。\n後で設定から変更できます。',
 
   // Shell
   'shell': 'シェル',
@@ -252,16 +245,6 @@ const jaStrings = {
   'connection_offline': 'Offline',
   'checking': 'Checking...',
   'check_connection': 'Check Connection',
-  'llm_provider': 'LLM Provider',
-  'anthropic': 'Anthropic (Claude)',
-  'openai_compatible': 'OpenAI Compatible',
-  'anthropic_api_key': 'Anthropic API Key',
-  'anthropic_model': 'Anthropic Model',
-  'chat_history_cleared': 'Chat history cleared',
-  'pinecone_chat_title': 'Ask Pinecone',
-  'pinecone_chat_hint': 'Describe what you are looking for...',
-  'pinecone_chat_desc':
-      'Type a natural language query to search for similar vectors.',
   'pinecone_no_embedding': 'Embedding API not configured.',
   'top_results': 'Top {k} results',
   'theme_mode': 'Theme',

@@ -6,7 +6,6 @@ class AppConstants {
 
   // Query & pagination
   static const int queryDefaultLimit = 50;
-  static const int chatMaxMessages = 200;
   static const int shellMaxEntries = 500;
   static const int shellMaxHistory = 200;
 

@@ -35,11 +35,6 @@ Piensa en ello como un **cliente de base de datos portátil** con funciones de I
 - Detección automática de dimensiones vectoriales y namespaces
 - Búsqueda de similitud vectorial con filtrado de metadatos
 
-### 🤖 Chatbot LLM
-- Chatbot con IA que entiende el esquema de tu base de datos
-- Soporta **OpenAI, Anthropic, Groq, Ollama** y más
-- Haz preguntas en lenguaje natural, obtén respuestas SQL-aware
-
 ### 🔤 API de Embedding
 - Compatible con endpoints de embedding de OpenAI y HuggingFace
 - Convierte texto a vectores para búsqueda en Pinecone directamente en la app
@@ -64,24 +59,7 @@ Tienes un pequeño negocio con backend en Supabase. En lugar de abrir la laptop 
 
 > Perfecto para dueños de restaurantes, freelancers y pequeños comerciantes que gestionan su propio backend Supabase.
 
-### 2. App de chatbot legal personalizado
-
-Estás construyendo un asistente legal personal:
-
-- **Supabase** almacena metadatos de documentos legales (números de caso, fechas, categorías)
-- **Pinecone** almacena embeddings vectoriales del contenido real de los documentos
-- **LLM** (ej. Claude o GPT) proporciona Q&A en lenguaje natural
-
-Con DB Linker puedes:
-
-- **Buscar precedentes legales** — pega un vector de embedding o escribe una consulta para encontrar casos similares vía Pinecone
-- **Explorar metadatos de casos** — filtra tablas de Supabase por categoría, rango de fechas o jurisdicción
-- **Preguntar al chatbot IA** — "¿Cuáles son los precedentes relevantes para disputas de desalojo de inquilinos en California?"
-- **Verificar datos** — contrasta las respuestas del chatbot explorando las filas reales de la tabla
-
-> Ideal para profesionales del derecho o cualquiera que construya un sistema RAG (Generación Aumentada por Recuperación) especializado.
-
-### 3. Desarrollo y depuración de AI/ML
+### 2. Desarrollo y depuración de AI/ML
 
 Eres un desarrollador que trabaja con bases de datos vectoriales y embeddings:
 

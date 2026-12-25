@@ -35,11 +35,6 @@ Think of it as a **portable database client** with AI-powered features built in.
 - Auto-detect vector dimensions and namespaces
 - Perform vector similarity search with metadata filtering
 
-### 🤖 LLM Chatbot
-- AI-powered chatbot that understands your database schema
-- Supports **OpenAI, Anthropic, Groq, Ollama** and more
-- Ask questions in natural language, get SQL-aware answers
-
 ### 🔤 Embedding API
 - Compatible with OpenAI and HuggingFace embedding endpoints
 - Convert text to vectors for Pinecone search directly in-app
@@ -64,24 +59,7 @@ You run a small business with a Supabase backend. Instead of opening a laptop an
 
 > Perfect for restaurant owners, freelancers, small shop owners who manage their own Supabase backend.
 
-### 2. Custom Legal Chatbot App
-
-You're building a personal legal assistant. Your setup:
-
-- **Supabase** stores your legal document metadata (case numbers, dates, categories)
-- **Pinecone** stores vector embeddings of the actual document contents
-- **LLM** (e.g., Claude or GPT) provides natural language Q&A
-
-With DB Linker you can:
-
-- **Search legal precedents** — paste an embedding vector or type a query to find similar cases via Pinecone
-- **Browse case metadata** — filter Supabase tables by category, date range, or jurisdiction
-- **Ask the AI chatbot** — "What are the relevant precedents for tenant eviction disputes in California?"
-- **Verify data** — cross-reference the chatbot's answers by browsing the actual table rows
-
-> Ideal for law professionals or anyone building a domain-specific RAG (Retrieval-Augmented Generation) system.
-
-### 3. AI/ML Development & Debugging
+### 2. AI/ML Development & Debugging
 
 You're a developer working with vector databases and embeddings:
 
@@ -157,7 +135,6 @@ lib/
 │   ├── supabase_query_service.dart     # Dynamic Supabase client
 │   ├── pinecone_service.dart           # Pinecone REST API
 │   ├── embedding_service.dart          # Embedding API
-│   └── llm_service.dart               # LLM chatbot service
 ├── providers/                # Riverpod providers
 ├── screens/
 │   ├── home/                 # Home (connection list)

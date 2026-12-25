@@ -24,7 +24,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   int _currentPage = 0;
   bool _agreedToTerms = false;
 
-  int get _totalPages => widget.showTerms ? 7 : 6;
+  int get _totalPages => widget.showTerms ? 6 : 5;
   // Terms page index is 1 when shown
   int get _termsPageIndex => widget.showTerms ? 1 : -1;
 
@@ -91,7 +91,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   SupabasePage(theme: theme),
                   PineconePage(theme: theme),
                   EmbeddingSetupPage(theme: theme),
-                  LlmSetupPage(theme: theme),
                 ],
               ),
             ),
@@ -308,142 +307,6 @@ class _EmbeddingSetupPageState extends ConsumerState<EmbeddingSetupPage> {
               },
             ),
           ],
-          const SizedBox(height: 20),
-
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.4),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              children: [
-                Icon(Icons.info_outline, size: 16, color: theme.colorScheme.outline),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    tr('optional_skip_note'),
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.outline,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ─── Page 6: LLM API Setup ───
-
-class LlmSetupPage extends ConsumerStatefulWidget {
-  final ThemeData? theme;
-  const LlmSetupPage({super.key, this.theme});
-
-  @override
-  ConsumerState<LlmSetupPage> createState() => _LlmSetupPageState();
-}
-
-class _LlmSetupPageState extends ConsumerState<LlmSetupPage> {
-  final _keyCtl = TextEditingController();
-  final _urlCtl = TextEditingController();
-  final _modelCtl = TextEditingController();
-  bool _obscure = true;
-
-  @override
-  void initState() {
-    super.initState();
-    _urlCtl.text = ref.read(llmBaseUrlProvider);
-    _modelCtl.text = ref.read(llmModelProvider);
-    final key = ref.read(llmKeyProvider);
-    if (key != null) _keyCtl.text = key;
-  }
-
-  @override
-  void dispose() {
-    _keyCtl.dispose();
-    _urlCtl.dispose();
-    _modelCtl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = widget.theme ?? Theme.of(context);
-
-    return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 32),
-      child: Column(
-        children: [
-          const SizedBox(height: 24),
-          Icon(Icons.chat, size: 40, color: theme.colorScheme.primary),
-          const SizedBox(height: 12),
-          Text(tr('llm_setup_title'),
-              style: theme.textTheme.headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.bold)),
-          const SizedBox(height: 8),
-          Text(
-            tr('llm_setup_desc'),
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium
-                ?.copyWith(color: theme.colorScheme.outline),
-          ),
-          const SizedBox(height: 24),
-
-          TextFormField(
-            controller: _keyCtl,
-            decoration: InputDecoration(
-              labelText: 'API Key',
-              hintText: 'sk-...',
-              prefixIcon: const Icon(Icons.key, size: 20),
-              suffixIcon: IconButton(
-                icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off, size: 20),
-                onPressed: () => setState(() => _obscure = !_obscure),
-              ),
-            ),
-            obscureText: _obscure,
-            onChanged: (v) {
-              if (v.trim().isNotEmpty) {
-                ref.read(llmKeyProvider.notifier).set(v.trim());
-              }
-            },
-          ),
-          const SizedBox(height: 16),
-
-          TextFormField(
-            controller: _urlCtl,
-            decoration: const InputDecoration(
-              labelText: 'Base URL',
-              hintText: 'https://api.openai.com/v1',
-              prefixIcon: Icon(Icons.link, size: 20),
-              helperText: 'OpenAI, Anthropic, Groq, Ollama, etc.',
-            ),
-            keyboardType: TextInputType.url,
-            onChanged: (v) {
-              if (v.trim().isNotEmpty) {
-                ref.read(llmBaseUrlProvider.notifier).set(v.trim());
-              }
-            },
-          ),
-          const SizedBox(height: 16),
-
-          TextFormField(
-            controller: _modelCtl,
-            decoration: InputDecoration(
-              labelText: tr('model'),
-              hintText: 'gpt-4o-mini',
-              prefixIcon: const Icon(Icons.memory, size: 20),
-              helperText: 'gpt-4o-mini, gpt-4o, claude-3-haiku, llama3, ...',
-            ),
-            onChanged: (v) {
-              if (v.trim().isNotEmpty) {
-                ref.read(llmModelProvider.notifier).set(v.trim());
-              }
-            },
-          ),
           const SizedBox(height: 20),
 
           Container(
