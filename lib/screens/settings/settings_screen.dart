@@ -41,7 +41,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final locale = ref.watch(localeProvider);
     final themeMode = ref.watch(themeProvider);
     final hasEmbeddingKey = (ref.watch(embeddingKeyProvider) ?? '').isNotEmpty;
-    final hasLlmKey = (ref.watch(llmKeyProvider) ?? '').isNotEmpty ||
+    final hasLlmKey =
+        (ref.watch(llmKeyProvider) ?? '').isNotEmpty ||
         (ref.watch(anthropicKeyProvider) ?? '').isNotEmpty;
 
     return Scaffold(
@@ -116,7 +117,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ListTile(
             leading: const Icon(Icons.info_outline),
             title: Text(tr('version')),
-            subtitle: const Text('1.5.0'),
+            subtitle: const Text('1.4.2'),
           ),
 
           ListTile(
@@ -127,6 +128,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               Uri.parse('https://github.com/sanglimsoft-oss'),
               mode: LaunchMode.externalApplication,
             ),
+          ),
+
+          ListTile(
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: Text(tr('privacy_policy')),
+            onTap: () => launchUrl(
+              Uri.parse('https://opensource.sanglimsoft.com/dblinker/privacy'),
+              mode: LaunchMode.externalApplication,
+            ),
+          ),
+
+          ListTile(
+            leading: const Icon(Icons.article_outlined),
+            title: Text(
+              MaterialLocalizations.of(context).viewLicensesButtonLabel,
+            ),
+            onTap: () =>
+                showLicensePage(context: context, applicationName: 'DB Linker'),
           ),
 
           ListTile(
@@ -151,7 +170,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   void _showThemePicker(
-      BuildContext context, WidgetRef ref, ThemeMode current) {
+    BuildContext context,
+    WidgetRef ref,
+    ThemeMode current,
+  ) {
     showDialog(
       context: context,
       builder: (ctx) => SimpleDialog(
@@ -228,7 +250,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   void _showLanguagePicker(
-      BuildContext context, WidgetRef ref, AppLocale current) {
+    BuildContext context,
+    WidgetRef ref,
+    AppLocale current,
+  ) {
     showDialog(
       context: context,
       builder: (ctx) => SimpleDialog(
@@ -264,9 +289,9 @@ class _SectionHeader extends StatelessWidget {
       child: Text(
         title,
         style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              color: Theme.of(context).colorScheme.primary,
-              fontWeight: FontWeight.bold,
-            ),
+          color: Theme.of(context).colorScheme.primary,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }
@@ -282,11 +307,12 @@ class _TermsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title,
-            style: Theme.of(context)
-                .textTheme
-                .titleSmall
-                ?.copyWith(fontWeight: FontWeight.bold)),
+        Text(
+          title,
+          style: Theme.of(
+            context,
+          ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 4),
         Text(body, style: Theme.of(context).textTheme.bodyMedium),
       ],

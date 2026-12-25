@@ -1,7 +1,7 @@
 name: dblinker
 description: "DB Linker - Connect and query your databases"
 publish_to: 'none'
-version: 1.4.1+8
+version: 1.4.2+9
 
 environment:
   sdk: ^3.11.1

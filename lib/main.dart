@@ -20,43 +20,82 @@ Future<void> main() async {
     debugPrint('FlutterError: ${details.exceptionAsString()}');
   };
 
-  await runZonedGuarded(() async {
-    // Initialize Hive
-    await Hive.initFlutter();
-    Hive.registerAdapter(DbTypeAdapter());
-    Hive.registerAdapter(DbConnectionAdapter());
+  await runZonedGuarded(
+    () async {
+      // Initialize Hive
+      await Hive.initFlutter();
+      Hive.registerAdapter(DbTypeAdapter());
+      Hive.registerAdapter(DbConnectionAdapter());
 
-    // Open settings box for onboarding flag
-    final settingsBox = await Hive.openBox('settings');
-    final onboardingDone =
-        settingsBox.get('onboarding_complete', defaultValue: false) as bool;
+      // Open settings box for onboarding flag
+      final settingsBox = await Hive.openBox('settings');
+      final onboardingDone =
+          settingsBox.get('onboarding_complete', defaultValue: false) as bool;
 
-    // Open additional Hive boxes
-    await Hive.openBox('shell_history');
-    await Hive.openBox('chat_history');
+      final secureStorage = SecureStorageService();
+      ConnectionRepository repository;
+      try {
+        // Chat and shell history hold query results, so encrypt them too.
+        await _openEncrypted('shell_history', secureStorage, settingsBox);
+        await _openEncrypted('chat_history', secureStorage, settingsBox);
+        repository = await ConnectionRepository.create(secureStorage);
+      } catch (e) {
+        // Never delete the saved connections on a read error.
+        debugPrint('Failed to open local storage: ${e.runtimeType}');
+        runApp(const _StorageErrorApp());
+        return;
+      }
 
-    // Create repository (now with encrypted Hive box)
-    final secureStorage = SecureStorageService();
-    ConnectionRepository repository;
-    try {
-      repository = await ConnectionRepository.create(secureStorage);
-    } catch (e) {
-      // If encrypted box fails (e.g. key changed), delete and recreate
-      debugPrint('Failed to open encrypted box, resetting: $e');
-      await Hive.deleteBoxFromDisk('connections');
-      repository = await ConnectionRepository.create(secureStorage);
-    }
+      runApp(
+        ProviderScope(
+          overrides: [
+            connectionRepositoryProvider.overrideWithValue(repository),
+            onboardingCompleteProvider.overrideWith((ref) => onboardingDone),
+          ],
+          child: const DbLinkerApp(),
+        ),
+      );
+    },
+    (error, stack) {
+      debugPrint('Uncaught error: $error\n$stack');
+    },
+  );
+}
 
-    runApp(
-      ProviderScope(
-        overrides: [
-          connectionRepositoryProvider.overrideWithValue(repository),
-          onboardingCompleteProvider.overrideWith((ref) => onboardingDone),
-        ],
-        child: const DbLinkerApp(),
+/// Opens [name] encrypted, moving plaintext entries from older versions once.
+Future<void> _openEncrypted(
+  String name,
+  SecureStorageService secureStorage,
+  Box settings,
+) async {
+  final cipher = HiveAesCipher(await secureStorage.getHiveEncryptionKey());
+  final flag = 'encrypted_$name';
+  final old = <dynamic, dynamic>{};
+  if (settings.get(flag) != true && await Hive.boxExists(name)) {
+    final plain = await Hive.openBox(name);
+    old.addAll(plain.toMap());
+    await plain.deleteFromDisk();
+  }
+  final box = await Hive.openBox(name, encryptionCipher: cipher);
+  if (old.isNotEmpty) await box.putAll(old);
+  await settings.put(flag, true);
+}
+
+class _StorageErrorApp extends StatelessWidget {
+  const _StorageErrorApp();
+
+  @override
+  Widget build(BuildContext context) => const MaterialApp(
+    home: Scaffold(
+      body: Center(
+        child: Padding(
+          padding: EdgeInsets.all(24),
+          child: Text(
+            'Could not read local storage. Restart the app. '
+            'If this keeps happening, contact support@sanglimsoft.com.',
+          ),
+        ),
       ),
-    );
-  }, (error, stack) {
-    debugPrint('Uncaught error: $error\n$stack');
-  });
+    ),
+  );
 }

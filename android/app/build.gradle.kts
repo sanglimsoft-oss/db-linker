@@ -46,10 +46,11 @@ android {
 
     buildTypes {
         release {
+            // key.properties 가 없으면 서명 없이 만든다. 디버그 키로 서명하지 않는다.
             signingConfig = if (keystorePropertiesFile.exists()) {
                 signingConfigs.getByName("release")
             } else {
-                signingConfigs.getByName("debug")
+                null
             }
         }
     }

@@ -1,3 +1,4 @@
+import '../core/utils/secure_url.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:dio/dio.dart';
@@ -24,29 +25,33 @@ class LlmService extends BaseLlmService {
   final Dio _dio;
   final String model;
 
-  LlmService({
-    required String apiKey,
-    String baseUrl = '',
-    String model = '',
-  })  : model = model.isNotEmpty ? model : 'gpt-4o-mini',
-        _dio = Dio(BaseOptions(
-          baseUrl: baseUrl.isNotEmpty ? baseUrl : 'https://api.openai.com/v1',
+  LlmService({required String apiKey, String baseUrl = '', String model = ''})
+    : model = model.isNotEmpty ? model : 'gpt-4o-mini',
+      _dio = Dio(
+        BaseOptions(
+          baseUrl: secureUrl(
+            baseUrl.isNotEmpty ? baseUrl : 'https://api.openai.com/v1',
+          ),
           headers: {
             'Authorization': 'Bearer $apiKey',
             'Content-Type': 'application/json',
           },
           connectTimeout: const Duration(seconds: 15),
           receiveTimeout: const Duration(seconds: 60),
-        ));
+        ),
+      );
 
   @override
   Future<String> chat(List<LlmMessage> messages) async {
     try {
-      final response = await _dio.post('/chat/completions', data: {
-        'model': model,
-        'messages': messages.map((m) => m.toJson()).toList(),
-        'temperature': 0,
-      });
+      final response = await _dio.post(
+        '/chat/completions',
+        data: {
+          'model': model,
+          'messages': messages.map((m) => m.toJson()).toList(),
+          'temperature': 0,
+        },
+      );
       return response.data['choices'][0]['message']['content'] as String;
     } on DioException catch (e) {
       throw handleDioError(e, serviceName: 'LLM');
@@ -104,11 +109,10 @@ class AnthropicLlmService extends BaseLlmService {
   final Dio _dio;
   final String model;
 
-  AnthropicLlmService({
-    required String apiKey,
-    String model = '',
-  })  : model = model.isNotEmpty ? model : 'claude-sonnet-4-6',
-        _dio = Dio(BaseOptions(
+  AnthropicLlmService({required String apiKey, String model = ''})
+    : model = model.isNotEmpty ? model : 'claude-sonnet-4-6',
+      _dio = Dio(
+        BaseOptions(
           baseUrl: 'https://api.anthropic.com/v1',
           headers: {
             'x-api-key': apiKey,
@@ -117,10 +121,13 @@ class AnthropicLlmService extends BaseLlmService {
           },
           connectTimeout: const Duration(seconds: 15),
           receiveTimeout: const Duration(seconds: 120),
-        ));
+        ),
+      );
 
-  Map<String, dynamic> _buildRequest(List<LlmMessage> messages,
-      {bool stream = false}) {
+  Map<String, dynamic> _buildRequest(
+    List<LlmMessage> messages, {
+    bool stream = false,
+  }) {
     // Extract system message (Anthropic uses top-level 'system' field)
     final systemMsg = messages.where((m) => m.role == 'system').firstOrNull;
     final chatMessages = messages
@@ -141,11 +148,12 @@ class AnthropicLlmService extends BaseLlmService {
   @override
   Future<String> chat(List<LlmMessage> messages) async {
     try {
-      final response =
-          await _dio.post('/messages', data: _buildRequest(messages));
+      final response = await _dio.post(
+        '/messages',
+        data: _buildRequest(messages),
+      );
       final content = response.data['content'] as List;
-      final textBlocks =
-          content.where((b) => b['type'] == 'text').toList();
+      final textBlocks = content.where((b) => b['type'] == 'text').toList();
       if (textBlocks.isEmpty) return '';
       return textBlocks.first['text'] as String;
     } on DioException catch (e) {

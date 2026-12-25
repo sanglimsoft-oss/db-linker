@@ -1,3 +1,4 @@
+import '../../core/utils/secure_url.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -84,16 +85,16 @@ class _AddConnectionScreenState extends ConsumerState<AddConnectionScreen> {
       if (_dbType == DbType.supabase) {
         final response = await dio.get(
           '$url/rest/v1/',
-          options: Options(headers: {
-            'apikey': key,
-            'Authorization': 'Bearer $key',
-          }),
+          options: Options(
+            headers: {'apikey': key, 'Authorization': 'Bearer $key'},
+          ),
         );
         if (response.statusCode == 200 && response.data is Map) {
           final paths = (response.data['paths'] as Map?)?.keys ?? [];
           final tableCount = paths
-              .where((p) =>
-                  p.toString() != '/' && !p.toString().startsWith('/rpc/'))
+              .where(
+                (p) => p.toString() != '/' && !p.toString().startsWith('/rpc/'),
+              )
               .length;
           setState(() {
             _testSuccess = true;
@@ -107,14 +108,13 @@ class _AddConnectionScreenState extends ConsumerState<AddConnectionScreen> {
           });
         }
       } else {
-        final host = url.startsWith('http') ? url : 'https://$url';
+        final host = secureUrl(url.startsWith('http') ? url : 'https://$url');
         final response = await dio.post(
           '$host/describe_index_stats',
           data: {},
-          options: Options(headers: {
-            'Api-Key': key,
-            'Content-Type': 'application/json',
-          }),
+          options: Options(
+            headers: {'Api-Key': key, 'Content-Type': 'application/json'},
+          ),
         );
         if (response.statusCode == 200) {
           final count = response.data['totalVectorCount'] ?? 0;
@@ -153,23 +153,23 @@ class _AddConnectionScreenState extends ConsumerState<AddConnectionScreen> {
         await notifier.update(
           id: widget.editConnectionId!,
           name: _nameController.text.trim(),
-          hostUrl: _urlController.text.trim(),
+          hostUrl: secureUrl(_urlController.text),
           apiKey: _apiKeyController.text.trim(),
         );
       } else {
         await notifier.add(
           name: _nameController.text.trim(),
           dbType: _dbType,
-          hostUrl: _urlController.text.trim(),
+          hostUrl: secureUrl(_urlController.text),
           apiKey: _apiKeyController.text.trim(),
         );
       }
       if (mounted) context.pop();
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${tr('error')}: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('${tr('error')}: $e')));
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -183,7 +183,8 @@ class _AddConnectionScreenState extends ConsumerState<AddConnectionScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-            _isEditing ? tr('edit_connection_title') : tr('add_connection_title')),
+          _isEditing ? tr('edit_connection_title') : tr('add_connection_title'),
+        ),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -194,8 +195,10 @@ class _AddConnectionScreenState extends ConsumerState<AddConnectionScreen> {
             children: [
               // DB Type
               if (!_isEditing) ...[
-                Text(tr('db_type'),
-                    style: Theme.of(context).textTheme.titleSmall),
+                Text(
+                  tr('db_type'),
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
                 const SizedBox(height: 8),
                 SegmentedButton<DbType>(
                   showSelectedIcon: false,
@@ -223,8 +226,9 @@ class _AddConnectionScreenState extends ConsumerState<AddConnectionScreen> {
                   hintText: tr('connection_name_hint'),
                   prefixIcon: const Icon(Icons.label_outline),
                 ),
-                validator: (v) =>
-                    (v == null || v.trim().isEmpty) ? tr('name_required') : null,
+                validator: (v) => (v == null || v.trim().isEmpty)
+                    ? tr('name_required')
+                    : null,
               ),
               const SizedBox(height: 16),
 
@@ -259,9 +263,9 @@ class _AddConnectionScreenState extends ConsumerState<AddConnectionScreen> {
                   helperMaxLines: 1,
                   prefixIcon: const Icon(Icons.key),
                   suffixIcon: IconButton(
-                    icon: Icon(_obscureApiKey
-                        ? Icons.visibility
-                        : Icons.visibility_off),
+                    icon: Icon(
+                      _obscureApiKey ? Icons.visibility : Icons.visibility_off,
+                    ),
                     onPressed: () =>
                         setState(() => _obscureApiKey = !_obscureApiKey),
                   ),
@@ -284,8 +288,7 @@ class _AddConnectionScreenState extends ConsumerState<AddConnectionScreen> {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Icon(Icons.wifi_tethering),
-                label:
-                    Text(_isTesting ? tr('testing') : tr('test_connection')),
+                label: Text(_isTesting ? tr('testing') : tr('test_connection')),
               ),
 
               if (_testResult != null)
@@ -296,12 +299,16 @@ class _AddConnectionScreenState extends ConsumerState<AddConnectionScreen> {
                     decoration: BoxDecoration(
                       color: _testSuccess == true
                           ? const Color(0xFF16A34A).withValues(alpha: 0.08)
-                          : Theme.of(context).colorScheme.errorContainer.withValues(alpha: 0.4),
+                          : Theme.of(
+                              context,
+                            ).colorScheme.errorContainer.withValues(alpha: 0.4),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
                         color: _testSuccess == true
                             ? const Color(0xFF16A34A).withValues(alpha: 0.3)
-                            : Theme.of(context).colorScheme.error.withValues(alpha: 0.3),
+                            : Theme.of(
+                                context,
+                              ).colorScheme.error.withValues(alpha: 0.3),
                       ),
                     ),
                     child: Row(
@@ -317,8 +324,10 @@ class _AddConnectionScreenState extends ConsumerState<AddConnectionScreen> {
                         ),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: Text(_testResult!,
-                              style: Theme.of(context).textTheme.bodySmall),
+                          child: Text(
+                            _testResult!,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
                         ),
                       ],
                     ),
@@ -338,7 +347,8 @@ class _AddConnectionScreenState extends ConsumerState<AddConnectionScreen> {
                       )
                     : const Icon(Icons.save),
                 label: Text(
-                    _isEditing ? tr('update_connection') : tr('save_connection')),
+                  _isEditing ? tr('update_connection') : tr('save_connection'),
+                ),
               ),
             ],
           ),

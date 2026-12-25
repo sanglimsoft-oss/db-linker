@@ -50,8 +50,9 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
     });
 
     try {
-      final service =
-          await ref.read(supabaseServiceProvider(widget.connectionId).future);
+      final service = await ref.read(
+        supabaseServiceProvider(widget.connectionId).future,
+      );
       final columns = await service.getTableSchema(tableName);
       setState(() {
         _columns = columns;
@@ -78,8 +79,9 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
     });
 
     try {
-      final service =
-          await ref.read(supabaseServiceProvider(widget.connectionId).future);
+      final service = await ref.read(
+        supabaseServiceProvider(widget.connectionId).future,
+      );
       final data = await service.queryTable(
         _selectedTable!,
         limit: _limit,
@@ -138,16 +140,20 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
 
   // ─── CRUD ───
 
-  ColumnInfo? get _primaryKeyColumn =>
-      _columns.where((c) => c.isPrimaryKey).firstOrNull;
+  // Editing by one column of a composite key could change several rows.
+  ColumnInfo? get _primaryKeyColumn {
+    final keys = _columns.where((c) => c.isPrimaryKey).toList();
+    return keys.length == 1 ? keys.first : null;
+  }
 
   void _showInsertDialog() {
     _showRowDialog(
       title: tr('insert_row'),
       initialData: {},
       onConfirm: (data) async {
-        final service =
-            await ref.read(supabaseServiceProvider(widget.connectionId).future);
+        final service = await ref.read(
+          supabaseServiceProvider(widget.connectionId).future,
+        );
         await service.insertRow(_selectedTable!, data);
         if (mounted) {
           showAppSnackBar(context, tr('insert_success'));
@@ -164,10 +170,10 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
       onConfirm: (data) async {
         final pk = _primaryKeyColumn;
         if (pk == null) throw Exception('No primary key found');
-        final service =
-            await ref.read(supabaseServiceProvider(widget.connectionId).future);
-        await service.updateRow(
-            _selectedTable!, pk.name, row[pk.name], data);
+        final service = await ref.read(
+          supabaseServiceProvider(widget.connectionId).future,
+        );
+        await service.updateRow(_selectedTable!, pk.name, row[pk.name], data);
         if (mounted) {
           showAppSnackBar(context, tr('update_success'));
           _loadRows();
@@ -206,8 +212,9 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
     if (confirmed != true) return;
 
     try {
-      final service =
-          await ref.read(supabaseServiceProvider(widget.connectionId).future);
+      final service = await ref.read(
+        supabaseServiceProvider(widget.connectionId).future,
+      );
       await service.deleteRow(_selectedTable!, pk.name, row[pk.name]);
       if (mounted) {
         showAppSnackBar(context, tr('delete_success'));
@@ -224,7 +231,9 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
     required Future<void> Function(Map<String, dynamic>) onConfirm,
   }) {
     final controllers = <String, TextEditingController>{};
-    final editableColumns = _columns.where((c) => !c.isPrimaryKey || initialData.isEmpty).toList();
+    final editableColumns = _columns
+        .where((c) => !c.isPrimaryKey || initialData.isEmpty)
+        .toList();
     // For insert, skip auto-generated primary key columns
     final insertColumns = initialData.isEmpty
         ? _columns.where((c) => !c.isPrimaryKey).toList()
@@ -233,8 +242,9 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
     final targetColumns = initialData.isEmpty ? insertColumns : editableColumns;
 
     for (final col in targetColumns) {
-      controllers[col.name] =
-          TextEditingController(text: initialData[col.name]?.toString() ?? '');
+      controllers[col.name] = TextEditingController(
+        text: initialData[col.name]?.toString() ?? '',
+      );
     }
 
     showDialog(
@@ -258,7 +268,9 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
                         hintText: col.displayType,
                         isDense: true,
                       ),
-                      maxLines: col.type == 'object' || col.type == 'array' ? 4 : 1,
+                      maxLines: col.type == 'object' || col.type == 'array'
+                          ? 4
+                          : 1,
                     ),
                   );
                 }).toList(),
@@ -268,7 +280,9 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
           actions: [
             TextButton(
               onPressed: () {
-                for (final c in controllers.values) { c.dispose(); }
+                for (final c in controllers.values) {
+                  c.dispose();
+                }
                 Navigator.pop(ctx);
               },
               child: Text(tr('cancel')),
@@ -278,10 +292,14 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
                 final data = <String, dynamic>{};
                 for (final col in targetColumns) {
                   final raw = controllers[col.name]!.text.trim();
-                  if (raw.isEmpty) { continue; }
+                  if (raw.isEmpty) {
+                    continue;
+                  }
                   data[col.name] = raw;
                 }
-                for (final c in controllers.values) { c.dispose(); }
+                for (final c in controllers.values) {
+                  c.dispose();
+                }
                 Navigator.pop(ctx);
                 try {
                   await onConfirm(data);
@@ -310,10 +328,9 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
               return ListTile(
                 dense: true,
                 selected: isSelected,
-                selectedTileColor: Theme.of(context)
-                    .colorScheme
-                    .primaryContainer
-                    .withValues(alpha: 0.3),
+                selectedTileColor: Theme.of(
+                  context,
+                ).colorScheme.primaryContainer.withValues(alpha: 0.3),
                 leading: const Icon(Icons.table_chart_outlined, size: 18),
                 title: Text(table, style: const TextStyle(fontSize: 13)),
                 onTap: () => _selectTable(table),
@@ -358,20 +375,26 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
                   case 'csv':
                     await CsvExporter.copyToClipboard(_rows);
                     if (context.mounted) {
-                      showAppSnackBar(context,
-                          'CSV copied to clipboard (${_rows.length} rows)');
+                      showAppSnackBar(
+                        context,
+                        'CSV copied to clipboard (${_rows.length} rows)',
+                      );
                     }
                   case 'json':
                     await CsvExporter.copyAsJson(_rows);
                     if (context.mounted) {
-                      showAppSnackBar(context,
-                          'JSON copied to clipboard (${_rows.length} rows)');
+                      showAppSnackBar(
+                        context,
+                        'JSON copied to clipboard (${_rows.length} rows)',
+                      );
                     }
                   case 'markdown':
                     await CsvExporter.copyAsMarkdown(_rows);
                     if (context.mounted) {
-                      showAppSnackBar(context,
-                          'Markdown copied to clipboard (${_rows.length} rows)');
+                      showAppSnackBar(
+                        context,
+                        'Markdown copied to clipboard (${_rows.length} rows)',
+                      );
                     }
                 }
               },
@@ -379,7 +402,9 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
                 const PopupMenuItem(value: 'csv', child: Text('Copy as CSV')),
                 const PopupMenuItem(value: 'json', child: Text('Copy as JSON')),
                 PopupMenuItem(
-                    value: 'markdown', child: Text(tr('export_markdown'))),
+                  value: 'markdown',
+                  child: Text(tr('export_markdown')),
+                ),
               ],
             ),
           IconButton(
@@ -389,8 +414,7 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (_) =>
-                      RpcScreen(connectionId: widget.connectionId),
+                  builder: (_) => RpcScreen(connectionId: widget.connectionId),
                 ),
               );
             },
@@ -405,21 +429,24 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
               children: [
                 Container(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: 12, vertical: 8),
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
                   width: double.infinity,
-                  color: Theme.of(context)
-                      .colorScheme
-                      .surfaceContainerHighest
-                      .withValues(alpha: 0.3),
-                  child: Text('Tables',
-                      style: Theme.of(context).textTheme.labelLarge),
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+                  child: Text(
+                    'Tables',
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
                 ),
                 Expanded(
                   child: ref
                       .watch(tableListProvider(widget.connectionId))
                       .when(
-                        loading: () => const Center(
-                            child: CircularProgressIndicator()),
+                        loading: () =>
+                            const Center(child: CircularProgressIndicator()),
                         error: (e, _) => Center(
                           child: Padding(
                             padding: const EdgeInsets.all(16),
@@ -428,22 +455,23 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
                               children: [
                                 const Icon(Icons.error_outline, size: 32),
                                 const SizedBox(height: 8),
-                                Text(e.toString(),
-                                    style:
-                                        Theme.of(context).textTheme.bodySmall,
-                                    textAlign: TextAlign.center),
+                                Text(
+                                  e.toString(),
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                  textAlign: TextAlign.center,
+                                ),
                                 const SizedBox(height: 8),
                                 TextButton(
                                   onPressed: () => ref.invalidate(
-                                      tableListProvider(widget.connectionId)),
+                                    tableListProvider(widget.connectionId),
+                                  ),
                                   child: Text(tr('retry')),
                                 ),
                               ],
                             ),
                           ),
                         ),
-                        data: (tables) =>
-                            _buildTableList(context, tables),
+                        data: (tables) => _buildTableList(context, tables),
                       ),
                 ),
               ],
@@ -468,15 +496,13 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
     return Column(
       children: [
         if (_columns.isNotEmpty)
-          FilterBuilder(
-            columns: _columns,
-            onApply: _applyFilters,
-          ),
+          FilterBuilder(columns: _columns, onApply: _applyFilters),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
             border: Border(
-                bottom: BorderSide(color: Theme.of(context).dividerColor)),
+              bottom: BorderSide(color: Theme.of(context).dividerColor),
+            ),
           ),
           child: Row(
             children: [
@@ -486,11 +512,15 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
                   child: Row(
                     children: [
                       if (_totalCount != null)
-                        Text('Total: $_totalCount rows',
-                            style: Theme.of(context).textTheme.bodySmall),
+                        Text(
+                          'Total: $_totalCount rows',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
                       const SizedBox(width: 8),
-                      Text('Showing: ${_rows.length}',
-                          style: Theme.of(context).textTheme.bodySmall),
+                      Text(
+                        'Showing: ${_rows.length}',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
                       if (_filters.isNotEmpty) ...[
                         const SizedBox(width: 8),
                         Chip(
@@ -505,40 +535,38 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
                   ),
                 ),
               ),
-              if (_rows.length >= _offset + _limit &&
-                  _rows.length < _maxRows)
+              if (_rows.length >= _offset + _limit && _rows.length < _maxRows)
                 TextButton.icon(
                   onPressed: _isLoadingRows ? null : _loadMore,
                   icon: const Icon(Icons.arrow_downward, size: 14),
-                  label: Text(tr('load_more'),
-                      style: const TextStyle(fontSize: 12)),
+                  label: Text(
+                    tr('load_more'),
+                    style: const TextStyle(fontSize: 12),
+                  ),
                 ),
             ],
           ),
         ),
         Expanded(
           child: _error != null && _rows.isEmpty
-              ? ErrorRetryWidget(
-                  message: _error!,
-                  onRetry: () => _loadRows(),
-                )
+              ? ErrorRetryWidget(message: _error!, onRetry: () => _loadRows())
               : _isLoadingRows && _rows.isEmpty
-                  ? const Center(child: CircularProgressIndicator())
-                  : _rows.isEmpty
-                      ? const Center(child: Text('No data'))
-                      : DataTableView(
-                          columns: _columns,
-                          rows: _rows,
-                          orderBy: _orderBy,
-                          ascending: _ascending,
-                          onSort: _sortBy,
-                          onRowEdit: _columns.any((c) => c.isPrimaryKey)
-                              ? _showEditDialog
-                              : null,
-                          onRowDelete: _columns.any((c) => c.isPrimaryKey)
-                              ? _showDeleteDialog
-                              : null,
-                        ),
+              ? const Center(child: CircularProgressIndicator())
+              : _rows.isEmpty
+              ? const Center(child: Text('No data'))
+              : DataTableView(
+                  columns: _columns,
+                  rows: _rows,
+                  orderBy: _orderBy,
+                  ascending: _ascending,
+                  onSort: _sortBy,
+                  onRowEdit: _columns.any((c) => c.isPrimaryKey)
+                      ? _showEditDialog
+                      : null,
+                  onRowDelete: _columns.any((c) => c.isPrimaryKey)
+                      ? _showDeleteDialog
+                      : null,
+                ),
         ),
       ],
     );

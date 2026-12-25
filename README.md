@@ -13,7 +13,7 @@
 
 <img src="https://img.shields.io/badge/iOS-000000?style=flat-square&logo=apple&logoColor=white" style="display:inline-block; margin:2px;" />
 <img src="https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white" style="display:inline-block; margin:2px;" />
-<img src="https://img.shields.io/badge/version-1.4.0%2B7-blue?style=flat-square" style="display:inline-block; margin:2px;" />
+<img src="https://img.shields.io/badge/version-1.4.2%2B9-blue?style=flat-square" style="display:inline-block; margin:2px;" />
 <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" style="display:inline-block; margin:2px;" />
 
 <br/>

@@ -1,3 +1,4 @@
+import '../core/utils/secure_url.dart';
 import 'package:dio/dio.dart';
 
 class PineconeMatch {
@@ -18,7 +19,9 @@ class PineconeMatch {
       id: json['id'] as String,
       score: (json['score'] as num).toDouble(),
       metadata: json['metadata'] as Map<String, dynamic>?,
-      values: (json['values'] as List?)?.map((v) => (v as num).toDouble()).toList(),
+      values: (json['values'] as List?)
+          ?.map((v) => (v as num).toDouble())
+          .toList(),
     );
   }
 }
@@ -31,7 +34,8 @@ class PineconeQueryResult {
 
   factory PineconeQueryResult.fromJson(Map<String, dynamic> json) {
     return PineconeQueryResult(
-      matches: (json['matches'] as List?)
+      matches:
+          (json['matches'] as List?)
               ?.map((m) => PineconeMatch.fromJson(m))
               .toList() ??
           [],
@@ -56,8 +60,9 @@ class PineconeIndexStats {
     return PineconeIndexStats(
       totalVectorCount: json['totalVectorCount'] as int? ?? 0,
       dimension: json['dimension'] as int?,
-      namespaces:
-          ns.map((k, v) => MapEntry(k, (v['vectorCount'] as int?) ?? 0)),
+      namespaces: ns.map(
+        (k, v) => MapEntry(k, (v['vectorCount'] as int?) ?? 0),
+      ),
     );
   }
 }
@@ -65,20 +70,17 @@ class PineconeIndexStats {
 class PineconeService {
   final Dio _dio;
 
-  PineconeService({
-    required String indexHost,
-    required String apiKey,
-  }) : _dio = Dio(BaseOptions(
-          baseUrl: indexHost.startsWith('http')
-              ? indexHost
-              : 'https://$indexHost',
-          headers: {
-            'Api-Key': apiKey,
-            'Content-Type': 'application/json',
-          },
+  PineconeService({required String indexHost, required String apiKey})
+    : _dio = Dio(
+        BaseOptions(
+          baseUrl: secureUrl(
+            indexHost.startsWith('http') ? indexHost : 'https://$indexHost',
+          ),
+          headers: {'Api-Key': apiKey, 'Content-Type': 'application/json'},
           connectTimeout: const Duration(seconds: 10),
           receiveTimeout: const Duration(seconds: 30),
-        ));
+        ),
+      );
 
   Future<PineconeQueryResult> query({
     required List<double> vector,

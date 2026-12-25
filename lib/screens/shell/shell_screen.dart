@@ -42,22 +42,20 @@ class _ShellShortcut {
 
   Map<String, dynamic> toJson() => {'label': label, 'command': command};
 
-  factory _ShellShortcut.fromJson(Map<String, dynamic> json) =>
-      _ShellShortcut(
-        label: json['label'] as String,
-        command: json['command'] as String,
-      );
+  factory _ShellShortcut.fromJson(Map<String, dynamic> json) => _ShellShortcut(
+    label: json['label'] as String,
+    command: json['command'] as String,
+  );
 }
 
 const _defaultShortcuts = [
   _ShellShortcut(label: '\\dt', command: '\\dt', isDefault: true),
   _ShellShortcut(label: '\\df', command: '\\df', isDefault: true),
   _ShellShortcut(
-      label: 'SELECT *', command: 'SELECT * FROM  LIMIT 20', isDefault: true),
-  _ShellShortcut(
-      label: 'COUNT',
-      command: 'SELECT count(*) FROM ',
-      isDefault: true),
+    label: 'SELECT *',
+    command: 'SELECT * FROM  LIMIT 20',
+    isDefault: true,
+  ),
   _ShellShortcut(label: 'help', command: 'help', isDefault: true),
   _ShellShortcut(label: 'clear', command: 'clear', isDefault: true),
 ];
@@ -91,8 +89,16 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
   bool _isSqlCommand(String input) {
     final upper = input.trim().toUpperCase();
     const sqlPrefixes = [
-      'SELECT', 'INSERT', 'UPDATE', 'DELETE', 'CREATE', 'DROP', 'ALTER',
-      'WITH', 'EXPLAIN', 'ANALYZE',
+      'SELECT',
+      'INSERT',
+      'UPDATE',
+      'DELETE',
+      'CREATE',
+      'DROP',
+      'ALTER',
+      'WITH',
+      'EXPLAIN',
+      'ANALYZE',
     ];
     return sqlPrefixes.any((p) => upper.startsWith(p));
   }
@@ -100,11 +106,14 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
   @override
   void initState() {
     super.initState();
-    _entries.add(_ShellEntry(
-      text: 'DB Linker Shell v1.5.0\n'
-          'Type "help" for available commands, "\\?" for meta-commands.\n'
-          '─────────────────────────────────────────',
-    ));
+    _entries.add(
+      _ShellEntry(
+        text:
+            'DB Linker Shell v1.5.0\n'
+            'Type "help" for available commands, "\\?" for meta-commands.\n'
+            '─────────────────────────────────────────',
+      ),
+    );
     _loadShortcuts();
     _loadHistory();
   }
@@ -117,9 +126,12 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
   void _loadShortcuts() {
     final box = Hive.box('settings');
     final saved = box.get(_hiveKey) as List?;
-    final userShortcuts = saved
-            ?.map((e) =>
-                _ShellShortcut.fromJson(Map<String, dynamic>.from(e as Map)))
+    final userShortcuts =
+        saved
+            ?.map(
+              (e) =>
+                  _ShellShortcut.fromJson(Map<String, dynamic>.from(e as Map)),
+            )
             .toList() ??
         [];
     _shortcuts = [..._defaultShortcuts, ...userShortcuts];
@@ -155,8 +167,9 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
 
   Future<ShellCommandService> _getService() async {
     if (_shellService != null) return _shellService!;
-    final supabaseService =
-        await ref.read(supabaseServiceProvider(widget.connectionId).future);
+    final supabaseService = await ref.read(
+      supabaseServiceProvider(widget.connectionId).future,
+    );
     _shellService = ShellCommandService(supabaseService);
     return _shellService!;
   }
@@ -191,20 +204,19 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
 
       if (result.output.isNotEmpty) {
         setState(() {
-          _entries.add(_ShellEntry(
-            text: result.output,
-            isError: result.isError,
-            tableData: result.tableData,
-            elapsed: result.elapsed,
-          ));
+          _entries.add(
+            _ShellEntry(
+              text: result.output,
+              isError: result.isError,
+              tableData: result.tableData,
+              elapsed: result.elapsed,
+            ),
+          );
         });
       }
     } catch (e) {
       setState(() {
-        _entries.add(_ShellEntry(
-          text: 'Error: $e',
-          isError: true,
-        ));
+        _entries.add(_ShellEntry(text: 'Error: $e', isError: true));
       });
     } finally {
       _trimEntries();
@@ -329,7 +341,8 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
       builder: (ctx) => AlertDialog(
         title: Text(tr('delete_shortcut')),
         content: Text(
-            trArgs('delete_shortcut_confirm', {'name': shortcut.label})),
+          trArgs('delete_shortcut_confirm', {'name': shortcut.label}),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
@@ -341,8 +354,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
               _saveUserShortcuts();
               Navigator.pop(ctx);
             },
-            style:
-                FilledButton.styleFrom(backgroundColor: Colors.red.shade700),
+            style: FilledButton.styleFrom(backgroundColor: Colors.red.shade700),
             child: Text(tr('delete')),
           ),
         ],
@@ -365,17 +377,22 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(tr('shell_history'),
-                      style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    tr('shell_history'),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   TextButton(
                     onPressed: () async {
                       await ShellHistoryService.clear();
                       setState(() => _history.clear());
                       if (ctx.mounted) Navigator.pop(ctx);
                     },
-                    child: Text(tr('clear'),
-                        style: TextStyle(
-                            color: Theme.of(context).colorScheme.error)),
+                    child: Text(
+                      tr('clear'),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -388,15 +405,16 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                       controller: scrollCtrl,
                       itemCount: _history.length,
                       itemBuilder: (ctx, index) {
-                        final cmd =
-                            _history[_history.length - 1 - index];
+                        final cmd = _history[_history.length - 1 - index];
                         return ListTile(
                           dense: true,
                           leading: const Icon(Icons.history, size: 16),
                           title: Text(
                             cmd,
                             style: const TextStyle(
-                                fontFamily: 'monospace', fontSize: 13),
+                              fontFamily: 'monospace',
+                              fontSize: 13,
+                            ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -405,9 +423,10 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                             _inputController.text = cmd;
                             _inputController.selection =
                                 TextSelection.fromPosition(
-                              TextPosition(
-                                  offset: _inputController.text.length),
-                            );
+                                  TextPosition(
+                                    offset: _inputController.text.length,
+                                  ),
+                                );
                             _focusNode.requestFocus();
                           },
                         );
@@ -424,14 +443,14 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    final bgColor =
-        isDark ? DbColors.terminalBgDark : DbColors.terminalBgLight;
+    final bgColor = isDark ? DbColors.terminalBgDark : DbColors.terminalBgLight;
     const textColor = DbColors.terminalText;
     const promptColor = DbColors.terminalPrompt;
     const errorColor = DbColors.terminalError;
     const dimColor = DbColors.terminalDim;
-    final chipBg =
-        isDark ? DbColors.terminalChipBgDark : DbColors.terminalChipBgLight;
+    final chipBg = isDark
+        ? DbColors.terminalChipBgDark
+        : DbColors.terminalChipBgLight;
     final chipBorder = isDark
         ? DbColors.terminalChipBorderDark
         : DbColors.terminalChipBorderLight;
@@ -497,7 +516,9 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                                   ),
                                   Expanded(
                                     child: SqlHighlightText(
-                                        sql: entry.text, fontSize: 14),
+                                      sql: entry.text,
+                                      fontSize: 14,
+                                    ),
                                   ),
                                 ],
                               )
@@ -574,12 +595,10 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
               decoration: BoxDecoration(
                 color: bgColor,
                 border: Border(
-                  top: BorderSide(
-                      color: dimColor.withValues(alpha: 0.3)),
+                  top: BorderSide(color: dimColor.withValues(alpha: 0.3)),
                 ),
               ),
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               child: Row(
                 children: [
                   Text(
@@ -596,8 +615,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                       focusNode: _keyboardFocusNode,
                       onKeyEvent: (event) {
                         if (event is KeyDownEvent) {
-                          if (event.logicalKey ==
-                              LogicalKeyboardKey.arrowUp) {
+                          if (event.logicalKey == LogicalKeyboardKey.arrowUp) {
                             _handleHistoryUp();
                           } else if (event.logicalKey ==
                               LogicalKeyboardKey.arrowDown) {
@@ -660,7 +678,11 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
             Container(
               color: bgColor,
               padding: const EdgeInsets.only(
-                  left: 12, right: 4, bottom: 12, top: 2),
+                left: 12,
+                right: 4,
+                bottom: 12,
+                top: 2,
+              ),
               child: SizedBox(
                 height: 34,
                 child: ListView.separated(
@@ -673,7 +695,9 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                         onTap: _showAddShortcutDialog,
                         child: Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 6),
+                            horizontal: 10,
+                            vertical: 6,
+                          ),
                           decoration: BoxDecoration(
                             border: Border.all(
                               color: dimColor.withValues(alpha: 0.4),
@@ -692,7 +716,9 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                           _showDeleteShortcutDialog(shortcut, index),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 6),
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
                         decoration: BoxDecoration(
                           color: chipBg,
                           border: Border.all(color: chipBorder),
@@ -703,10 +729,12 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                           children: [
                             if (!shortcut.isDefault)
                               Padding(
-                                padding:
-                                    const EdgeInsets.only(right: 4),
-                                child: Icon(Icons.bookmark,
-                                    size: 12, color: promptColor),
+                                padding: const EdgeInsets.only(right: 4),
+                                child: Icon(
+                                  Icons.bookmark,
+                                  size: 12,
+                                  color: promptColor,
+                                ),
                               ),
                             Text(
                               shortcut.label,

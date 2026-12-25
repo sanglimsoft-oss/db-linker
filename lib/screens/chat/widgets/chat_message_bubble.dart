@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../../core/l10n/app_strings.dart';
 
 class ChatMessageBubble extends StatelessWidget {
   final String content;
@@ -31,16 +34,41 @@ class ChatMessageBubble extends StatelessWidget {
             bottomLeft: !isUser ? const Radius.circular(4) : null,
           ),
         ),
-        child: SelectableText(
-          _cleanResponse(content),
-          style: theme.textTheme.bodyMedium,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SelectableText(
+              _cleanResponse(content),
+              style: theme.textTheme.bodyMedium,
+            ),
+            if (!isUser && content.isNotEmpty)
+              IconButton(
+                icon: const Icon(Icons.flag_outlined, size: 18),
+                tooltip: tr('report_answer'),
+                visualDensity: VisualDensity.compact,
+                onPressed: _report,
+              ),
+          ],
         ),
       ),
     );
   }
 
-  static final _codeBlockActionPattern =
-      RegExp(r'```(?:json)?\s*\{[\s\S]*?\}\s*```');
+  // Nothing is sent until the user presses send in the mail app.
+  Future<void> _report() {
+    final body = content.length > 1000 ? content.substring(0, 1000) : content;
+    return launchUrl(
+      Uri.parse(
+        'mailto:support@sanglimsoft.com?subject=DB%20Linker%20AI%20report'
+        '&body=${Uri.encodeComponent(body)}',
+      ),
+    );
+  }
+
+  static final _codeBlockActionPattern = RegExp(
+    r'```(?:json)?\s*\{[\s\S]*?\}\s*```',
+  );
   static final _inlineActionPattern = RegExp(r'\{"action"[\s\S]*?\}');
 
   /// Remove JSON action blocks from display.
