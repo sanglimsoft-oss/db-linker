@@ -66,7 +66,9 @@ class _DataTableViewState extends State<DataTableView> {
 
   @override
   Widget build(BuildContext context) {
-    final hasNumeric = _numericColumns.isNotEmpty;
+    // Walks every row, so work it out once per build.
+    final numericColumns = _numericColumns;
+    final hasNumeric = numericColumns.isNotEmpty;
 
     return Column(
       children: [
@@ -118,7 +120,7 @@ class _DataTableViewState extends State<DataTableView> {
           ),
         Expanded(
           child: _mode == DataViewMode.chart && hasNumeric
-              ? ChartView(rows: widget.rows, numericColumns: _numericColumns)
+              ? ChartView(rows: widget.rows, numericColumns: numericColumns)
               : _buildTable(context),
         ),
       ],
