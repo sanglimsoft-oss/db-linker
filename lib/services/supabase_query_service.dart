@@ -81,7 +81,12 @@ class SupabaseQueryService {
   SupabaseQueryService({required String url, required String anonKey})
     : _url = url,
       _anonKey = anonKey,
-      _client = SupabaseClient(url, anonKey);
+      _client = SupabaseClient(
+        url,
+        anonKey,
+        // Nobody signs in here, so there is no token to keep refreshing.
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+      );
 
   Options get _authHeaders => Options(
     headers: {'apikey': _anonKey, 'Authorization': 'Bearer $_anonKey'},
