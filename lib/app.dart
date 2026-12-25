@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+
 import 'core/constants/app_constants.dart';
 import 'core/l10n/app_strings.dart';
 import 'core/theme/app_theme.dart';
@@ -26,6 +27,10 @@ class DbLinkerApp extends ConsumerWidget {
 
     if (!onboardingDone) {
       return MaterialApp(
+        builder: (context, child) => GestureDetector(
+          onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+          child: child,
+        ),
         title: AppConstants.appName,
         locale: locale,
         supportedLocales: supported,
@@ -40,9 +45,8 @@ class DbLinkerApp extends ConsumerWidget {
             Hive.box('settings').put('onboarding_complete', true);
             if (!termsAccepted) {
               Hive.box('settings').put('terms_accepted', true);
-              Hive.box(
-                'settings',
-              ).put('terms_accepted_at', DateTime.now().toIso8601String());
+              Hive.box('settings')
+                  .put('terms_accepted_at', DateTime.now().toIso8601String());
             }
             ref.read(onboardingCompleteProvider.notifier).state = true;
           },
@@ -51,6 +55,10 @@ class DbLinkerApp extends ConsumerWidget {
     }
 
     return MaterialApp.router(
+      builder: (context, child) => GestureDetector(
+        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        child: child,
+      ),
       title: AppConstants.appName,
       locale: locale,
       supportedLocales: supported,
