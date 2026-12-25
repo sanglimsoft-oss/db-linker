@@ -275,4 +275,8 @@ const esStrings = {
   'chart_view': 'Chart',
   'table_view': 'Table',
   'chart_no_numeric': 'No numeric columns to visualize',
+  'saved_filters': 'Filtros guardados',
+  'preset_name': 'Nombre',
+  'preset_needs_filter': 'Aplica primero un filtro u orden para guardarlo.',
+  'no_saved_filters': 'No hay filtros guardados para esta tabla.',
 };

@@ -1,4 +1,5 @@
 import 'package:hive/hive.dart';
+import 'saved_filter_service.dart';
 import 'package:uuid/uuid.dart';
 import '../core/constants/app_constants.dart';
 import '../models/db_connection.dart';
@@ -68,6 +69,9 @@ class ConnectionRepository {
   Future<void> delete(String id) async {
     await _box.delete(id);
     await _secureStorage.deleteApiKey(id);
+    if (Hive.isBoxOpen(SavedFilterService.boxName)) {
+      await SavedFilterService().deleteConnection(id);
+    }
   }
 
   Future<String?> getApiKey(String connectionId) {

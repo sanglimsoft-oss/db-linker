@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/l10n/app_strings.dart';
+import '../../services/saved_filter_service.dart';
+import 'widgets/saved_filter_sheet.dart';
 import '../../core/utils/csv_exporter.dart';
 import '../../core/widgets/app_snackbar.dart';
 import '../../core/widgets/error_dialog.dart';
@@ -33,6 +35,8 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
   int _offset = 0;
   String? _orderBy;
   bool _ascending = true;
+  // Rebuilds the filter editor after a preset replaces its rows.
+  int _presetRevision = 0;
   int? _totalCount;
   static const _limit = 50;
   static const _maxRows = 2000;
@@ -316,6 +320,40 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
     );
   }
 
+  void _applyPreset(SavedFilter preset) {
+    // The schema may have changed since the preset was saved.
+    final names = {for (final c in _columns) c.name};
+    setState(() {
+      _orderBy = names.contains(preset.orderBy) ? preset.orderBy : null;
+      _ascending = preset.ascending;
+      _presetRevision++;
+    });
+    _applyFilters([
+      for (final f in preset.filters)
+        if (names.contains(f.column)) f,
+    ]);
+  }
+
+  Future<void> _showSavedFilters() async {
+    final table = _selectedTable;
+    if (table == null) return;
+    final preset = await showModalBottomSheet<SavedFilter>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => SavedFilterSheet(
+        service: SavedFilterService(),
+        connectionId: widget.connectionId,
+        table: table,
+        filters: _filters,
+        orderBy: _orderBy,
+        ascending: _ascending,
+      ),
+    );
+    if (preset != null && mounted && _selectedTable == table) {
+      _applyPreset(preset);
+    }
+  }
+
   // ─── UI ───
 
   Widget _buildTableList(BuildContext context, List<String> tables) {
@@ -369,6 +407,12 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
               icon: const Icon(Icons.add_circle_outline),
               tooltip: tr('insert_row'),
               onPressed: _showInsertDialog,
+            ),
+          if (_columns.isNotEmpty)
+            IconButton(
+              icon: const Icon(Icons.bookmarks_outlined),
+              tooltip: tr('saved_filters'),
+              onPressed: _showSavedFilters,
             ),
           if (_rows.isNotEmpty)
             PopupMenuButton<String>(
@@ -500,7 +544,12 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
     return Column(
       children: [
         if (_columns.isNotEmpty)
-          FilterBuilder(columns: _columns, onApply: _applyFilters),
+          FilterBuilder(
+            key: ValueKey(_presetRevision),
+            columns: _columns,
+            initial: _presetRevision == 0 ? const [] : _filters,
+            onApply: _applyFilters,
+          ),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(

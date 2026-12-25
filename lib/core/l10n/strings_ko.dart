@@ -277,4 +277,8 @@ const koStrings = {
   'chart_view': '차트',
   'table_view': '테이블',
   'chart_no_numeric': '시각화할 숫자 컬럼이 없습니다',
+  'saved_filters': '저장한 필터',
+  'preset_name': '이름',
+  'preset_needs_filter': '저장하려면 먼저 필터나 정렬을 적용하세요.',
+  'no_saved_filters': '이 테이블에 저장한 필터가 없습니다.',
 };

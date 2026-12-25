@@ -257,4 +257,8 @@ const zhStrings = {
   'chart_view': 'Chart',
   'table_view': 'Table',
   'chart_no_numeric': 'No numeric columns to visualize',
+  'saved_filters': '已保存的筛选',
+  'preset_name': '名称',
+  'preset_needs_filter': '请先应用筛选或排序，然后再保存。',
+  'no_saved_filters': '此表还没有已保存的筛选。',
 };

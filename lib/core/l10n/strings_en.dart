@@ -288,4 +288,8 @@ const enStrings = {
   'chart_view': 'Chart',
   'table_view': 'Table',
   'chart_no_numeric': 'No numeric columns to visualize',
+  'saved_filters': 'Saved filters',
+  'preset_name': 'Preset name',
+  'preset_needs_filter': 'Apply a filter or sort first to save it.',
+  'no_saved_filters': 'No saved filters for this table.',
 };

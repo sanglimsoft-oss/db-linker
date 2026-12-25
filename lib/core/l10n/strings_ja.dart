@@ -261,4 +261,8 @@ const jaStrings = {
   'chart_view': 'Chart',
   'table_view': 'Table',
   'chart_no_numeric': 'No numeric columns to visualize',
+  'saved_filters': '保存したフィルター',
+  'preset_name': '名前',
+  'preset_needs_filter': '保存するには、先にフィルターか並べ替えを適用してください。',
+  'no_saved_filters': 'このテーブルに保存したフィルターはありません。',
 };

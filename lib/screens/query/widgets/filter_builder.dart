@@ -6,9 +6,11 @@ import '../../../core/theme/app_sizes.dart';
 class FilterBuilder extends StatefulWidget {
   final List<ColumnInfo> columns;
   final void Function(List<QueryFilter> filters) onApply;
+  final List<QueryFilter> initial;
 
   const FilterBuilder({
     super.key,
+    this.initial = const [],
     required this.columns,
     required this.onApply,
   });
@@ -20,6 +22,21 @@ class FilterBuilder extends StatefulWidget {
 class _FilterBuilderState extends State<FilterBuilder> {
   final List<_FilterRow> _filterRows = [];
   bool _expanded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    for (final f in widget.initial) {
+      _filterRows.add(
+        _FilterRow(
+          column: f.column,
+          operator: f.operator,
+          controller: TextEditingController(text: f.value),
+        ),
+      );
+    }
+    _expanded = _filterRows.isNotEmpty;
+  }
 
   static const _operators = {
     'eq': '=',

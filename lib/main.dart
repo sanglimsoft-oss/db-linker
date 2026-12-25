@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'models/db_connection.dart';
+import 'services/saved_filter_service.dart';
 import 'services/secure_storage_service.dart';
 import 'services/connection_repository.dart';
 import 'providers/connection_provider.dart';
@@ -37,6 +38,11 @@ Future<void> main() async {
       try {
         // Shell history can hold query values, so encrypt it too.
         await _openEncrypted('shell_history', secureStorage, settingsBox);
+        await _openEncrypted(
+          SavedFilterService.boxName,
+          secureStorage,
+          settingsBox,
+        );
         // The AI chat was removed; drop what older versions stored for it.
         await Hive.deleteBoxFromDisk('chat_history');
         await secureStorage.deleteApiKey('llm_api_key');

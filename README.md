@@ -25,6 +25,7 @@ DB Linker is an open-source app by SanglimSoft for iOS and Android. It connects 
   connection check
 - **Supabase tables**: discover tables and columns, page through rows, filter and sort, view the schema,
   insert, edit and delete rows
+- **Saved filters**: keep a table's filters and sort order as named presets
 - **Charts**: draw numeric columns of a result as a bar chart
 - **Export**: copy or export results as CSV or Markdown
 - **RPC**: run Postgres functions with generated forms

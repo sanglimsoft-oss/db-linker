@@ -276,4 +276,8 @@ const ruStrings = {
   'chart_view': 'Chart',
   'table_view': 'Table',
   'chart_no_numeric': 'No numeric columns to visualize',
+  'saved_filters': 'Сохранённые фильтры',
+  'preset_name': 'Название',
+  'preset_needs_filter': 'Сначала примените фильтр или сортировку.',
+  'no_saved_filters': 'Для этой таблицы нет сохранённых фильтров.',
 };
