@@ -164,7 +164,8 @@ const koStrings = {
   'embedding_api_setup': '임베딩 API 설정',
   'terms_disclaimer': '이용약관 및 면책조항',
   'terms_no_collection_title': '데이터 수집 없음',
-  'terms_no_collection_body': '개발사는 어떤 데이터도 수집하지 않습니다. 데이터는 사용자가 연결한 서비스(데이터베이스, 설정한 AI 제공자)로만 전송됩니다.',
+  'terms_no_collection_body':
+      '개발사는 어떤 데이터도 수집하지 않습니다. 데이터는 사용자가 연결한 서비스(데이터베이스, 설정한 AI 제공자)로만 전송됩니다.',
   'terms_user_responsibility_title': '사용자 책임',
   'terms_user_responsibility_body':
       'API 키와 데이터베이스 자격 증명의 관리는 사용자의 책임입니다. 자격 증명이 저장된 상태에서 신뢰할 수 없는 사람과 기기를 공유하지 마세요.',
@@ -203,15 +204,17 @@ const koStrings = {
       'OpenAI, Supabase, Pinecone 등 외부 서비스 이용 시 해당 서비스의 이용약관과 요금이 적용됩니다.',
   'terms_ai_data_title': 'AI 로 보내는 데이터',
   'terms_ai_data_desc': 'Pinecone 글자 검색을 쓰면 검색어가 설정한 임베딩 API 로 전송됩니다.',
-    'ai_consent_title': '검색어를 AI 제공자에게 보낼까요?',
-    'ai_consent_body': '검색하는 글이 직접 입력한 키·주소의 임베딩 API 로 전송됩니다. 개인정보나 민감한 정보는 넣지 마세요.',
-    'ai_consent_agree': '동의',
-    'privacy_policy': '개인정보 처리방침',
+  'ai_consent_title': '검색어를 AI 제공자에게 보낼까요?',
+  'ai_consent_body':
+      '검색하는 글이 직접 입력한 키·주소의 임베딩 API 로 전송됩니다. 개인정보나 민감한 정보는 넣지 마세요.',
+  'ai_consent_agree': '동의',
+  'privacy_policy': '개인정보 처리방침',
   'terms_disclaimer_title': '면책 조항',
   'terms_disclaimer_desc':
       '본 앱을 통한 데이터베이스 조회·수정·삭제 등 모든 작업의 결과에 대한 책임은 사용자에게 있습니다.',
   'terms_privacy_title': '개인정보',
-  'terms_privacy_desc': '개발사는 개인정보를 수집하지 않습니다. Pinecone 글자 검색을 쓰면 검색어가 설정한 임베딩 API 로 전송됩니다.',
+  'terms_privacy_desc':
+      '개발사는 개인정보를 수집하지 않습니다. Pinecone 글자 검색을 쓰면 검색어가 설정한 임베딩 API 로 전송됩니다.',
   'terms_agree': '위 내용을 확인하였으며 동의합니다',
 
   // Setup pages
@@ -254,7 +257,6 @@ const koStrings = {
   'check_connection': '연결 확인',
 
   // AI data
-
   'pinecone_no_embedding': '임베딩 API가 설정되지 않았습니다. 설정 > 임베딩 API 설정으로 이동하세요.',
   'top_results': '상위 {k}개 결과',
 

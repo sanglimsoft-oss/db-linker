@@ -1,25 +1,124 @@
 import 'package:flutter/material.dart';
 
 const _keywords = {
-  'SELECT', 'FROM', 'WHERE', 'AND', 'OR', 'NOT', 'IN', 'IS', 'NULL',
-  'AS', 'ON', 'JOIN', 'LEFT', 'RIGHT', 'INNER', 'OUTER', 'FULL', 'CROSS',
-  'INSERT', 'INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE', 'CREATE', 'DROP',
-  'TABLE', 'INDEX', 'VIEW', 'TRIGGER', 'PROCEDURE', 'FUNCTION', 'DATABASE',
-  'ALTER', 'ADD', 'COLUMN', 'CONSTRAINT', 'PRIMARY', 'KEY', 'FOREIGN',
-  'REFERENCES', 'UNIQUE', 'DEFAULT', 'NOT NULL', 'ORDER', 'BY', 'GROUP',
-  'HAVING', 'LIMIT', 'OFFSET', 'DISTINCT', 'ALL', 'UNION', 'INTERSECT',
-  'EXCEPT', 'CASE', 'WHEN', 'THEN', 'ELSE', 'END', 'IF', 'EXISTS',
-  'WITH', 'RECURSIVE', 'RETURNING', 'LIKE', 'ILIKE', 'BETWEEN', 'OVER',
-  'PARTITION', 'ROWS', 'RANGE', 'ASC', 'DESC', 'NULLS', 'FIRST', 'LAST',
-  'TRUE', 'FALSE', 'BEGIN', 'COMMIT', 'ROLLBACK', 'TRANSACTION',
+  'SELECT',
+  'FROM',
+  'WHERE',
+  'AND',
+  'OR',
+  'NOT',
+  'IN',
+  'IS',
+  'NULL',
+  'AS',
+  'ON',
+  'JOIN',
+  'LEFT',
+  'RIGHT',
+  'INNER',
+  'OUTER',
+  'FULL',
+  'CROSS',
+  'INSERT',
+  'INTO',
+  'VALUES',
+  'UPDATE',
+  'SET',
+  'DELETE',
+  'CREATE',
+  'DROP',
+  'TABLE',
+  'INDEX',
+  'VIEW',
+  'TRIGGER',
+  'PROCEDURE',
+  'FUNCTION',
+  'DATABASE',
+  'ALTER',
+  'ADD',
+  'COLUMN',
+  'CONSTRAINT',
+  'PRIMARY',
+  'KEY',
+  'FOREIGN',
+  'REFERENCES',
+  'UNIQUE',
+  'DEFAULT',
+  'NOT NULL',
+  'ORDER',
+  'BY',
+  'GROUP',
+  'HAVING',
+  'LIMIT',
+  'OFFSET',
+  'DISTINCT',
+  'ALL',
+  'UNION',
+  'INTERSECT',
+  'EXCEPT',
+  'CASE',
+  'WHEN',
+  'THEN',
+  'ELSE',
+  'END',
+  'IF',
+  'EXISTS',
+  'WITH',
+  'RECURSIVE',
+  'RETURNING',
+  'LIKE',
+  'ILIKE',
+  'BETWEEN',
+  'OVER',
+  'PARTITION',
+  'ROWS',
+  'RANGE',
+  'ASC',
+  'DESC',
+  'NULLS',
+  'FIRST',
+  'LAST',
+  'TRUE',
+  'FALSE',
+  'BEGIN',
+  'COMMIT',
+  'ROLLBACK',
+  'TRANSACTION',
 };
 
 const _functions = {
-  'COUNT', 'SUM', 'AVG', 'MIN', 'MAX', 'COALESCE', 'NULLIF', 'CAST',
-  'CONVERT', 'UPPER', 'LOWER', 'LENGTH', 'TRIM', 'SUBSTRING', 'REPLACE',
-  'CONCAT', 'NOW', 'CURRENT_TIMESTAMP', 'DATE', 'EXTRACT', 'TO_CHAR',
-  'TO_DATE', 'ARRAY_AGG', 'JSON_AGG', 'ROW_NUMBER', 'RANK', 'DENSE_RANK',
-  'LAG', 'LEAD', 'FIRST_VALUE', 'LAST_VALUE', 'STRING_AGG',
+  'COUNT',
+  'SUM',
+  'AVG',
+  'MIN',
+  'MAX',
+  'COALESCE',
+  'NULLIF',
+  'CAST',
+  'CONVERT',
+  'UPPER',
+  'LOWER',
+  'LENGTH',
+  'TRIM',
+  'SUBSTRING',
+  'REPLACE',
+  'CONCAT',
+  'NOW',
+  'CURRENT_TIMESTAMP',
+  'DATE',
+  'EXTRACT',
+  'TO_CHAR',
+  'TO_DATE',
+  'ARRAY_AGG',
+  'JSON_AGG',
+  'ROW_NUMBER',
+  'RANK',
+  'DENSE_RANK',
+  'LAG',
+  'LEAD',
+  'FIRST_VALUE',
+  'LAST_VALUE',
+  'STRING_AGG',
 };
 
 bool _isDigit(String ch) {
@@ -40,12 +139,24 @@ bool _isWordChar(String ch) => _isAlpha(ch) || _isDigit(ch);
 
 /// Tokenizes a SQL string into colored spans.
 List<TextSpan> tokenizeSql(String sql, {required bool isDark}) {
-  final keywordColor = isDark ? const Color(0xFF569CD6) : const Color(0xFF0000FF);
-  final functionColor = isDark ? const Color(0xFFDCDCAA) : const Color(0xFF795E26);
-  final stringColor = isDark ? const Color(0xFFCE9178) : const Color(0xFFA31515);
-  final numberColor = isDark ? const Color(0xFFB5CEA8) : const Color(0xFF098658);
-  final commentColor = isDark ? const Color(0xFF6A9955) : const Color(0xFF008000);
-  final defaultColor = isDark ? const Color(0xFFD4D4D4) : const Color(0xFF000000);
+  final keywordColor = isDark
+      ? const Color(0xFF569CD6)
+      : const Color(0xFF0000FF);
+  final functionColor = isDark
+      ? const Color(0xFFDCDCAA)
+      : const Color(0xFF795E26);
+  final stringColor = isDark
+      ? const Color(0xFFCE9178)
+      : const Color(0xFFA31515);
+  final numberColor = isDark
+      ? const Color(0xFFB5CEA8)
+      : const Color(0xFF098658);
+  final commentColor = isDark
+      ? const Color(0xFF6A9955)
+      : const Color(0xFF008000);
+  final defaultColor = isDark
+      ? const Color(0xFFD4D4D4)
+      : const Color(0xFF000000);
 
   final spans = <TextSpan>[];
   int i = 0;
@@ -55,7 +166,12 @@ List<TextSpan> tokenizeSql(String sql, {required bool isDark}) {
     if (i + 1 < sql.length && sql[i] == '-' && sql[i + 1] == '-') {
       final end = sql.indexOf('\n', i);
       final comment = end == -1 ? sql.substring(i) : sql.substring(i, end);
-      spans.add(TextSpan(text: comment, style: TextStyle(color: commentColor)));
+      spans.add(
+        TextSpan(
+          text: comment,
+          style: TextStyle(color: commentColor),
+        ),
+      );
       i = end == -1 ? sql.length : end;
       continue;
     }
@@ -64,7 +180,12 @@ List<TextSpan> tokenizeSql(String sql, {required bool isDark}) {
     if (i + 1 < sql.length && sql[i] == '/' && sql[i + 1] == '*') {
       final end = sql.indexOf('*/', i + 2);
       final comment = end == -1 ? sql.substring(i) : sql.substring(i, end + 2);
-      spans.add(TextSpan(text: comment, style: TextStyle(color: commentColor)));
+      spans.add(
+        TextSpan(
+          text: comment,
+          style: TextStyle(color: commentColor),
+        ),
+      );
       i = end == -1 ? sql.length : end + 2;
       continue;
     }
@@ -85,8 +206,12 @@ List<TextSpan> tokenizeSql(String sql, {required bool isDark}) {
           j++;
         }
       } // end string literal
-      spans.add(TextSpan(
-          text: sql.substring(i, j), style: TextStyle(color: stringColor)));
+      spans.add(
+        TextSpan(
+          text: sql.substring(i, j),
+          style: TextStyle(color: stringColor),
+        ),
+      );
       i = j;
       continue;
     }
@@ -94,9 +219,15 @@ List<TextSpan> tokenizeSql(String sql, {required bool isDark}) {
     // Number
     if (_isDigit(sql[i])) {
       int j = i;
-      while (j < sql.length && _isDigitOrDot(sql[j])) { j++; }
-      spans.add(TextSpan(
-          text: sql.substring(i, j), style: TextStyle(color: numberColor)));
+      while (j < sql.length && _isDigitOrDot(sql[j])) {
+        j++;
+      }
+      spans.add(
+        TextSpan(
+          text: sql.substring(i, j),
+          style: TextStyle(color: numberColor),
+        ),
+      );
       i = j;
       continue;
     }
@@ -104,7 +235,9 @@ List<TextSpan> tokenizeSql(String sql, {required bool isDark}) {
     // Identifier or keyword
     if (_isAlpha(sql[i])) {
       int j = i;
-      while (j < sql.length && _isWordChar(sql[j])) { j++; }
+      while (j < sql.length && _isWordChar(sql[j])) {
+        j++;
+      }
       final word = sql.substring(i, j);
       final upper = word.toUpperCase();
 
@@ -115,13 +248,26 @@ List<TextSpan> tokenizeSql(String sql, {required bool isDark}) {
         color = functionColor;
       }
       spans.add(
-          TextSpan(text: word, style: TextStyle(color: color, fontWeight: _keywords.contains(upper) ? FontWeight.w600 : FontWeight.normal)));
+        TextSpan(
+          text: word,
+          style: TextStyle(
+            color: color,
+            fontWeight: _keywords.contains(upper)
+                ? FontWeight.w600
+                : FontWeight.normal,
+          ),
+        ),
+      );
       i = j;
       continue;
     }
 
     spans.add(
-        TextSpan(text: sql[i], style: TextStyle(color: defaultColor)));
+      TextSpan(
+        text: sql[i],
+        style: TextStyle(color: defaultColor),
+      ),
+    );
     i++;
   }
 
@@ -133,11 +279,7 @@ class SqlHighlightText extends StatelessWidget {
   final String sql;
   final double fontSize;
 
-  const SqlHighlightText({
-    super.key,
-    required this.sql,
-    this.fontSize = 13,
-  });
+  const SqlHighlightText({super.key, required this.sql, this.fontSize = 13});
 
   @override
   Widget build(BuildContext context) {
@@ -145,7 +287,11 @@ class SqlHighlightText extends StatelessWidget {
     return SelectableText.rich(
       TextSpan(
         children: tokenizeSql(sql, isDark: isDark),
-        style: TextStyle(fontFamily: 'monospace', fontSize: fontSize, height: 1.4),
+        style: TextStyle(
+          fontFamily: 'monospace',
+          fontSize: fontSize,
+          height: 1.4,
+        ),
       ),
     );
   }

@@ -13,8 +13,11 @@ class EmbeddingModelPreset {
   final String id;
   final String label;
   final int dimensions;
-  const EmbeddingModelPreset(
-      {required this.id, required this.label, required this.dimensions});
+  const EmbeddingModelPreset({
+    required this.id,
+    required this.label,
+    required this.dimensions,
+  });
 }
 
 const hfEmbeddingModels = [
@@ -37,29 +40,30 @@ const hfEmbeddingModels = [
 
 // ─── Embedding ───
 
-final embeddingProviderProvider =
-    StateProvider<EmbeddingProviderType>((ref) {
-  final raw = Hive.box('settings')
-      .get('embedding_provider', defaultValue: 'custom') as String;
+final embeddingProviderProvider = StateProvider<EmbeddingProviderType>((ref) {
+  final raw =
+      Hive.box('settings').get('embedding_provider', defaultValue: 'custom')
+          as String;
   return raw == 'huggingface'
       ? EmbeddingProviderType.huggingface
       : EmbeddingProviderType.custom;
 });
 
-final embeddingKeyProvider =
-    StateNotifierProvider<_SecureKeyNotifier, String?>((ref) {
-  return _SecureKeyNotifier('embedding_api_key');
-});
+final embeddingKeyProvider = StateNotifierProvider<_SecureKeyNotifier, String?>(
+  (ref) {
+    return _SecureKeyNotifier('embedding_api_key');
+  },
+);
 
 final embeddingBaseUrlProvider =
     StateNotifierProvider<_HiveStringNotifier, String>((ref) {
-  return _HiveStringNotifier('embedding_base_url');
-});
+      return _HiveStringNotifier('embedding_base_url');
+    });
 
 final embeddingModelProvider =
     StateNotifierProvider<_HiveStringNotifier, String>((ref) {
-  return _HiveStringNotifier('embedding_model');
-});
+      return _HiveStringNotifier('embedding_model');
+    });
 
 // ─── Services ───
 
@@ -85,7 +89,7 @@ class _HiveStringNotifier extends StateNotifier<String> {
   final String _key;
 
   _HiveStringNotifier(this._key)
-      : super(Hive.box('settings').get(_key, defaultValue: '') as String);
+    : super(Hive.box('settings').get(_key, defaultValue: '') as String);
 
   void set(String value) {
     Hive.box('settings').put(_key, value);

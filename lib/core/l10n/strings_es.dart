@@ -136,7 +136,8 @@ const esStrings = {
   'supabase_do2': 'Filtrar por cualquier columna (=, >, <, contiene...)',
   'supabase_do3': 'Ordenar haciendo clic en encabezados de columna',
   'supabase_do4': 'Ejecutar funciones RPC con formularios autogenerados',
-  'supabase_note': 'Solo se muestran las tablas y funciones expuestas vía PostgREST.',
+  'supabase_note':
+      'Solo se muestran las tablas y funciones expuestas vía PostgREST.',
   'pinecone_credentials': 'Dónde encontrar tus credenciales',
   'pinecone_cred1': 'Ve a la consola de Pinecone',
   'pinecone_cred2': 'Selecciona tu índice > copia la URL "Host"',
@@ -171,7 +172,8 @@ const esStrings = {
   'embedding_api_setup': 'Configuración de Embedding API',
   'terms_disclaimer': 'Términos y aviso legal',
   'terms_no_collection_title': 'Sin recopilación de datos',
-  'terms_no_collection_body': 'El desarrollador no recopila ningún dato. Los datos solo van a los servicios que conectas (tu base de datos y los proveedores de IA que configures).',
+  'terms_no_collection_body':
+      'El desarrollador no recopila ningún dato. Los datos solo van a los servicios que conectas (tu base de datos y los proveedores de IA que configures).',
   'terms_user_responsibility_title': 'Responsabilidad del usuario',
   'terms_user_responsibility_body':
       'Eres responsable de gestionar tus propias claves API y credenciales de base de datos. No compartas tu dispositivo con personas no confiables mientras las credenciales estén almacenadas.',
@@ -199,7 +201,8 @@ const esStrings = {
   // Terms (onboarding)
   'terms_of_use': 'Términos de uso',
   'terms_local_title': 'Almacenamiento local',
-  'terms_local_desc': 'Las conexiones y claves API se guardan en tu dispositivo y solo se envían a los servicios que conectas.',
+  'terms_local_desc':
+      'Las conexiones y claves API se guardan en tu dispositivo y solo se envían a los servicios que conectas.',
   'terms_no_server_title': 'Sin servidor',
   'terms_no_server_desc':
       'DB Linker no tiene servidor. La app se comunica solo con las URLs que proporcionas.',
@@ -210,16 +213,19 @@ const esStrings = {
   'terms_external_api_desc':
       'Al usar servicios externos (OpenAI, Supabase, Pinecone), se aplican sus términos y precios.',
   'terms_ai_data_title': 'Datos enviados a la IA',
-  'terms_ai_data_desc': 'La búsqueda por texto de Pinecone envía tu texto a la API de embeddings que configures.',
-    'ai_consent_title': '¿Enviar la búsqueda a tu proveedor de IA?',
-    'ai_consent_body': 'El texto que buscas se envía a la API de embeddings cuya clave y dirección introdujiste. No incluyas datos personales o sensibles.',
-    'ai_consent_agree': 'Aceptar',
-    'privacy_policy': 'Política de privacidad',
+  'terms_ai_data_desc':
+      'La búsqueda por texto de Pinecone envía tu texto a la API de embeddings que configures.',
+  'ai_consent_title': '¿Enviar la búsqueda a tu proveedor de IA?',
+  'ai_consent_body':
+      'El texto que buscas se envía a la API de embeddings cuya clave y dirección introdujiste. No incluyas datos personales o sensibles.',
+  'ai_consent_agree': 'Aceptar',
+  'privacy_policy': 'Política de privacidad',
   'terms_disclaimer_title': 'Aviso legal',
   'terms_disclaimer_desc':
       'Eres el único responsable de todas las operaciones de base de datos (lectura, escritura, eliminación) realizadas a través de esta app.',
   'terms_privacy_title': 'Privacidad',
-  'terms_privacy_desc': 'El desarrollador no recopila datos personales. La búsqueda por texto de Pinecone envía tu texto a la API de embeddings que configures.',
+  'terms_privacy_desc':
+      'El desarrollador no recopila datos personales. La búsqueda por texto de Pinecone envía tu texto a la API de embeddings que configures.',
   'terms_agree': 'He leído y acepto lo anterior',
 
   // Setup pages

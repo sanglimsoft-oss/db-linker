@@ -27,23 +27,29 @@ class ShellCommandService {
   static const _cacheTtl = Duration(minutes: 5);
 
   // Pre-compiled regexes for performance
-  static final _rpcParenRegex =
-      RegExp(r'^rpc\s+(\w+)\s*\((.*)\)\s*$', caseSensitive: false);
-  static final _rpcJsonRegex =
-      RegExp(r'^rpc\s+(\w+)\s*(.*)', caseSensitive: false);
+  static final _rpcParenRegex = RegExp(
+    r'^rpc\s+(\w+)\s*\((.*)\)\s*$',
+    caseSensitive: false,
+  );
+  static final _rpcJsonRegex = RegExp(
+    r'^rpc\s+(\w+)\s*(.*)',
+    caseSensitive: false,
+  );
   static final _selectRegex = RegExp(
-      r'^select\s+(.*?)\s+from\s+(\w+)(.*)', caseSensitive: false);
+    r'^select\s+(.*?)\s+from\s+(\w+)(.*)',
+    caseSensitive: false,
+  );
   static final _whereRegex = RegExp(
-      r'where\s+(.+?)(?=\s+order|\s+limit|\s+offset|$)',
-      caseSensitive: false);
+    r'where\s+(.+?)(?=\s+order|\s+limit|\s+offset|$)',
+    caseSensitive: false,
+  );
   static final _orderByRegex = RegExp(
-      r'order\s+by\s+(\w+)(?:\s+(asc|desc))?', caseSensitive: false);
-  static final _limitRegex =
-      RegExp(r'limit\s+(\d+)', caseSensitive: false);
-  static final _offsetRegex =
-      RegExp(r'offset\s+(\d+)', caseSensitive: false);
-  static final _andSplitRegex =
-      RegExp(r'\s+and\s+', caseSensitive: false);
+    r'order\s+by\s+(\w+)(?:\s+(asc|desc))?',
+    caseSensitive: false,
+  );
+  static final _limitRegex = RegExp(r'limit\s+(\d+)', caseSensitive: false);
+  static final _offsetRegex = RegExp(r'offset\s+(\d+)', caseSensitive: false);
+  static final _andSplitRegex = RegExp(r'\s+and\s+', caseSensitive: false);
   static final _conditionRegex = RegExp(
     r'''(\w+)\s*(!=|<>|>=|<=|>|<|=|like|ilike|is\s+not\s+null|is\s+null)\s*['"]?([^'"]*?)['"]?\s*$''',
     caseSensitive: false,
@@ -55,11 +61,7 @@ class ShellCommandService {
   Future<ShellResult> execute(String input) async {
     final trimmed = input.trim();
     if (trimmed.isEmpty) {
-      return ShellResult(
-        command: input,
-        output: '',
-        elapsed: Duration.zero,
-      );
+      return ShellResult(command: input, output: '', elapsed: Duration.zero);
     }
 
     final sw = Stopwatch()..start();
@@ -84,7 +86,8 @@ class ShellCommandService {
   }
 
   Future<({String output, List<Map<String, dynamic>>? tableData})> _dispatch(
-      String input) async {
+    String input,
+  ) async {
     // Meta-commands start with backslash
     if (input.startsWith('\\')) {
       return _handleMetaCommand(input);
@@ -132,7 +135,7 @@ class ShellCommandService {
   // ─── Meta Commands ───
 
   Future<({String output, List<Map<String, dynamic>>? tableData})>
-      _handleMetaCommand(String input) async {
+  _handleMetaCommand(String input) async {
     final parts = input.split(RegExp(r'\s+'));
     final cmd = parts[0].toLowerCase();
     final arg = parts.length > 1 ? parts.sublist(1).join(' ') : null;
@@ -158,7 +161,10 @@ class ShellCommandService {
       case '\\?':
         return (output: _metaHelp(), tableData: null);
       case '\\conninfo':
-        return (output: 'Connected via Supabase PostgREST API', tableData: null);
+        return (
+          output: 'Connected via Supabase PostgREST API',
+          tableData: null,
+        );
       default:
         return (
           output: 'Unknown meta-command: $cmd\nType "\\?" for help.',
@@ -168,14 +174,12 @@ class ShellCommandService {
   }
 
   Future<({String output, List<Map<String, dynamic>>? tableData})>
-      _listTables() async {
+  _listTables() async {
     final tables = await _getTables();
     if (tables.isEmpty) {
       return (output: 'No tables found.', tableData: null);
     }
-    final rows = tables
-        .map((t) => {'table_name': t})
-        .toList();
+    final rows = tables.map((t) => {'table_name': t}).toList();
     final buf = StringBuffer('Found ${tables.length} table(s):\n');
     for (final t in tables) {
       buf.writeln('  $t');
@@ -184,59 +188,79 @@ class ShellCommandService {
   }
 
   Future<({String output, List<Map<String, dynamic>>? tableData})>
-      _describeTable(String tableName) async {
+  _describeTable(String tableName) async {
     final columns = await _service.getTableSchema(tableName);
     if (columns.isEmpty) {
-      return (output: 'Table "$tableName" not found or has no columns.', tableData: null);
+      return (
+        output: 'Table "$tableName" not found or has no columns.',
+        tableData: null,
+      );
     }
 
-    final rows = columns.map((c) => {
-      'column': c.name,
-      'type': c.displayType,
-      'pk': c.isPrimaryKey ? 'YES' : '',
-      'description': c.description ?? '',
-    }).toList();
+    final rows = columns
+        .map(
+          (c) => {
+            'column': c.name,
+            'type': c.displayType,
+            'pk': c.isPrimaryKey ? 'YES' : '',
+            'description': c.description ?? '',
+          },
+        )
+        .toList();
 
     final buf = StringBuffer('Table: $tableName (${columns.length} columns)\n');
-    final maxName =
-        columns.fold<int>(6, (m, c) => c.name.length > m ? c.name.length : m);
+    final maxName = columns.fold<int>(
+      6,
+      (m, c) => c.name.length > m ? c.name.length : m,
+    );
     final maxType = columns.fold<int>(
-        4, (m, c) => c.displayType.length > m ? c.displayType.length : m);
+      4,
+      (m, c) => c.displayType.length > m ? c.displayType.length : m,
+    );
 
     buf.writeln(
-        '${'Column'.padRight(maxName)}  ${'Type'.padRight(maxType)}  PK');
+      '${'Column'.padRight(maxName)}  ${'Type'.padRight(maxType)}  PK',
+    );
     buf.writeln('${'─' * maxName}  ${'─' * maxType}  ──');
     for (final c in columns) {
       buf.writeln(
-          '${c.name.padRight(maxName)}  ${c.displayType.padRight(maxType)}  ${c.isPrimaryKey ? '✓' : ''}');
+        '${c.name.padRight(maxName)}  ${c.displayType.padRight(maxType)}  ${c.isPrimaryKey ? '✓' : ''}',
+      );
     }
 
     return (output: buf.toString().trimRight(), tableData: rows);
   }
 
   Future<({String output, List<Map<String, dynamic>>? tableData})>
-      _listFunctions() async {
+  _listFunctions() async {
     final functions = await _getFunctions();
     if (functions.isEmpty) {
       return (output: 'No RPC functions found.', tableData: null);
     }
 
-    final rows = functions.map((f) => {
-      'function': f.name,
-      'params': f.params.map((p) => '${p.name} ${p.displayType}').join(', '),
-    }).toList();
+    final rows = functions
+        .map(
+          (f) => {
+            'function': f.name,
+            'params': f.params
+                .map((p) => '${p.name} ${p.displayType}')
+                .join(', '),
+          },
+        )
+        .toList();
 
     final buf = StringBuffer('Found ${functions.length} function(s):\n');
     for (final f in functions) {
-      final params =
-          f.params.map((p) => '${p.name} ${p.displayType}').join(', ');
+      final params = f.params
+          .map((p) => '${p.name} ${p.displayType}')
+          .join(', ');
       buf.writeln('  ${f.name}($params)');
     }
     return (output: buf.toString().trimRight(), tableData: rows);
   }
 
   Future<({String output, List<Map<String, dynamic>>? tableData})>
-      _describeFunction(String funcName) async {
+  _describeFunction(String funcName) async {
     final functions = await _getFunctions();
     final func = functions.where((f) => f.name == funcName).firstOrNull;
     if (func == null) {
@@ -256,19 +280,22 @@ class ShellCommandService {
         buf.writeln('  ${p.name}  ${p.displayType}  ($req)');
       }
     }
-    buf.writeln('\nUsage: rpc ${func.name}(${func.params.map((p) => '"${p.name}": value').join(', ')})');
+    buf.writeln(
+      '\nUsage: rpc ${func.name}(${func.params.map((p) => '"${p.name}": value').join(', ')})',
+    );
     return (output: buf.toString().trimRight(), tableData: null);
   }
 
   // ─── SQL-like SELECT ───
 
   Future<({String output, List<Map<String, dynamic>>? tableData})>
-      _handleSelect(String columns, String table, String rest) async {
+  _handleSelect(String columns, String table, String rest) async {
     // Validate table name against known tables
     final tables = await _getTables();
     if (!tables.contains(table)) {
       return (
-        output: 'Unknown table: "$table"\nAvailable tables: ${tables.join(', ')}',
+        output:
+            'Unknown table: "$table"\nAvailable tables: ${tables.join(', ')}',
         tableData: null,
       );
     }
@@ -321,8 +348,7 @@ class ShellCommandService {
     // If specific columns requested (not *), filter
     List<Map<String, dynamic>> displayRows = rows;
     if (columns != '*') {
-      final cols =
-          columns.split(',').map((c) => c.trim()).toList();
+      final cols = columns.split(',').map((c) => c.trim()).toList();
       displayRows = rows.map((row) {
         final filtered = <String, dynamic>{};
         for (final col in cols) {
@@ -374,13 +400,16 @@ class ShellCommandService {
   // ─── RPC ───
 
   Future<({String output, List<Map<String, dynamic>>? tableData})> _handleRpc(
-      String funcName, String argsStr) async {
+    String funcName,
+    String argsStr,
+  ) async {
     // Validate function name against known functions
     final functions = await _getFunctions();
     final func = functions.where((f) => f.name == funcName).firstOrNull;
     if (func == null) {
       return (
-        output: 'Unknown function: "$funcName"\nType "\\df" to list available functions.',
+        output:
+            'Unknown function: "$funcName"\nType "\\df" to list available functions.',
         tableData: null,
       );
     }
@@ -389,11 +418,14 @@ class ShellCommandService {
     if (argsStr.isNotEmpty) {
       // Try parsing as JSON object
       try {
-        final parsed = jsonDecode(argsStr.startsWith('{') ? argsStr : '{$argsStr}');
+        final parsed = jsonDecode(
+          argsStr.startsWith('{') ? argsStr : '{$argsStr}',
+        );
         if (parsed is Map<String, dynamic>) {
           params = parsed;
         }
-      } catch (_) { // fallback to key=value parsing
+      } catch (_) {
+        // fallback to key=value parsing
         // Try key=value pairs
         final pairs = argsStr.split(',');
         for (final pair in pairs) {
@@ -412,7 +444,8 @@ class ShellCommandService {
 
     if (result is List && result.isNotEmpty && result.first is Map) {
       final rows = List<Map<String, dynamic>>.from(
-          result.map((r) => Map<String, dynamic>.from(r as Map)));
+        result.map((r) => Map<String, dynamic>.from(r as Map)),
+      );
       final buf = StringBuffer();
       buf.writeln(_formatTable(rows));
       buf.write('(${rows.length} row${rows.length == 1 ? '' : 's'})');
@@ -456,17 +489,21 @@ class ShellCommandService {
 
     final buf = StringBuffer();
     // Header
-    buf.writeln(
-        cols.map((c) => c.padRight(widths[c]!)).join(' | '));
-    buf.writeln(
-        cols.map((c) => '─' * widths[c]!).join('─┼─'));
+    buf.writeln(cols.map((c) => c.padRight(widths[c]!)).join(' | '));
+    buf.writeln(cols.map((c) => '─' * widths[c]!).join('─┼─'));
     // Rows
     for (final row in rows) {
-      buf.writeln(cols.map((c) {
-        final val = (row[c]?.toString() ?? 'null');
-        final display = val.length > 40 ? '${val.substring(0, 37)}...' : val;
-        return display.padRight(widths[c]!);
-      }).join(' | '));
+      buf.writeln(
+        cols
+            .map((c) {
+              final val = (row[c]?.toString() ?? 'null');
+              final display = val.length > 40
+                  ? '${val.substring(0, 37)}...'
+                  : val;
+              return display.padRight(widths[c]!);
+            })
+            .join(' | '),
+      );
     }
     return buf.toString();
   }

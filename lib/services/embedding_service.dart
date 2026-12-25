@@ -11,18 +11,22 @@ class EmbeddingService {
     String baseUrl = 'https://api.openai.com/v1',
     String model = '',
     this.isHuggingFace = false,
-  })  : model = model.isNotEmpty ? model : (isHuggingFace ? 'BAAI/bge-m3' : 'text-embedding-3-small'),
-        _dio = Dio(BaseOptions(
-          baseUrl: isHuggingFace && baseUrl.isEmpty
-              ? 'https://api-inference.huggingface.co'
-              : (baseUrl.isEmpty ? 'https://api.openai.com/v1' : baseUrl),
-          headers: {
-            'Authorization': 'Bearer $apiKey',
-            'Content-Type': 'application/json',
-          },
-          connectTimeout: const Duration(seconds: 15),
-          receiveTimeout: const Duration(seconds: 30),
-        ));
+  }) : model = model.isNotEmpty
+           ? model
+           : (isHuggingFace ? 'BAAI/bge-m3' : 'text-embedding-3-small'),
+       _dio = Dio(
+         BaseOptions(
+           baseUrl: isHuggingFace && baseUrl.isEmpty
+               ? 'https://api-inference.huggingface.co'
+               : (baseUrl.isEmpty ? 'https://api.openai.com/v1' : baseUrl),
+           headers: {
+             'Authorization': 'Bearer $apiKey',
+             'Content-Type': 'application/json',
+           },
+           connectTimeout: const Duration(seconds: 15),
+           receiveTimeout: const Duration(seconds: 30),
+         ),
+       );
 
   /// Converts text to embedding vector.
   Future<List<double>> embed(String text) async {
@@ -37,10 +41,10 @@ class EmbeddingService {
   }
 
   Future<List<double>> _embedOpenAI(String text) async {
-    final response = await _dio.post('/embeddings', data: {
-      'input': text,
-      'model': model,
-    });
+    final response = await _dio.post(
+      '/embeddings',
+      data: {'input': text, 'model': model},
+    );
     final data = response.data['data'] as List;
     final embedding = data.first['embedding'] as List;
     return embedding.map((v) => (v as num).toDouble()).toList();

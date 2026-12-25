@@ -36,9 +36,17 @@ void main() {
     });
 
     test('returns quota message for insufficient_quota error type', () {
-      final error = handleDioError(makeDioError(400, data: {
-        'error': {'type': 'insufficient_quota', 'message': 'You exceeded your quota'}
-      }));
+      final error = handleDioError(
+        makeDioError(
+          400,
+          data: {
+            'error': {
+              'type': 'insufficient_quota',
+              'message': 'You exceeded your quota',
+            },
+          },
+        ),
+      );
       expect(error.message, contains('quota'));
     });
 
@@ -48,9 +56,14 @@ void main() {
     });
 
     test('extracts API error message from response body', () {
-      final error = handleDioError(makeDioError(500, data: {
-        'error': {'message': 'Internal server error details'}
-      }));
+      final error = handleDioError(
+        makeDioError(
+          500,
+          data: {
+            'error': {'message': 'Internal server error details'},
+          },
+        ),
+      );
       expect(error.message, 'Internal server error details');
     });
 

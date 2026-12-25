@@ -12,7 +12,8 @@ class ConnectionRepository {
   ConnectionRepository(this._box, this._secureStorage);
 
   static Future<ConnectionRepository> create(
-      SecureStorageService secureStorage) async {
+    SecureStorageService secureStorage,
+  ) async {
     final encryptionKey = await secureStorage.getHiveEncryptionKey();
     final box = await Hive.openBox<DbConnection>(
       AppConstants.hiveBoxName,

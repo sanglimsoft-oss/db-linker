@@ -53,8 +53,11 @@ void main() {
         AppStrings.setLocale(locale);
         for (final key in newKeys) {
           final value = tr(key);
-          expect(value, isNot(equals(key)),
-              reason: 'Key "$key" missing in ${locale.code}');
+          expect(
+            value,
+            isNot(equals(key)),
+            reason: 'Key "$key" missing in ${locale.code}',
+          );
         }
       }
     });

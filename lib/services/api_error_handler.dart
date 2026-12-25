@@ -40,7 +40,9 @@ ApiError handleDioError(DioException e, {String serviceName = 'API'}) {
   } else if (status == 503) {
     return ApiError('Model is loading. Please try again in a moment.');
   } else if (status == 404) {
-    return ApiError('$serviceName endpoint not found. Check your configuration.');
+    return ApiError(
+      '$serviceName endpoint not found. Check your configuration.',
+    );
   }
 
   // Extract API error message from response body

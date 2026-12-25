@@ -28,16 +28,18 @@ class AppErrorHandler {
         action: SnackBarAction(
           label: tr('close'),
           textColor: Theme.of(context).colorScheme.onError,
-          onPressed: () =>
-              ScaffoldMessenger.of(context).hideCurrentSnackBar(),
+          onPressed: () => ScaffoldMessenger.of(context).hideCurrentSnackBar(),
         ),
       ),
     );
   }
 
   /// Shows an error dialog.
-  static void showErrorDialog(BuildContext context, Object error,
-      {VoidCallback? onRetry}) {
+  static void showErrorDialog(
+    BuildContext context,
+    Object error, {
+    VoidCallback? onRetry,
+  }) {
     if (!context.mounted) return;
     showAdaptiveDialog(
       context: context,

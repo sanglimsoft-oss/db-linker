@@ -164,7 +164,8 @@ const jaStrings = {
   'embedding_api_setup': 'Embedding API設定',
   'terms_disclaimer': '利用規約と免責事項',
   'terms_no_collection_title': 'データ収集なし',
-  'terms_no_collection_body': '開発者はいかなるデータも収集しません。データは接続したサービス（データベースと設定したAIプロバイダー）にのみ送信されます。',
+  'terms_no_collection_body':
+      '開発者はいかなるデータも収集しません。データは接続したサービス（データベースと設定したAIプロバイダー）にのみ送信されます。',
   'terms_user_responsibility_title': 'ユーザーの責任',
   'terms_user_responsibility_body':
       'APIキーとデータベース認証情報の管理はユーザーの責任です。認証情報が保存されている状態で、信頼できない人とデバイスを共有しないでください。',
@@ -203,14 +204,15 @@ const jaStrings = {
       '外部サービス（OpenAI、Supabase、Pinecone）の利用時には、それぞれの利用規約と料金が適用されます。',
   'terms_ai_data_title': 'AIに送るデータ',
   'terms_ai_data_desc': 'Pineconeのテキスト検索では、検索語が設定した埋め込みAPIに送信されます。',
-    'ai_consent_title': '検索語をAIプロバイダーに送信しますか？',
-    'ai_consent_body': '検索する文章は、入力したキーとアドレスの埋め込みAPIに送信されます。個人情報や機密情報は含めないでください。',
-    'ai_consent_agree': '同意する',
-    'privacy_policy': 'プライバシーポリシー',
+  'ai_consent_title': '検索語をAIプロバイダーに送信しますか？',
+  'ai_consent_body': '検索する文章は、入力したキーとアドレスの埋め込みAPIに送信されます。個人情報や機密情報は含めないでください。',
+  'ai_consent_agree': '同意する',
+  'privacy_policy': 'プライバシーポリシー',
   'terms_disclaimer_title': '免責事項',
   'terms_disclaimer_desc': 'このアプリを通じて実行されるすべてのデータベース操作（読取、書込、削除）の結果はユーザーの責任です。',
   'terms_privacy_title': 'プライバシー',
-  'terms_privacy_desc': '開発者は個人データを収集しません。Pineconeのテキスト検索では、検索語が設定した埋め込みAPIに送信されます。',
+  'terms_privacy_desc':
+      '開発者は個人データを収集しません。Pineconeのテキスト検索では、検索語が設定した埋め込みAPIに送信されます。',
   'terms_agree': '上記の内容を確認し、同意します',
 
   // Setup pages

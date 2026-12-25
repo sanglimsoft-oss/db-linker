@@ -79,6 +79,9 @@ class CsvExporter {
 
   static String _escapeMarkdown(String value) {
     // Escape pipe characters and collapse newlines
-    return value.replaceAll('|', '\\|').replaceAll('\n', ' ').replaceAll('\r', '');
+    return value
+        .replaceAll('|', '\\|')
+        .replaceAll('\n', ' ')
+        .replaceAll('\r', '');
   }
 }

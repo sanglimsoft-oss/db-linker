@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
 
 /// Shows a standardized error dialog across the app.
-void showErrorDialog(BuildContext context, String message, {VoidCallback? onRetry}) {
+void showErrorDialog(
+  BuildContext context,
+  String message, {
+  VoidCallback? onRetry,
+}) {
   showDialog(
     context: context,
     builder: (ctx) => AlertDialog(
-      icon: Icon(Icons.error_outline, color: Theme.of(ctx).colorScheme.error, size: 32),
+      icon: Icon(
+        Icons.error_outline,
+        color: Theme.of(ctx).colorScheme.error,
+        size: 32,
+      ),
       title: const Text('Error'),
       content: Text(message),
       actions: [

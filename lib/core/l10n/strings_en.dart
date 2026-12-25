@@ -135,7 +135,8 @@ const enStrings = {
   'supabase_do2': 'Filter by any column (=, >, <, contains...)',
   'supabase_do3': 'Sort by clicking column headers',
   'supabase_do4': 'Run RPC functions with auto-generated forms',
-  'supabase_note': 'Only tables and functions exposed via PostgREST are visible.',
+  'supabase_note':
+      'Only tables and functions exposed via PostgREST are visible.',
   'pinecone_credentials': 'Where to find your credentials',
   'pinecone_cred1': 'Go to Pinecone Console',
   'pinecone_cred2': 'Select your index > copy the "Host" URL',
@@ -170,7 +171,8 @@ const enStrings = {
   'embedding_api_setup': 'Embedding API Setup',
   'terms_disclaimer': 'Terms & Disclaimer',
   'terms_no_collection_title': 'No Data Collection',
-  'terms_no_collection_body': 'Nothing is collected by the developer. Data goes only to the services you connect (your database, and the AI providers you set up).',
+  'terms_no_collection_body':
+      'Nothing is collected by the developer. Data goes only to the services you connect (your database, and the AI providers you set up).',
   'terms_user_responsibility_title': 'User Responsibility',
   'terms_user_responsibility_body':
       'You are responsible for managing your own API keys and database credentials. Do not share your device with untrusted parties while credentials are stored.',
@@ -198,7 +200,8 @@ const enStrings = {
   // Terms (onboarding)
   'terms_of_use': 'Terms of Use',
   'terms_local_title': 'Local Storage',
-  'terms_local_desc': 'Connections and API keys are stored on your device. They are sent only to the services you connect.',
+  'terms_local_desc':
+      'Connections and API keys are stored on your device. They are sent only to the services you connect.',
   'terms_no_server_title': 'No Server',
   'terms_no_server_desc':
       'DB Linker has no server. The app communicates only with URLs you provide.',
@@ -209,16 +212,19 @@ const enStrings = {
   'terms_external_api_desc':
       'When using external services (OpenAI, Supabase, Pinecone), their terms and pricing apply.',
   'terms_ai_data_title': 'Data Sent to AI',
-  'terms_ai_data_desc': 'Pinecone text search sends your search text to the embedding API you set up.',
-    'ai_consent_title': 'Send search text to your AI provider?',
-    'ai_consent_body': 'The text you search for is sent to the embedding API whose key and address you entered. Do not include personal or sensitive data.',
-    'ai_consent_agree': 'Agree',
-    'privacy_policy': 'Privacy Policy',
+  'terms_ai_data_desc':
+      'Pinecone text search sends your search text to the embedding API you set up.',
+  'ai_consent_title': 'Send search text to your AI provider?',
+  'ai_consent_body':
+      'The text you search for is sent to the embedding API whose key and address you entered. Do not include personal or sensitive data.',
+  'ai_consent_agree': 'Agree',
+  'privacy_policy': 'Privacy Policy',
   'terms_disclaimer_title': 'Disclaimer',
   'terms_disclaimer_desc':
       'You are solely responsible for all database operations (read, write, delete) performed through this app.',
   'terms_privacy_title': 'Privacy',
-  'terms_privacy_desc': 'The developer does not collect personal data. Pinecone text search sends your search text to the embedding API you set up.',
+  'terms_privacy_desc':
+      'The developer does not collect personal data. Pinecone text search sends your search text to the embedding API you set up.',
   'terms_agree': 'I have read and agree to the above',
 
   // Setup pages
@@ -261,7 +267,6 @@ const enStrings = {
   'check_connection': 'Check Connection',
 
   // AI data
-
   'pinecone_no_embedding':
       'Embedding API not configured. Go to Settings > Embedding API Setup.',
   'top_results': 'Top {k} results',

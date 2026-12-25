@@ -72,11 +72,19 @@ void main() {
   group('SQL tokenizer', () {
     test('identifies SQL keywords', () {
       const keywords = {
-        'SELECT', 'FROM', 'WHERE', 'AND', 'INSERT', 'UPDATE', 'DELETE'
+        'SELECT',
+        'FROM',
+        'WHERE',
+        'AND',
+        'INSERT',
+        'UPDATE',
+        'DELETE',
       };
       const sql = 'SELECT * FROM users WHERE id = 1';
       final words = sql.split(RegExp(r'[\s,*=]+')).where((w) => w.isNotEmpty);
-      final foundKeywords = words.where((w) => keywords.contains(w.toUpperCase())).toList();
+      final foundKeywords = words
+          .where((w) => keywords.contains(w.toUpperCase()))
+          .toList();
       expect(foundKeywords.length, greaterThanOrEqualTo(3));
     });
 

@@ -10,10 +10,7 @@ import '../screens/shell/shell_screen.dart';
 final appRouter = GoRouter(
   initialLocation: '/',
   routes: [
-    GoRoute(
-      path: '/',
-      builder: (context, state) => const HomeScreen(),
-    ),
+    GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
     GoRoute(
       path: '/settings',
       builder: (context, state) => const SettingsScreen(),
@@ -24,33 +21,28 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: '/connections/:id',
-      builder: (context, state) => ConnectionDetailScreen(
-        connectionId: state.pathParameters['id']!,
-      ),
+      builder: (context, state) =>
+          ConnectionDetailScreen(connectionId: state.pathParameters['id']!),
     ),
     GoRoute(
       path: '/connections/:id/edit',
-      builder: (context, state) => AddConnectionScreen(
-        editConnectionId: state.pathParameters['id'],
-      ),
+      builder: (context, state) =>
+          AddConnectionScreen(editConnectionId: state.pathParameters['id']),
     ),
     GoRoute(
       path: '/connections/:id/query/supabase',
-      builder: (context, state) => SupabaseQueryScreen(
-        connectionId: state.pathParameters['id']!,
-      ),
+      builder: (context, state) =>
+          SupabaseQueryScreen(connectionId: state.pathParameters['id']!),
     ),
     GoRoute(
       path: '/connections/:id/query/pinecone',
-      builder: (context, state) => PineconeQueryScreen(
-        connectionId: state.pathParameters['id']!,
-      ),
+      builder: (context, state) =>
+          PineconeQueryScreen(connectionId: state.pathParameters['id']!),
     ),
     GoRoute(
       path: '/connections/:id/shell',
-      builder: (context, state) => ShellScreen(
-        connectionId: state.pathParameters['id']!,
-      ),
+      builder: (context, state) =>
+          ShellScreen(connectionId: state.pathParameters['id']!),
     ),
   ],
 );

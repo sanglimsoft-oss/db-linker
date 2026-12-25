@@ -22,9 +22,7 @@ void showAppSnackBar(
           Expanded(child: Text(message)),
         ],
       ),
-      backgroundColor: isError
-          ? Theme.of(context).colorScheme.error
-          : null,
+      backgroundColor: isError ? Theme.of(context).colorScheme.error : null,
       duration: duration,
       action: actionLabel != null
           ? SnackBarAction(
