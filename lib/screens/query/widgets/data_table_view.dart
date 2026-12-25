@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/widgets/chart_view.dart';
 import '../../../services/supabase_query_service.dart';
+import '../../../core/theme/app_sizes.dart';
 
 enum DataViewMode { table, chart }
 
@@ -35,12 +36,30 @@ class _DataTableViewState extends State<DataTableView> {
   DataViewMode _mode = DataViewMode.table;
 
   List<String> get _numericColumns => widget.columns
-      .where((c) =>
-          ['integer', 'number', 'bigint', 'float', 'double', 'numeric', 'int4', 'int8', 'float4', 'float8']
-              .contains(c.type.toLowerCase()) ||
-          (c.format != null &&
-              ['integer', 'bigint', 'float', 'double precision', 'numeric', 'real']
-                  .contains(c.format!.toLowerCase())))
+      .where(
+        (c) =>
+            [
+              'integer',
+              'number',
+              'bigint',
+              'float',
+              'double',
+              'numeric',
+              'int4',
+              'int8',
+              'float4',
+              'float8',
+            ].contains(c.type.toLowerCase()) ||
+            (c.format != null &&
+                [
+                  'integer',
+                  'bigint',
+                  'float',
+                  'double precision',
+                  'numeric',
+                  'real',
+                ].contains(c.format!.toLowerCase())),
+      )
       .map((c) => c.name)
       .where((name) => widget.rows.any((r) => r[name] is num))
       .toList();
@@ -63,26 +82,31 @@ class _DataTableViewState extends State<DataTableView> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
+                  ),
                   child: SegmentedButton<DataViewMode>(
                     segments: [
                       ButtonSegment(
                         value: DataViewMode.table,
-                        label: Text(tr('table_view'),
-                            style: const TextStyle(fontSize: 12)),
+                        label: Text(
+                          tr('table_view'),
+                          style: const TextStyle(fontSize: AppSizes.text12),
+                        ),
                         icon: const Icon(Icons.table_chart_outlined, size: 16),
                       ),
                       ButtonSegment(
                         value: DataViewMode.chart,
-                        label: Text(tr('chart_view'),
-                            style: const TextStyle(fontSize: 12)),
+                        label: Text(
+                          tr('chart_view'),
+                          style: const TextStyle(fontSize: AppSizes.text12),
+                        ),
                         icon: const Icon(Icons.bar_chart, size: 16),
                       ),
                     ],
                     selected: {_mode},
-                    onSelectionChanged: (s) =>
-                        setState(() => _mode = s.first),
+                    onSelectionChanged: (s) => setState(() => _mode = s.first),
                     style: ButtonStyle(
                       visualDensity: VisualDensity.compact,
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -94,8 +118,7 @@ class _DataTableViewState extends State<DataTableView> {
           ),
         Expanded(
           child: _mode == DataViewMode.chart && hasNumeric
-              ? ChartView(
-                  rows: widget.rows, numericColumns: _numericColumns)
+              ? ChartView(rows: widget.rows, numericColumns: _numericColumns)
               : _buildTable(context),
         ),
       ],
@@ -103,15 +126,17 @@ class _DataTableViewState extends State<DataTableView> {
   }
 
   Widget _buildTable(BuildContext context) {
-    final columnNames =
-        widget.columns.isNotEmpty ? widget.columns.map((c) => c.name).toList() : <String>[];
+    final columnNames = widget.columns.isNotEmpty
+        ? widget.columns.map((c) => c.name).toList()
+        : <String>[];
 
     final displayColumns = columnNames.isNotEmpty && widget.rows.isNotEmpty
         ? columnNames
-        : (widget.rows.isNotEmpty ? widget.rows.first.keys.toList() : <String>[]);
+        : (widget.rows.isNotEmpty
+              ? widget.rows.first.keys.toList()
+              : <String>[]);
 
-    final hasCrud =
-        widget.onRowEdit != null || widget.onRowDelete != null;
+    final hasCrud = widget.onRowEdit != null || widget.onRowDelete != null;
 
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
@@ -123,33 +148,42 @@ class _DataTableViewState extends State<DataTableView> {
           dataRowMaxHeight: 64,
           sortColumnIndex:
               widget.orderBy != null && displayColumns.contains(widget.orderBy)
-                  ? displayColumns.indexOf(widget.orderBy!) + (hasCrud ? 1 : 0)
-                  : null,
+              ? displayColumns.indexOf(widget.orderBy!) + (hasCrud ? 1 : 0)
+              : null,
           sortAscending: widget.ascending,
           columns: [
             if (hasCrud)
               DataColumn(
-                label: Icon(Icons.edit_note,
-                    size: 16,
-                    color: Theme.of(context).colorScheme.outline),
+                label: Icon(
+                  Icons.edit_note,
+                  size: 16,
+                  color: Theme.of(context).colorScheme.outline,
+                ),
               ),
             ...displayColumns.map((col) {
-              final colInfo =
-                  widget.columns.where((c) => c.name == col).firstOrNull;
+              final colInfo = widget.columns
+                  .where((c) => c.name == col)
+                  .firstOrNull;
               return DataColumn(
                 label: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(col,
-                        style: const TextStyle(
-                            fontWeight: FontWeight.bold, fontSize: 12)),
+                    Text(
+                      col,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: AppSizes.text12,
+                      ),
+                    ),
                     if (colInfo != null)
-                      Text(colInfo.displayType,
-                          style: TextStyle(
-                            fontSize: 9,
-                            color: Theme.of(context).colorScheme.outline,
-                          )),
+                      Text(
+                        colInfo.displayType,
+                        style: TextStyle(
+                          fontSize: AppSizes.text9,
+                          color: Theme.of(context).colorScheme.outline,
+                        ),
+                      ),
                   ],
                 ),
                 onSort: (colIdx, asc) => widget.onSort(col),
@@ -171,7 +205,9 @@ class _DataTableViewState extends State<DataTableView> {
                             onPressed: () => widget.onRowEdit!(row),
                             padding: EdgeInsets.zero,
                             constraints: const BoxConstraints(
-                                minWidth: 28, minHeight: 28),
+                              minWidth: 28,
+                              minHeight: 28,
+                            ),
                           ),
                         if (widget.onRowDelete != null)
                           IconButton(
@@ -180,7 +216,9 @@ class _DataTableViewState extends State<DataTableView> {
                             onPressed: () => widget.onRowDelete!(row),
                             padding: EdgeInsets.zero,
                             constraints: const BoxConstraints(
-                                minWidth: 28, minHeight: 28),
+                              minWidth: 28,
+                              minHeight: 28,
+                            ),
                             color: Theme.of(context).colorScheme.error,
                           ),
                       ],
@@ -196,7 +234,7 @@ class _DataTableViewState extends State<DataTableView> {
                         overflow: TextOverflow.ellipsis,
                         maxLines: 2,
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: AppSizes.text12,
                           fontFamily: value is Map || value is List
                               ? 'monospace'
                               : null,
@@ -230,19 +268,22 @@ class _DataTableViewState extends State<DataTableView> {
     final text = value == null
         ? 'null'
         : value is Map || value is List
-            ? const JsonEncoder.withIndent('  ').convert(value)
-            : value.toString();
+        ? const JsonEncoder.withIndent('  ').convert(value)
+        : value.toString();
 
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(column, style: const TextStyle(fontSize: 14)),
+        title: Text(column, style: const TextStyle(fontSize: AppSizes.text14)),
         content: SizedBox(
           width: double.maxFinite,
           child: SingleChildScrollView(
             child: SelectableText(
               text,
-              style: const TextStyle(fontSize: 13, fontFamily: 'monospace'),
+              style: const TextStyle(
+                fontSize: AppSizes.text13,
+                fontFamily: 'monospace',
+              ),
             ),
           ),
         ),

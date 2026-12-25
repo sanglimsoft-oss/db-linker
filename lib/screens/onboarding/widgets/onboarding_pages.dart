@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../core/theme/app_sizes.dart';
 
 // ─── Page 1: Welcome ───
 
@@ -14,21 +15,21 @@ class WelcomePage extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset(
-            'assets/images/app_logo.png',
-            width: 170,
-            height: 170,
-          ),
+          Image.asset('assets/images/app_logo.png', width: 170, height: 170),
           const SizedBox(height: 16),
-          Text('DB Linker',
-              style: theme.textTheme.headlineLarge
-                  ?.copyWith(fontWeight: FontWeight.bold)),
+          Text(
+            'DB Linker',
+            style: theme.textTheme.headlineLarge?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           const SizedBox(height: 12),
           Text(
             tr('welcome_subtitle'),
             textAlign: TextAlign.center,
-            style: theme.textTheme.bodyLarge
-                ?.copyWith(color: theme.colorScheme.outline),
+            style: theme.textTheme.bodyLarge?.copyWith(
+              color: theme.colorScheme.outline,
+            ),
           ),
           const SizedBox(height: 16),
           Row(
@@ -76,13 +77,17 @@ class TermsPage extends StatelessWidget {
       child: Column(
         children: [
           const SizedBox(height: 24),
-          Icon(Icons.shield_outlined,
-              size: 40, color: theme.colorScheme.primary),
+          Icon(
+            Icons.shield_outlined,
+            size: 40,
+            color: theme.colorScheme.primary,
+          ),
           const SizedBox(height: 12),
           Text(
             tr('terms_of_use'),
-            style: theme.textTheme.headlineSmall
-                ?.copyWith(fontWeight: FontWeight.bold),
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 24),
 
@@ -90,11 +95,13 @@ class TermsPage extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainerHighest
-                  .withValues(alpha: 0.3),
-              borderRadius: BorderRadius.circular(12),
+              color: theme.colorScheme.surfaceContainerHighest.withValues(
+                alpha: 0.3,
+              ),
+              borderRadius: BorderRadius.circular(AppSizes.corner12),
               border: Border.all(
-                  color: theme.colorScheme.outline.withValues(alpha: 0.1)),
+                color: theme.colorScheme.outline.withValues(alpha: 0.1),
+              ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -155,14 +162,14 @@ class TermsPage extends StatelessWidget {
 
           InkWell(
             onTap: () => onChanged(!agreed),
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppSizes.corner12),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
               decoration: BoxDecoration(
                 color: agreed
                     ? theme.colorScheme.primaryContainer.withValues(alpha: 0.3)
                     : null,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppSizes.corner12),
                 border: Border.all(
                   color: agreed
                       ? theme.colorScheme.primary
@@ -172,9 +179,7 @@ class TermsPage extends StatelessWidget {
               child: Row(
                 children: [
                   Icon(
-                    agreed
-                        ? Icons.check_circle
-                        : Icons.radio_button_unchecked,
+                    agreed ? Icons.check_circle : Icons.radio_button_unchecked,
                     color: agreed
                         ? theme.colorScheme.primary
                         : theme.colorScheme.outline,
@@ -185,8 +190,9 @@ class TermsPage extends StatelessWidget {
                     child: Text(
                       tr('terms_agree'),
                       style: theme.textTheme.bodyMedium?.copyWith(
-                        fontWeight:
-                            agreed ? FontWeight.w600 : FontWeight.normal,
+                        fontWeight: agreed
+                            ? FontWeight.w600
+                            : FontWeight.normal,
                       ),
                     ),
                   ),
@@ -213,14 +219,18 @@ class HowItWorksPage extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(tr('how_it_works'),
-              style: theme.textTheme.headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.bold)),
+          Text(
+            tr('how_it_works'),
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           const SizedBox(height: 8),
           Text(
             tr('how_it_works_sub'),
-            style: theme.textTheme.bodyMedium
-                ?.copyWith(color: theme.colorScheme.outline),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.outline,
+            ),
           ),
           const SizedBox(height: 32),
           _StepCard(
@@ -231,8 +241,10 @@ class HowItWorksPage extends StatelessWidget {
             theme: theme,
           ),
           const SizedBox(height: 12),
-          Icon(Icons.arrow_downward,
-              color: theme.colorScheme.outline.withValues(alpha: 0.4)),
+          Icon(
+            Icons.arrow_downward,
+            color: theme.colorScheme.outline.withValues(alpha: 0.4),
+          ),
           const SizedBox(height: 12),
           _StepCard(
             step: '2',
@@ -242,8 +254,10 @@ class HowItWorksPage extends StatelessWidget {
             theme: theme,
           ),
           const SizedBox(height: 12),
-          Icon(Icons.arrow_downward,
-              color: theme.colorScheme.outline.withValues(alpha: 0.4)),
+          Icon(
+            Icons.arrow_downward,
+            color: theme.colorScheme.outline.withValues(alpha: 0.4),
+          ),
           const SizedBox(height: 12),
           _StepCard(
             step: '3',
@@ -273,29 +287,76 @@ class SupabasePage extends StatelessWidget {
           const SizedBox(height: 24),
           Icon(Icons.cloud, size: 40, color: const Color(0xFF34D399)),
           const SizedBox(height: 12),
-          Text('Supabase',
-              style: theme.textTheme.headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.bold)),
+          Text(
+            'Supabase',
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           const SizedBox(height: 24),
-          _InfoCard(title: tr('supabase_credentials'), theme: theme, children: [
-            _BulletItem(text: tr('supabase_cred1'), theme: theme),
-            _BulletItem(text: tr('supabase_cred2'), theme: theme),
-            _BulletItem(text: tr('supabase_cred3'), theme: theme),
-          ]),
+          _InfoCard(
+            title: tr('supabase_credentials'),
+            theme: theme,
+            children: [
+              _BulletItem(text: tr('supabase_cred1'), theme: theme),
+              _BulletItem(text: tr('supabase_cred2'), theme: theme),
+              _BulletItem(text: tr('supabase_cred3'), theme: theme),
+            ],
+          ),
           const SizedBox(height: 16),
-          _InfoCard(title: tr('supabase_auto'), theme: theme, children: [
-            _IconBullet(icon: Icons.table_chart, text: tr('supabase_auto1'), theme: theme),
-            _IconBullet(icon: Icons.view_column, text: tr('supabase_auto2'), theme: theme),
-            _IconBullet(icon: Icons.functions, text: tr('supabase_auto3'), theme: theme),
-            _IconBullet(icon: Icons.vpn_key, text: tr('supabase_auto4'), theme: theme),
-          ]),
+          _InfoCard(
+            title: tr('supabase_auto'),
+            theme: theme,
+            children: [
+              _IconBullet(
+                icon: Icons.table_chart,
+                text: tr('supabase_auto1'),
+                theme: theme,
+              ),
+              _IconBullet(
+                icon: Icons.view_column,
+                text: tr('supabase_auto2'),
+                theme: theme,
+              ),
+              _IconBullet(
+                icon: Icons.functions,
+                text: tr('supabase_auto3'),
+                theme: theme,
+              ),
+              _IconBullet(
+                icon: Icons.vpn_key,
+                text: tr('supabase_auto4'),
+                theme: theme,
+              ),
+            ],
+          ),
           const SizedBox(height: 16),
-          _InfoCard(title: tr('supabase_can_do'), theme: theme, children: [
-            _IconBullet(icon: Icons.visibility, text: tr('supabase_do1'), theme: theme),
-            _IconBullet(icon: Icons.filter_list, text: tr('supabase_do2'), theme: theme),
-            _IconBullet(icon: Icons.sort, text: tr('supabase_do3'), theme: theme),
-            _IconBullet(icon: Icons.play_arrow, text: tr('supabase_do4'), theme: theme),
-          ]),
+          _InfoCard(
+            title: tr('supabase_can_do'),
+            theme: theme,
+            children: [
+              _IconBullet(
+                icon: Icons.visibility,
+                text: tr('supabase_do1'),
+                theme: theme,
+              ),
+              _IconBullet(
+                icon: Icons.filter_list,
+                text: tr('supabase_do2'),
+                theme: theme,
+              ),
+              _IconBullet(
+                icon: Icons.sort,
+                text: tr('supabase_do3'),
+                theme: theme,
+              ),
+              _IconBullet(
+                icon: Icons.play_arrow,
+                text: tr('supabase_do4'),
+                theme: theme,
+              ),
+            ],
+          ),
           const SizedBox(height: 32),
         ],
       ),
@@ -318,27 +379,66 @@ class PineconePage extends StatelessWidget {
           const SizedBox(height: 24),
           Icon(Icons.hub, size: 40, color: Colors.blueGrey),
           const SizedBox(height: 12),
-          Text('Pinecone',
-              style: theme.textTheme.headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.bold)),
+          Text(
+            'Pinecone',
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           const SizedBox(height: 24),
-          _InfoCard(title: tr('pinecone_credentials'), theme: theme, children: [
-            _BulletItem(text: tr('pinecone_cred1'), theme: theme),
-            _BulletItem(text: tr('pinecone_cred2'), theme: theme),
-            _BulletItem(text: tr('pinecone_cred3'), theme: theme),
-          ]),
+          _InfoCard(
+            title: tr('pinecone_credentials'),
+            theme: theme,
+            children: [
+              _BulletItem(text: tr('pinecone_cred1'), theme: theme),
+              _BulletItem(text: tr('pinecone_cred2'), theme: theme),
+              _BulletItem(text: tr('pinecone_cred3'), theme: theme),
+            ],
+          ),
           const SizedBox(height: 16),
-          _InfoCard(title: tr('pinecone_auto'), theme: theme, children: [
-            _IconBullet(icon: Icons.straighten, text: tr('pinecone_auto1'), theme: theme),
-            _IconBullet(icon: Icons.folder, text: tr('pinecone_auto2'), theme: theme),
-            _IconBullet(icon: Icons.storage, text: tr('pinecone_auto3'), theme: theme),
-          ]),
+          _InfoCard(
+            title: tr('pinecone_auto'),
+            theme: theme,
+            children: [
+              _IconBullet(
+                icon: Icons.straighten,
+                text: tr('pinecone_auto1'),
+                theme: theme,
+              ),
+              _IconBullet(
+                icon: Icons.folder,
+                text: tr('pinecone_auto2'),
+                theme: theme,
+              ),
+              _IconBullet(
+                icon: Icons.storage,
+                text: tr('pinecone_auto3'),
+                theme: theme,
+              ),
+            ],
+          ),
           const SizedBox(height: 16),
-          _InfoCard(title: tr('pinecone_search'), theme: theme, children: [
-            _IconBullet(icon: Icons.data_array, text: tr('pinecone_search1'), theme: theme),
-            _IconBullet(icon: Icons.tune, text: tr('pinecone_search2'), theme: theme),
-            _IconBullet(icon: Icons.search, text: tr('pinecone_search3'), theme: theme),
-          ]),
+          _InfoCard(
+            title: tr('pinecone_search'),
+            theme: theme,
+            children: [
+              _IconBullet(
+                icon: Icons.data_array,
+                text: tr('pinecone_search1'),
+                theme: theme,
+              ),
+              _IconBullet(
+                icon: Icons.tune,
+                text: tr('pinecone_search2'),
+                theme: theme,
+              ),
+              _IconBullet(
+                icon: Icons.search,
+                text: tr('pinecone_search3'),
+                theme: theme,
+              ),
+            ],
+          ),
           const SizedBox(height: 32),
         ],
       ),
@@ -367,7 +467,7 @@ class _FeatureChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppSizes.corner20),
         border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Row(
@@ -375,9 +475,14 @@ class _FeatureChip extends StatelessWidget {
         children: [
           Icon(icon, size: 18, color: color),
           const SizedBox(width: 6),
-          Text(label,
-              style: TextStyle(
-                  color: color, fontWeight: FontWeight.w600, fontSize: 14)),
+          Text(
+            label,
+            style: TextStyle(
+              color: color,
+              fontWeight: FontWeight.w600,
+              fontSize: AppSizes.text14,
+            ),
+          ),
         ],
       ),
     );
@@ -408,13 +513,19 @@ class _TermsItem extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title,
-                  style: theme.textTheme.titleSmall
-                      ?.copyWith(fontWeight: FontWeight.bold)),
+              Text(
+                title,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               const SizedBox(height: 2),
-              Text(desc,
-                  style: theme.textTheme.bodySmall
-                      ?.copyWith(color: theme.colorScheme.outline)),
+              Text(
+                desc,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.outline,
+                ),
+              ),
             ],
           ),
         ),
@@ -444,32 +555,42 @@ class _StepCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.4),
-        borderRadius: BorderRadius.circular(16),
-        border:
-            Border.all(color: theme.colorScheme.outline.withValues(alpha: 0.1)),
+        borderRadius: BorderRadius.circular(AppSizes.corner16),
+        border: Border.all(
+          color: theme.colorScheme.outline.withValues(alpha: 0.1),
+        ),
       ),
       child: Row(
         children: [
           CircleAvatar(
             radius: 18,
             backgroundColor: theme.colorScheme.primaryContainer,
-            child: Text(step,
-                style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: theme.colorScheme.primary)),
+            child: Text(
+              step,
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: theme.colorScheme.primary,
+              ),
+            ),
           ),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title,
-                    style: theme.textTheme.titleSmall
-                        ?.copyWith(fontWeight: FontWeight.bold)),
+                Text(
+                  title,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 const SizedBox(height: 2),
-                Text(description,
-                    style: theme.textTheme.bodySmall
-                        ?.copyWith(color: theme.colorScheme.outline)),
+                Text(
+                  description,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.outline,
+                  ),
+                ),
               ],
             ),
           ),
@@ -498,16 +619,20 @@ class _InfoCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-        borderRadius: BorderRadius.circular(12),
-        border:
-            Border.all(color: theme.colorScheme.outline.withValues(alpha: 0.1)),
+        borderRadius: BorderRadius.circular(AppSizes.corner12),
+        border: Border.all(
+          color: theme.colorScheme.outline.withValues(alpha: 0.1),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title,
-              style: theme.textTheme.titleSmall
-                  ?.copyWith(fontWeight: FontWeight.bold)),
+          Text(
+            title,
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           const SizedBox(height: 10),
           ...children,
         ],
@@ -540,9 +665,7 @@ class _BulletItem extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
-          Expanded(
-            child: Text(text, style: theme.textTheme.bodyMedium),
-          ),
+          Expanded(child: Text(text, style: theme.textTheme.bodyMedium)),
         ],
       ),
     );
@@ -553,8 +676,11 @@ class _IconBullet extends StatelessWidget {
   final IconData icon;
   final String text;
   final ThemeData theme;
-  const _IconBullet(
-      {required this.icon, required this.text, required this.theme});
+  const _IconBullet({
+    required this.icon,
+    required this.text,
+    required this.theme,
+  });
 
   @override
   Widget build(BuildContext context) {

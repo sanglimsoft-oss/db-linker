@@ -8,6 +8,7 @@ import '../../core/widgets/sql_highlight.dart';
 import '../../providers/query_provider.dart';
 import '../../services/shell_command_service.dart';
 import '../../services/shell_history_service.dart';
+import '../../core/theme/app_sizes.dart';
 
 /// A terminal entry: either user input or command output.
 class _ShellEntry {
@@ -413,7 +414,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                             cmd,
                             style: const TextStyle(
                               fontFamily: 'monospace',
-                              fontSize: 13,
+                              fontSize: AppSizes.text13,
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -509,7 +510,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                                     '${entry.prompt} ',
                                     style: TextStyle(
                                       fontFamily: 'monospace',
-                                      fontSize: 14,
+                                      fontSize: AppSizes.text14,
                                       color: promptColor,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -517,7 +518,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                                   Expanded(
                                     child: SqlHighlightText(
                                       sql: entry.text,
-                                      fontSize: 14,
+                                      fontSize: AppSizes.text14,
                                     ),
                                   ),
                                 ],
@@ -529,7 +530,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                                       text: '${entry.prompt} ',
                                       style: TextStyle(
                                         fontFamily: 'monospace',
-                                        fontSize: 14,
+                                        fontSize: AppSizes.text14,
                                         color: promptColor,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -538,7 +539,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                                       text: entry.text,
                                       style: TextStyle(
                                         fontFamily: 'monospace',
-                                        fontSize: 14,
+                                        fontSize: AppSizes.text14,
                                         color: textColor,
                                       ),
                                     ),
@@ -557,7 +558,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                             entry.text,
                             style: TextStyle(
                               fontFamily: 'monospace',
-                              fontSize: 13,
+                              fontSize: AppSizes.text13,
                               color: entry.isError ? errorColor : textColor,
                               height: 1.4,
                             ),
@@ -570,7 +571,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                                 'Time: ${entry.elapsed!.inMilliseconds}ms',
                                 style: TextStyle(
                                   fontFamily: 'monospace',
-                                  fontSize: 11,
+                                  fontSize: AppSizes.text11,
                                   color: dimColor,
                                 ),
                               ),
@@ -605,7 +606,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                     'db> ',
                     style: TextStyle(
                       fontFamily: 'monospace',
-                      fontSize: 14,
+                      fontSize: AppSizes.text14,
                       color: promptColor,
                       fontWeight: FontWeight.bold,
                     ),
@@ -630,7 +631,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                         enabled: !_isExecuting,
                         style: TextStyle(
                           fontFamily: 'monospace',
-                          fontSize: 14,
+                          fontSize: AppSizes.text14,
                           color: textColor,
                         ),
                         cursorColor: promptColor,
@@ -646,7 +647,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                               : tr('shell_hint'),
                           hintStyle: TextStyle(
                             fontFamily: 'monospace',
-                            fontSize: 14,
+                            fontSize: AppSizes.text14,
                             color: dimColor,
                           ),
                         ),
@@ -702,7 +703,9 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                             border: Border.all(
                               color: dimColor.withValues(alpha: 0.4),
                             ),
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: BorderRadius.circular(
+                              AppSizes.corner8,
+                            ),
                           ),
                           child: Icon(Icons.add, size: 16, color: dimColor),
                         ),
@@ -722,7 +725,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                         decoration: BoxDecoration(
                           color: chipBg,
                           border: Border.all(color: chipBorder),
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(AppSizes.corner8),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -740,7 +743,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                               shortcut.label,
                               style: TextStyle(
                                 fontFamily: 'monospace',
-                                fontSize: 12,
+                                fontSize: AppSizes.text12,
                                 color: shortcut.isDefault
                                     ? dimColor
                                     : textColor,

@@ -4,6 +4,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../providers/api_key_provider.dart';
 import 'widgets/onboarding_pages.dart';
+import '../../core/theme/app_sizes.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   final VoidCallback onComplete;
@@ -61,9 +62,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             Align(
               alignment: Alignment.topRight,
               child: TextButton(
-                onPressed: (_currentPage <= (widget.showTerms ? 1 : 0)) ? null : _skip,
+                onPressed: (_currentPage <= (widget.showTerms ? 1 : 0))
+                    ? null
+                    : _skip,
                 child: Text(
-                  (_currentPage > (widget.showTerms ? 1 : 0) && _currentPage < _totalPages - 1)
+                  (_currentPage > (widget.showTerms ? 1 : 0) &&
+                          _currentPage < _totalPages - 1)
                       ? tr('skip')
                       : '',
                   style: TextStyle(color: theme.colorScheme.outline),
@@ -111,8 +115,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         decoration: BoxDecoration(
                           color: _currentPage == i
                               ? theme.colorScheme.primary
-                              : theme.colorScheme.outline.withValues(alpha: 0.3),
-                          borderRadius: BorderRadius.circular(3),
+                              : theme.colorScheme.outline.withValues(
+                                  alpha: 0.3,
+                                ),
+                          borderRadius: BorderRadius.circular(AppSizes.corner3),
                         ),
                       );
                     }),
@@ -120,13 +126,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   const Spacer(),
                   // Next / Start button
                   FilledButton(
-                    onPressed: (_currentPage == _termsPageIndex && !_agreedToTerms) ? null : _next,
+                    onPressed:
+                        (_currentPage == _termsPageIndex && !_agreedToTerms)
+                        ? null
+                        : _next,
                     style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 32, vertical: 14),
+                        horizontal: 32,
+                        vertical: 14,
+                      ),
                     ),
                     child: Text(
-                      _currentPage < _totalPages - 1 ? tr('next') : tr('get_started'),
+                      _currentPage < _totalPages - 1
+                          ? tr('next')
+                          : tr('get_started'),
                     ),
                   ),
                 ],
@@ -176,8 +189,10 @@ class _EmbeddingSetupPageState extends ConsumerState<EmbeddingSetupPage> {
 
   void _setProvider(EmbeddingProviderType provider) {
     setState(() => _provider = provider);
-    Hive.box('settings').put('embedding_provider',
-        provider == EmbeddingProviderType.huggingface ? 'huggingface' : 'custom');
+    Hive.box('settings').put(
+      'embedding_provider',
+      provider == EmbeddingProviderType.huggingface ? 'huggingface' : 'custom',
+    );
     ref.read(embeddingProviderProvider.notifier).state = provider;
     _modelCtl.clear();
     _urlCtl.clear();
@@ -200,15 +215,19 @@ class _EmbeddingSetupPageState extends ConsumerState<EmbeddingSetupPage> {
           const SizedBox(height: 24),
           Icon(Icons.data_array, size: 40, color: theme.colorScheme.primary),
           const SizedBox(height: 12),
-          Text(tr('embedding_setup_title'),
-              style: theme.textTheme.headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.bold)),
+          Text(
+            tr('embedding_setup_title'),
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           const SizedBox(height: 8),
           Text(
             tr('embedding_setup_desc'),
             textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium
-                ?.copyWith(color: theme.colorScheme.outline),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.outline,
+            ),
           ),
           const SizedBox(height: 20),
 
@@ -241,7 +260,10 @@ class _EmbeddingSetupPageState extends ConsumerState<EmbeddingSetupPage> {
                   : 'sk-...',
               prefixIcon: const Icon(Icons.key, size: 20),
               suffixIcon: IconButton(
-                icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off, size: 20),
+                icon: Icon(
+                  _obscure ? Icons.visibility : Icons.visibility_off,
+                  size: 20,
+                ),
                 onPressed: () => setState(() => _obscure = !_obscure),
               ),
             ),
@@ -265,7 +287,10 @@ class _EmbeddingSetupPageState extends ConsumerState<EmbeddingSetupPage> {
               ),
               isExpanded: true,
               items: hfEmbeddingModels.map((m) {
-                return DropdownMenuItem(value: m.id, child: Text(m.label, overflow: TextOverflow.ellipsis));
+                return DropdownMenuItem(
+                  value: m.id,
+                  child: Text(m.label, overflow: TextOverflow.ellipsis),
+                );
               }).toList(),
               onChanged: (v) {
                 if (v != null) {
@@ -298,7 +323,8 @@ class _EmbeddingSetupPageState extends ConsumerState<EmbeddingSetupPage> {
                 labelText: tr('model'),
                 hintText: 'text-embedding-3-small',
                 prefixIcon: const Icon(Icons.memory, size: 20),
-                helperText: 'text-embedding-3-small, text-embedding-3-large, ...',
+                helperText:
+                    'text-embedding-3-small, text-embedding-3-large, ...',
               ),
               onChanged: (v) {
                 if (v.trim().isNotEmpty) {
@@ -312,12 +338,18 @@ class _EmbeddingSetupPageState extends ConsumerState<EmbeddingSetupPage> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.4),
-              borderRadius: BorderRadius.circular(12),
+              color: theme.colorScheme.surfaceContainerHighest.withValues(
+                alpha: 0.4,
+              ),
+              borderRadius: BorderRadius.circular(AppSizes.corner12),
             ),
             child: Row(
               children: [
-                Icon(Icons.info_outline, size: 16, color: theme.colorScheme.outline),
+                Icon(
+                  Icons.info_outline,
+                  size: 16,
+                  color: theme.colorScheme.outline,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(

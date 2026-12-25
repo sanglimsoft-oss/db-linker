@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../services/supabase_query_service.dart';
+import '../../../core/theme/app_sizes.dart';
 
 class FilterBuilder extends StatefulWidget {
   final List<ColumnInfo> columns;
@@ -35,11 +36,13 @@ class _FilterBuilderState extends State<FilterBuilder> {
 
   void _addFilter() {
     setState(() {
-      _filterRows.add(_FilterRow(
-        column: widget.columns.first.name,
-        operator: 'eq',
-        controller: TextEditingController(),
-      ));
+      _filterRows.add(
+        _FilterRow(
+          column: widget.columns.first.name,
+          operator: 'eq',
+          controller: TextEditingController(),
+        ),
+      );
     });
   }
 
@@ -52,15 +55,19 @@ class _FilterBuilderState extends State<FilterBuilder> {
 
   void _apply() {
     final filters = _filterRows
-        .where((r) =>
-            r.operator == 'is_null' ||
-            r.operator == 'not_null' ||
-            r.controller.text.trim().isNotEmpty)
-        .map((r) => QueryFilter(
-              column: r.column,
-              operator: r.operator,
-              value: r.controller.text.trim(),
-            ))
+        .where(
+          (r) =>
+              r.operator == 'is_null' ||
+              r.operator == 'not_null' ||
+              r.controller.text.trim().isNotEmpty,
+        )
+        .map(
+          (r) => QueryFilter(
+            column: r.column,
+            operator: r.operator,
+            value: r.controller.text.trim(),
+          ),
+        )
         .toList();
     widget.onApply(filters);
   }
@@ -107,8 +114,10 @@ class _FilterBuilderState extends State<FilterBuilder> {
                     color: Theme.of(context).colorScheme.primary,
                   ),
                   const SizedBox(width: 8),
-                  Text('Filters',
-                      style: Theme.of(context).textTheme.labelLarge),
+                  Text(
+                    'Filters',
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
                   const Spacer(),
                   Icon(
                     _expanded ? Icons.expand_less : Icons.expand_more,
@@ -128,8 +137,10 @@ class _FilterBuilderState extends State<FilterBuilder> {
                   row.operator != 'is_null' && row.operator != 'not_null';
 
               return Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 4,
+                ),
                 child: Row(
                   children: [
                     // Column dropdown
@@ -139,17 +150,23 @@ class _FilterBuilderState extends State<FilterBuilder> {
                         initialValue: row.column,
                         isDense: true,
                         decoration: const InputDecoration(
-                          contentPadding:
-                              EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
                           border: OutlineInputBorder(),
                         ),
-                        style: const TextStyle(fontSize: 12),
+                        style: const TextStyle(fontSize: AppSizes.text12),
                         items: widget.columns
-                            .map((c) => DropdownMenuItem(
-                                  value: c.name,
-                                  child: Text(c.name,
-                                      overflow: TextOverflow.ellipsis),
-                                ))
+                            .map(
+                              (c) => DropdownMenuItem(
+                                value: c.name,
+                                child: Text(
+                                  c.name,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            )
                             .toList(),
                         onChanged: (v) {
                           if (v != null) setState(() => row.column = v);
@@ -165,16 +182,20 @@ class _FilterBuilderState extends State<FilterBuilder> {
                         initialValue: row.operator,
                         isDense: true,
                         decoration: const InputDecoration(
-                          contentPadding:
-                              EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
                           border: OutlineInputBorder(),
                         ),
-                        style: const TextStyle(fontSize: 12),
+                        style: const TextStyle(fontSize: AppSizes.text12),
                         items: _operators.entries
-                            .map((e) => DropdownMenuItem(
-                                  value: e.key,
-                                  child: Text(e.value),
-                                ))
+                            .map(
+                              (e) => DropdownMenuItem(
+                                value: e.key,
+                                child: Text(e.value),
+                              ),
+                            )
                             .toList(),
                         onChanged: (v) {
                           if (v != null) setState(() => row.operator = v);
@@ -191,10 +212,12 @@ class _FilterBuilderState extends State<FilterBuilder> {
                           decoration: const InputDecoration(
                             hintText: 'Value',
                             contentPadding: EdgeInsets.symmetric(
-                                horizontal: 8, vertical: 4),
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
                             border: OutlineInputBorder(),
                           ),
-                          style: const TextStyle(fontSize: 12),
+                          style: const TextStyle(fontSize: AppSizes.text12),
                           onFieldSubmitted: (_) => _apply(),
                         ),
                       )
@@ -221,8 +244,10 @@ class _FilterBuilderState extends State<FilterBuilder> {
                   TextButton.icon(
                     onPressed: _addFilter,
                     icon: const Icon(Icons.add, size: 16),
-                    label: Text(tr('add_filter'),
-                        style: const TextStyle(fontSize: 12)),
+                    label: Text(
+                      tr('add_filter'),
+                      style: const TextStyle(fontSize: AppSizes.text12),
+                    ),
                   ),
                   const SizedBox(width: 8),
                   if (_filterRows.isNotEmpty) ...[
@@ -230,16 +255,22 @@ class _FilterBuilderState extends State<FilterBuilder> {
                       onPressed: _apply,
                       style: FilledButton.styleFrom(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 8),
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
                       ),
-                      child: Text(tr('apply'),
-                          style: const TextStyle(fontSize: 12)),
+                      child: Text(
+                        tr('apply'),
+                        style: const TextStyle(fontSize: AppSizes.text12),
+                      ),
                     ),
                     const SizedBox(width: 8),
                     TextButton(
                       onPressed: _clear,
-                      child: Text(tr('clear'),
-                          style: const TextStyle(fontSize: 12)),
+                      child: Text(
+                        tr('clear'),
+                        style: const TextStyle(fontSize: AppSizes.text12),
+                      ),
                     ),
                   ],
                 ],

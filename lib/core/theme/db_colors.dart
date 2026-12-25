@@ -21,14 +21,14 @@ class DbColors {
   }
 
   // Terminal theme colors
-  static const terminalBgDark = Color(0xFF0D0D14);
-  static const terminalBgLight = Color(0xFF1E1E2E);
-  static const terminalText = Color(0xFFCDD6F4);
+  static const terminalBgDark = Color(0xFF101113);
+  static const terminalBgLight = Color(0xFF1E2023);
+  static const terminalText = Color(0xFFECECEC);
   static const terminalPrompt = Color(0xFF89B4FA);
   static const terminalError = Color(0xFFF38BA8);
-  static const terminalDim = Color(0xFF6C7086);
-  static const terminalChipBgDark = Color(0xFF1E1E2E);
-  static const terminalChipBgLight = Color(0xFF2A2A3C);
-  static const terminalChipBorderDark = Color(0xFF313244);
-  static const terminalChipBorderLight = Color(0xFF3A3A4C);
+  static const terminalDim = Color(0xFF9A9DA3);
+  static const terminalChipBgDark = Color(0xFF1E2023);
+  static const terminalChipBgLight = Color(0xFF2A2D31);
+  static const terminalChipBorderDark = Color(0xFF34363B);
+  static const terminalChipBorderLight = Color(0xFF34363B);
 }

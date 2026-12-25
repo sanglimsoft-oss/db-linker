@@ -10,6 +10,7 @@ import 'widgets/filter_builder.dart';
 import 'widgets/data_table_view.dart';
 import 'widgets/schema_drawer.dart';
 import 'rpc_screen.dart';
+import '../../core/theme/app_sizes.dart';
 
 class SupabaseQueryScreen extends ConsumerStatefulWidget {
   final String connectionId;
@@ -332,7 +333,10 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
                   context,
                 ).colorScheme.primaryContainer.withValues(alpha: 0.3),
                 leading: const Icon(Icons.table_chart_outlined, size: 18),
-                title: Text(table, style: const TextStyle(fontSize: 13)),
+                title: Text(
+                  table,
+                  style: const TextStyle(fontSize: AppSizes.text13),
+                ),
                 onTap: () => _selectTable(table),
               );
             },
@@ -528,7 +532,9 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
                           onDeleted: () => _applyFilters([]),
                           visualDensity: VisualDensity.compact,
                           padding: EdgeInsets.zero,
-                          labelStyle: const TextStyle(fontSize: 11),
+                          labelStyle: const TextStyle(
+                            fontSize: AppSizes.text11,
+                          ),
                         ),
                       ],
                     ],
@@ -541,7 +547,7 @@ class _SupabaseQueryScreenState extends ConsumerState<SupabaseQueryScreen> {
                   icon: const Icon(Icons.arrow_downward, size: 14),
                   label: Text(
                     tr('load_more'),
-                    style: const TextStyle(fontSize: 12),
+                    style: const TextStyle(fontSize: AppSizes.text12),
                   ),
                 ),
             ],

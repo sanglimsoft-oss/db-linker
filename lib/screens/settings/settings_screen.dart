@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:sanglimsoft_design/sanglimsoft_design.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../providers/locale_provider.dart';
@@ -84,10 +85,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (_) =>
-                    const ApiSetupScreen(),
-              ),
+              MaterialPageRoute(builder: (_) => const ApiSetupScreen()),
             ),
           ),
 
@@ -103,31 +101,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
 
           ListTile(
-            leading: const Icon(Icons.code),
-            title: const Text('GitHub'),
-            subtitle: const Text('github.com/sanglimsoft-oss'),
-            onTap: () => launchUrl(
-              Uri.parse('https://github.com/sanglimsoft-oss'),
-              mode: LaunchMode.externalApplication,
-            ),
-          ),
-
-          ListTile(
             leading: const Icon(Icons.privacy_tip_outlined),
             title: Text(tr('privacy_policy')),
             onTap: () => launchUrl(
               Uri.parse('https://opensource.sanglimsoft.com/dblinker/privacy'),
               mode: LaunchMode.externalApplication,
             ),
-          ),
-
-          ListTile(
-            leading: const Icon(Icons.article_outlined),
-            title: Text(
-              MaterialLocalizations.of(context).viewLicensesButtonLabel,
-            ),
-            onTap: () =>
-                showLicensePage(context: context, applicationName: 'DB Linker'),
           ),
 
           ListTile(
@@ -145,6 +124,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ref.read(onboardingCompleteProvider.notifier).state = false;
               Navigator.of(context).popUntil((route) => route.isFirst);
             },
+          ),
+          const Divider(),
+          const AboutTiles(
+            appName: 'DB Linker',
+            sourceUrl: 'https://github.com/sanglimsoft-oss/db-linker',
+            organizationUrl: 'https://github.com/sanglimsoft-oss',
+            supportEmail: 'support@sanglimsoft.com',
           ),
         ],
       ),

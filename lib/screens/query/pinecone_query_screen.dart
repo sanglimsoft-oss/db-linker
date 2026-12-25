@@ -7,11 +7,13 @@ import '../../core/l10n/app_strings.dart';
 import '../../core/theme/db_colors.dart';
 import '../../core/utils/debouncer.dart';
 import '../../core/widgets/app_snackbar.dart';
-import '../../core/widgets/error_dialog.dart' show showErrorDialog, ErrorRetryWidget;
+import '../../core/widgets/error_dialog.dart'
+    show showErrorDialog, ErrorRetryWidget;
 import '../../providers/query_provider.dart';
 import '../../providers/api_key_provider.dart';
 import '../../services/pinecone_service.dart';
 import '../../services/embedding_service.dart';
+import '../../core/theme/app_sizes.dart';
 
 class PineconeQueryScreen extends ConsumerStatefulWidget {
   final String connectionId;
@@ -43,8 +45,9 @@ class _PineconeQueryScreenState extends ConsumerState<PineconeQueryScreen> {
 
   Future<void> _loadStats() async {
     try {
-      final service =
-          await ref.read(pineconeServiceProvider(widget.connectionId).future);
+      final service = await ref.read(
+        pineconeServiceProvider(widget.connectionId).future,
+      );
       final stats = await service.describeIndexStats();
       if (mounted) setState(() => _stats = stats);
     } catch (e) {
@@ -55,9 +58,11 @@ class _PineconeQueryScreenState extends ConsumerState<PineconeQueryScreen> {
   Future<void> _search() async {
     final text = _vectorController.text.trim();
     if (text.isEmpty) {
-      setState(() => _error = _textMode
-          ? 'Please enter search text.'
-          : 'Please enter a query vector.');
+      setState(
+        () => _error = _textMode
+            ? 'Please enter search text.'
+            : 'Please enter a query vector.',
+      );
       return;
     }
 
@@ -67,7 +72,10 @@ class _PineconeQueryScreenState extends ConsumerState<PineconeQueryScreen> {
       // Text mode: convert text → embedding via OpenAI
       final embeddingService = ref.read(embeddingServiceProvider);
       if (embeddingService == null) {
-        showErrorDialog(context,'OpenAI API key not set. Go to Settings to add it.');
+        showErrorDialog(
+          context,
+          'OpenAI API key not set. Go to Settings to add it.',
+        );
         return;
       }
 
@@ -105,19 +113,22 @@ class _PineconeQueryScreenState extends ConsumerState<PineconeQueryScreen> {
         }
       } catch (_) {
         try {
-          vector =
-              text.split(',').map((s) => double.parse(s.trim())).toList();
+          vector = text.split(',').map((s) => double.parse(s.trim())).toList();
         } catch (_) {
-          setState(() => _error =
-              'Invalid vector format. Use JSON array [1.0, 2.0, ...] or comma-separated values.');
+          setState(
+            () => _error =
+                'Invalid vector format. Use JSON array [1.0, 2.0, ...] or comma-separated values.',
+          );
           return;
         }
       }
 
       // Validate dimension
       if (_stats?.dimension != null && vector.length != _stats!.dimension) {
-        setState(() => _error =
-            'Vector dimension mismatch: expected ${_stats!.dimension}, got ${vector.length}');
+        setState(
+          () => _error =
+              'Vector dimension mismatch: expected ${_stats!.dimension}, got ${vector.length}',
+        );
         return;
       }
 
@@ -144,8 +155,9 @@ class _PineconeQueryScreenState extends ConsumerState<PineconeQueryScreen> {
     }
 
     try {
-      final service =
-          await ref.read(pineconeServiceProvider(widget.connectionId).future);
+      final service = await ref.read(
+        pineconeServiceProvider(widget.connectionId).future,
+      );
       final result = await service.query(
         vector: vector,
         topK: _topK,
@@ -199,22 +211,21 @@ class _PineconeQueryScreenState extends ConsumerState<PineconeQueryScreen> {
                       children: [
                         Chip(
                           avatar: const Icon(Icons.storage, size: 16),
-                          label:
-                              Text('${_stats!.totalVectorCount} vectors'),
+                          label: Text('${_stats!.totalVectorCount} vectors'),
                           visualDensity: VisualDensity.compact,
                         ),
                         if (_stats!.dimension != null)
                           Chip(
                             avatar: const Icon(Icons.straighten, size: 16),
-                            label:
-                                Text('${_stats!.dimension}D'),
+                            label: Text('${_stats!.dimension}D'),
                             visualDensity: VisualDensity.compact,
                           ),
                         if (_stats!.namespaces.isNotEmpty)
                           Chip(
                             avatar: const Icon(Icons.folder, size: 16),
                             label: Text(
-                                '${_stats!.namespaces.length} namespace(s)'),
+                              '${_stats!.namespaces.length} namespace(s)',
+                            ),
                             visualDensity: VisualDensity.compact,
                           ),
                       ],
@@ -222,53 +233,65 @@ class _PineconeQueryScreenState extends ConsumerState<PineconeQueryScreen> {
                   ),
 
                 // Text / Vector mode toggle
-                Builder(builder: (context) {
-                  final hasEmbedding = ref.watch(embeddingServiceProvider) != null;
-                  final isTextMode = _textMode && hasEmbedding;
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SegmentedButton<bool>(
-                        showSelectedIcon: false,
-                        segments: [
-                          ButtonSegment(
-                            value: true,
-                            label: Text(tr('text_search')),
-                            enabled: hasEmbedding,
-                          ),
-                          const ButtonSegment(
-                            value: false,
-                            label: Text('Vector'),
-                          ),
-                        ],
-                        selected: {isTextMode},
-                        onSelectionChanged: (s) => setState(() => _textMode = s.first),
-                      ),
-                      const SizedBox(height: 12),
-
-                      // Input field (text or vector)
-                      TextFormField(
-                        controller: _vectorController,
-                        decoration: InputDecoration(
-                          labelText: isTextMode ? 'Search Text' : 'Query Vector',
-                          hintText: isTextMode
-                              ? 'e.g., "machine learning basics"'
-                              : '[0.1, 0.2, 0.3, ...] or 0.1, 0.2, 0.3',
-                          prefixIcon: Icon(isTextMode ? Icons.text_fields : Icons.data_array),
-                          helperText: isTextMode
-                              ? 'Text will be converted to vector via OpenAI Embedding'
-                              : _stats?.dimension != null
-                                  ? 'Expected dimension: ${_stats!.dimension}'
-                                  : null,
+                Builder(
+                  builder: (context) {
+                    final hasEmbedding =
+                        ref.watch(embeddingServiceProvider) != null;
+                    final isTextMode = _textMode && hasEmbedding;
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SegmentedButton<bool>(
+                          showSelectedIcon: false,
+                          segments: [
+                            ButtonSegment(
+                              value: true,
+                              label: Text(tr('text_search')),
+                              enabled: hasEmbedding,
+                            ),
+                            const ButtonSegment(
+                              value: false,
+                              label: Text('Vector'),
+                            ),
+                          ],
+                          selected: {isTextMode},
+                          onSelectionChanged: (s) =>
+                              setState(() => _textMode = s.first),
                         ),
-                        maxLines: isTextMode ? 1 : 3,
-                        minLines: 1,
-                        textInputAction: isTextMode ? TextInputAction.search : null,
-                        onFieldSubmitted: isTextMode ? (_) => _search() : null,
-                      ),
-                    ],
-                  );
-                }),
+                        const SizedBox(height: 12),
+
+                        // Input field (text or vector)
+                        TextFormField(
+                          controller: _vectorController,
+                          decoration: InputDecoration(
+                            labelText: isTextMode
+                                ? 'Search Text'
+                                : 'Query Vector',
+                            hintText: isTextMode
+                                ? 'e.g., "machine learning basics"'
+                                : '[0.1, 0.2, 0.3, ...] or 0.1, 0.2, 0.3',
+                            prefixIcon: Icon(
+                              isTextMode ? Icons.text_fields : Icons.data_array,
+                            ),
+                            helperText: isTextMode
+                                ? 'Text will be converted to vector via OpenAI Embedding'
+                                : _stats?.dimension != null
+                                ? 'Expected dimension: ${_stats!.dimension}'
+                                : null,
+                          ),
+                          maxLines: isTextMode ? 1 : 3,
+                          minLines: 1,
+                          textInputAction: isTextMode
+                              ? TextInputAction.search
+                              : null,
+                          onFieldSubmitted: isTextMode
+                              ? (_) => _search()
+                              : null,
+                        ),
+                      ],
+                    );
+                  },
+                ),
                 const SizedBox(height: 12),
 
                 Row(
@@ -286,15 +309,18 @@ class _PineconeQueryScreenState extends ConsumerState<PineconeQueryScreen> {
                               items: [
                                 const DropdownMenuItem<String?>(
                                   value: null,
-                                  child: Text('All namespaces',
-                                      overflow: TextOverflow.ellipsis),
+                                  child: Text(
+                                    'All namespaces',
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
                                 ..._stats!.namespaces.entries.map(
                                   (e) => DropdownMenuItem<String?>(
                                     value: e.key,
                                     child: Text(
-                                        '${e.key} (${e.value})',
-                                        overflow: TextOverflow.ellipsis),
+                                      '${e.key} (${e.value})',
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -307,8 +333,11 @@ class _PineconeQueryScreenState extends ConsumerState<PineconeQueryScreen> {
                                 prefixIcon: Icon(Icons.folder_outlined),
                               ),
                               onChanged: (v) => _debouncer.call(() {
-                                setState(() => _selectedNamespace =
-                                    v.trim().isEmpty ? null : v.trim());
+                                setState(
+                                  () => _selectedNamespace = v.trim().isEmpty
+                                      ? null
+                                      : v.trim(),
+                                );
                               }),
                             ),
                     ),
@@ -318,12 +347,12 @@ class _PineconeQueryScreenState extends ConsumerState<PineconeQueryScreen> {
                       width: 100,
                       child: DropdownButtonFormField<int>(
                         initialValue: _topK,
-                        decoration: const InputDecoration(
-                          labelText: 'Top K',
-                        ),
+                        decoration: const InputDecoration(labelText: 'Top K'),
                         items: [5, 10, 20, 50, 100]
-                            .map((v) => DropdownMenuItem(
-                                value: v, child: Text('$v')))
+                            .map(
+                              (v) =>
+                                  DropdownMenuItem(value: v, child: Text('$v')),
+                            )
                             .toList(),
                         onChanged: (v) {
                           if (v != null) setState(() => _topK = v);
@@ -344,7 +373,10 @@ class _PineconeQueryScreenState extends ConsumerState<PineconeQueryScreen> {
                   ),
                   maxLines: 2,
                   minLines: 1,
-                  style: const TextStyle(fontFamily: 'monospace', fontSize: 13),
+                  style: const TextStyle(
+                    fontFamily: 'monospace',
+                    fontSize: AppSizes.text13,
+                  ),
                 ),
                 const SizedBox(height: 12),
 
@@ -354,8 +386,7 @@ class _PineconeQueryScreenState extends ConsumerState<PineconeQueryScreen> {
                       ? const SizedBox(
                           width: 18,
                           height: 18,
-                          child:
-                              CircularProgressIndicator(strokeWidth: 2),
+                          child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : const Icon(Icons.search),
                   label: Text(tr('search')),
@@ -373,10 +404,7 @@ class _PineconeQueryScreenState extends ConsumerState<PineconeQueryScreen> {
 
   Widget _buildResults() {
     if (_error != null) {
-      return ErrorRetryWidget(
-        message: _error!,
-        onRetry: _search,
-      );
+      return ErrorRetryWidget(message: _error!, onRetry: _search);
     }
 
     if (_result == null) {
@@ -400,25 +428,33 @@ class _PineconeQueryScreenState extends ConsumerState<PineconeQueryScreen> {
             leading: CircleAvatar(
               radius: 16,
               backgroundColor: scoreColor.withValues(alpha: 0.15),
-              child: Text('${index + 1}',
-                  style: TextStyle(fontSize: 12, color: scoreColor)),
+              child: Text(
+                '${index + 1}',
+                style: TextStyle(fontSize: AppSizes.text12, color: scoreColor),
+              ),
             ),
-            title: Text(match.id,
-                style: const TextStyle(
-                    fontSize: 13, fontWeight: FontWeight.w500)),
+            title: Text(
+              match.id,
+              style: const TextStyle(
+                fontSize: AppSizes.text13,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
             subtitle: Row(
               children: [
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 2,
+                  ),
                   decoration: BoxDecoration(
                     color: scoreColor.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(4),
+                    borderRadius: BorderRadius.circular(AppSizes.corner4),
                   ),
                   child: Text(
                     'Score: ${match.score.toStringAsFixed(4)}',
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: AppSizes.text11,
                       fontWeight: FontWeight.w600,
                       color: scoreColor,
                     ),
@@ -426,8 +462,10 @@ class _PineconeQueryScreenState extends ConsumerState<PineconeQueryScreen> {
                 ),
                 if (match.metadata != null) ...[
                   const SizedBox(width: 8),
-                  Text('${match.metadata!.length} fields',
-                      style: const TextStyle(fontSize: 11)),
+                  Text(
+                    '${match.metadata!.length} fields',
+                    style: const TextStyle(fontSize: AppSizes.text11),
+                  ),
                 ],
               ],
             ),
@@ -440,20 +478,22 @@ class _PineconeQueryScreenState extends ConsumerState<PineconeQueryScreen> {
                     children: [
                       Row(
                         children: [
-                          Text('Metadata',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelMedium),
+                          Text(
+                            'Metadata',
+                            style: Theme.of(context).textTheme.labelMedium,
+                          ),
                           const Spacer(),
                           IconButton(
                             icon: const Icon(Icons.copy, size: 16),
                             tooltip: 'Copy metadata',
                             onPressed: () {
-                              Clipboard.setData(ClipboardData(
-                                text:
-                                    const JsonEncoder.withIndent('  ')
-                                        .convert(match.metadata),
-                              ));
+                              Clipboard.setData(
+                                ClipboardData(
+                                  text: const JsonEncoder.withIndent(
+                                    '  ',
+                                  ).convert(match.metadata),
+                                ),
+                              );
                               showAppSnackBar(context, 'Copied to clipboard');
                             },
                           ),
@@ -463,16 +503,19 @@ class _PineconeQueryScreenState extends ConsumerState<PineconeQueryScreen> {
                         width: double.infinity,
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: Theme.of(context)
-                              .colorScheme
-                              .surfaceContainerHighest,
-                          borderRadius: BorderRadius.circular(8),
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.surfaceContainerHighest,
+                          borderRadius: BorderRadius.circular(AppSizes.corner8),
                         ),
                         child: SelectableText(
-                          const JsonEncoder.withIndent('  ')
-                              .convert(match.metadata),
+                          const JsonEncoder.withIndent(
+                            '  ',
+                          ).convert(match.metadata),
                           style: const TextStyle(
-                              fontSize: 12, fontFamily: 'monospace'),
+                            fontSize: AppSizes.text12,
+                            fontFamily: 'monospace',
+                          ),
                         ),
                       ),
                     ],

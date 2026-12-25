@@ -38,9 +38,9 @@ Future<void> main() async {
         // Shell history can hold query values, so encrypt it too.
         await _openEncrypted('shell_history', secureStorage, settingsBox);
         // The AI chat was removed; drop what older versions stored for it.
-      await Hive.deleteBoxFromDisk('chat_history');
-      await secureStorage.deleteApiKey('llm_api_key');
-      await secureStorage.deleteApiKey('anthropic_api_key');
+        await Hive.deleteBoxFromDisk('chat_history');
+        await secureStorage.deleteApiKey('llm_api_key');
+        await secureStorage.deleteApiKey('anthropic_api_key');
         repository = await ConnectionRepository.create(secureStorage);
       } catch (e) {
         // Never delete the saved connections on a read error.

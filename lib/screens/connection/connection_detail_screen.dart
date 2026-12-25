@@ -5,6 +5,7 @@ import '../../core/l10n/app_strings.dart';
 import '../../models/db_connection.dart';
 import '../../providers/connection_provider.dart';
 import '../../providers/query_provider.dart';
+import '../../core/theme/app_sizes.dart';
 
 class ConnectionDetailScreen extends ConsumerStatefulWidget {
   final String connectionId;
@@ -35,12 +36,14 @@ class _ConnectionDetailScreenState
       bool online = false;
       if (apiKey != null) {
         if (connection.dbType == DbType.supabase) {
-          final svc =
-              await ref.read(supabaseServiceProvider(connection.id).future);
+          final svc = await ref.read(
+            supabaseServiceProvider(connection.id).future,
+          );
           online = await svc.ping();
         } else {
-          final svc =
-              await ref.read(pineconeServiceProvider(connection.id).future);
+          final svc = await ref.read(
+            pineconeServiceProvider(connection.id).future,
+          );
           online = await svc.ping();
         }
       }
@@ -56,8 +59,9 @@ class _ConnectionDetailScreenState
   @override
   Widget build(BuildContext context) {
     final connections = ref.watch(connectionsProvider);
-    final connection =
-        connections.where((c) => c.id == widget.connectionId).firstOrNull;
+    final connection = connections
+        .where((c) => c.id == widget.connectionId)
+        .firstOrNull;
 
     if (connection == null) {
       return Scaffold(
@@ -116,12 +120,10 @@ class _ConnectionDetailScreenState
                               _isOnline!
                                   ? tr('connection_online')
                                   : tr('connection_offline'),
-                              style: const TextStyle(fontSize: 11),
+                              style: const TextStyle(fontSize: AppSizes.text11),
                             ),
                             avatar: Icon(
-                              _isOnline!
-                                  ? Icons.circle
-                                  : Icons.circle_outlined,
+                              _isOnline! ? Icons.circle : Icons.circle_outlined,
                               size: 10,
                               color: _isOnline! ? Colors.green : Colors.red,
                             ),
@@ -147,17 +149,18 @@ class _ConnectionDetailScreenState
                           ? const SizedBox(
                               width: 14,
                               height: 14,
-                              child: CircularProgressIndicator(strokeWidth: 2))
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
                           : const Icon(Icons.wifi_tethering, size: 16),
                       label: Text(
-                        _isChecking
-                            ? tr('checking')
-                            : tr('check_connection'),
-                        style: const TextStyle(fontSize: 13),
+                        _isChecking ? tr('checking') : tr('check_connection'),
+                        style: const TextStyle(fontSize: AppSizes.text13),
                       ),
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 8),
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
                         minimumSize: Size.zero,
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
@@ -177,7 +180,9 @@ class _ConnectionDetailScreenState
                 context.push(path);
               },
               icon: Icon(isSupabase ? Icons.table_chart : Icons.search),
-              label: Text(isSupabase ? tr('browse_tables') : tr('vector_search')),
+              label: Text(
+                isSupabase ? tr('browse_tables') : tr('vector_search'),
+              ),
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 16),
               ),
@@ -193,14 +198,15 @@ class _ConnectionDetailScreenState
                 label: Text(tr('shell')),
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
-                  backgroundColor:
-                      Theme.of(context).colorScheme.secondaryContainer,
-                  foregroundColor:
-                      Theme.of(context).colorScheme.onSecondaryContainer,
+                  backgroundColor: Theme.of(
+                    context,
+                  ).colorScheme.secondaryContainer,
+                  foregroundColor: Theme.of(
+                    context,
+                  ).colorScheme.onSecondaryContainer,
                 ),
               ),
             ],
-
           ],
         ),
       ),
@@ -212,13 +218,15 @@ class _ConnectionDetailScreenState
   }
 
   void _confirmDelete(
-      BuildContext context, WidgetRef ref, DbConnection connection) {
+    BuildContext context,
+    WidgetRef ref,
+    DbConnection connection,
+  ) {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(tr('delete_connection')),
-        content:
-            Text(trArgs('delete_confirm', {'name': connection.name})),
+        content: Text(trArgs('delete_confirm', {'name': connection.name})),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
@@ -257,13 +265,12 @@ class _InfoRow extends StatelessWidget {
           child: Text(
             label,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Theme.of(context).colorScheme.outline,
-                ),
+              color: Theme.of(context).colorScheme.outline,
+            ),
           ),
         ),
         Expanded(
-          child:
-              Text(value, style: Theme.of(context).textTheme.bodyMedium),
+          child: Text(value, style: Theme.of(context).textTheme.bodyMedium),
         ),
       ],
     );

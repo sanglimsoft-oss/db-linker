@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../providers/query_provider.dart';
 import '../../services/supabase_query_service.dart';
+import '../../core/theme/app_sizes.dart';
 
 class RpcScreen extends ConsumerStatefulWidget {
   final String connectionId;
@@ -34,8 +35,9 @@ class _RpcScreenState extends ConsumerState<RpcScreen> {
 
   Future<void> _loadFunctions() async {
     try {
-      final service =
-          await ref.read(supabaseServiceProvider(widget.connectionId).future);
+      final service = await ref.read(
+        supabaseServiceProvider(widget.connectionId).future,
+      );
       final functions = await service.listRpcFunctions();
       setState(() {
         _functions = functions;
@@ -78,8 +80,9 @@ class _RpcScreenState extends ConsumerState<RpcScreen> {
     });
 
     try {
-      final service =
-          await ref.read(supabaseServiceProvider(widget.connectionId).future);
+      final service = await ref.read(
+        supabaseServiceProvider(widget.connectionId).future,
+      );
 
       // Build params map
       final params = <String, dynamic>{};
@@ -110,12 +113,12 @@ class _RpcScreenState extends ConsumerState<RpcScreen> {
       'number' => double.tryParse(value) ?? value,
       'boolean' => value.toLowerCase() == 'true',
       'array' || 'object' => () {
-          try {
-            return jsonDecode(value);
-          } catch (_) {
-            return value;
-          }
-        }(),
+        try {
+          return jsonDecode(value);
+        } catch (_) {
+          return value;
+        }
+      }(),
       _ => value,
     };
   }
@@ -135,100 +138,109 @@ class _RpcScreenState extends ConsumerState<RpcScreen> {
       body: _isLoadingFunctions
           ? const Center(child: CircularProgressIndicator())
           : _loadError != null
-              ? Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.error_outline, size: 48),
-                      const SizedBox(height: 8),
-                      Text(_loadError!),
-                      const SizedBox(height: 8),
-                      TextButton(
-                          onPressed: _loadFunctions,
-                          child: Text(tr('retry'))),
-                    ],
+          ? Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.error_outline, size: 48),
+                  const SizedBox(height: 8),
+                  Text(_loadError!),
+                  const SizedBox(height: 8),
+                  TextButton(
+                    onPressed: _loadFunctions,
+                    child: Text(tr('retry')),
                   ),
-                )
-              : _functions!.isEmpty
-                  ? const Center(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.functions, size: 48, color: Colors.grey),
-                          SizedBox(height: 8),
-                          Text('No RPC functions found'),
-                          SizedBox(height: 4),
-                          Text(
-                            'Create Postgres functions in your Supabase project\nto see them here.',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 12, color: Colors.grey),
-                          ),
-                        ],
+                ],
+              ),
+            )
+          : _functions!.isEmpty
+          ? const Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.functions, size: 48, color: Colors.grey),
+                  SizedBox(height: 8),
+                  Text('No RPC functions found'),
+                  SizedBox(height: 4),
+                  Text(
+                    'Create Postgres functions in your Supabase project\nto see them here.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: AppSizes.text12,
+                      color: Colors.grey,
+                    ),
+                  ),
+                ],
+              ),
+            )
+          : Row(
+              children: [
+                // Function list
+                SizedBox(
+                  width: 220,
+                  child: Column(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
+                        width: double.infinity,
+                        color: Theme.of(context)
+                            .colorScheme
+                            .surfaceContainerHighest
+                            .withValues(alpha: 0.3),
+                        child: Text(
+                          'Functions (${_functions!.length})',
+                          style: Theme.of(context).textTheme.labelLarge,
+                        ),
                       ),
-                    )
-                  : Row(
-                      children: [
-                        // Function list
-                        SizedBox(
-                          width: 220,
-                          child: Column(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 12, vertical: 8),
-                                width: double.infinity,
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .surfaceContainerHighest
-                                    .withValues(alpha: 0.3),
-                                child: Text(
-                                    'Functions (${_functions!.length})',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelLarge),
-                              ),
-                              Expanded(
-                                child: ListView.builder(
-                                  itemCount: _functions!.length,
-                                  itemBuilder: (context, index) {
-                                    final func = _functions![index];
-                                    final isSelected =
-                                        func.name == _selectedFunction?.name;
-                                    return ListTile(
-                                      dense: true,
-                                      selected: isSelected,
-                                      selectedTileColor: Theme.of(context)
-                                          .colorScheme
-                                          .primaryContainer
-                                          .withValues(alpha: 0.3),
-                                      leading: const Icon(Icons.functions,
-                                          size: 18),
-                                      title: Text(func.name,
-                                          style:
-                                              const TextStyle(fontSize: 13)),
-                                      subtitle: Text(
-                                        '${func.params.length} param(s)',
-                                        style: const TextStyle(fontSize: 11),
-                                      ),
-                                      onTap: () => _selectFunction(func),
-                                    );
-                                  },
+                      Expanded(
+                        child: ListView.builder(
+                          itemCount: _functions!.length,
+                          itemBuilder: (context, index) {
+                            final func = _functions![index];
+                            final isSelected =
+                                func.name == _selectedFunction?.name;
+                            return ListTile(
+                              dense: true,
+                              selected: isSelected,
+                              selectedTileColor: Theme.of(context)
+                                  .colorScheme
+                                  .primaryContainer
+                                  .withValues(alpha: 0.3),
+                              leading: const Icon(Icons.functions, size: 18),
+                              title: Text(
+                                func.name,
+                                style: const TextStyle(
+                                  fontSize: AppSizes.text13,
                                 ),
                               ),
-                            ],
-                          ),
+                              subtitle: Text(
+                                '${func.params.length} param(s)',
+                                style: const TextStyle(
+                                  fontSize: AppSizes.text11,
+                                ),
+                              ),
+                              onTap: () => _selectFunction(func),
+                            );
+                          },
                         ),
-                        const VerticalDivider(width: 1),
-                        // Function detail
-                        Expanded(
-                          child: _selectedFunction == null
-                              ? const Center(
-                                  child:
-                                      Text('Select a function from the left'))
-                              : _buildFunctionDetail(),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
+                  ),
+                ),
+                const VerticalDivider(width: 1),
+                // Function detail
+                Expanded(
+                  child: _selectedFunction == null
+                      ? const Center(
+                          child: Text('Select a function from the left'),
+                        )
+                      : _buildFunctionDetail(),
+                ),
+              ],
+            ),
     );
   }
 
@@ -243,17 +255,20 @@ class _RpcScreenState extends ConsumerState<RpcScreen> {
           // Function name header
           Row(
             children: [
-              Icon(Icons.functions,
-                  color: Theme.of(context).colorScheme.primary),
+              Icon(
+                Icons.functions,
+                color: Theme.of(context).colorScheme.primary,
+              ),
               const SizedBox(width: 8),
-              Text(func.name,
-                  style: Theme.of(context).textTheme.titleLarge),
+              Text(func.name, style: Theme.of(context).textTheme.titleLarge),
             ],
           ),
           if (func.description != null) ...[
             const SizedBox(height: 4),
-            Text(func.description!,
-                style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              func.description!,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
           ],
           const SizedBox(height: 20),
 
@@ -262,18 +277,18 @@ class _RpcScreenState extends ConsumerState<RpcScreen> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Theme.of(context)
-                    .colorScheme
-                    .surfaceContainerHighest
-                    .withValues(alpha: 0.3),
-                borderRadius: BorderRadius.circular(8),
+                color: Theme.of(
+                  context,
+                ).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+                borderRadius: BorderRadius.circular(AppSizes.corner8),
               ),
-              child: Text(tr('no_params'),
-                  style: const TextStyle(color: Colors.grey)),
+              child: Text(
+                tr('no_params'),
+                style: const TextStyle(color: Colors.grey),
+              ),
             )
           else ...[
-            Text('Parameters',
-                style: Theme.of(context).textTheme.titleSmall),
+            Text('Parameters', style: Theme.of(context).textTheme.titleSmall),
             const SizedBox(height: 8),
             ...func.params.map((param) {
               return Padding(
@@ -282,7 +297,8 @@ class _RpcScreenState extends ConsumerState<RpcScreen> {
                   controller: _paramControllers[param.name],
                   decoration: InputDecoration(
                     labelText: param.name,
-                    helperText: param.displayType +
+                    helperText:
+                        param.displayType +
                         (param.required ? ' (required)' : ' (optional)'),
                     hintText: _hintForType(param.type),
                     prefixIcon: Icon(_iconForType(param.type), size: 18),
@@ -316,24 +332,26 @@ class _RpcScreenState extends ConsumerState<RpcScreen> {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.errorContainer,
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(AppSizes.corner8),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Error',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color:
-                            Theme.of(context).colorScheme.onErrorContainer,
-                      )),
+                  Text(
+                    'Error',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).colorScheme.onErrorContainer,
+                    ),
+                  ),
                   const SizedBox(height: 4),
-                  SelectableText(_execError!,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color:
-                            Theme.of(context).colorScheme.onErrorContainer,
-                      )),
+                  SelectableText(
+                    _execError!,
+                    style: TextStyle(
+                      fontSize: AppSizes.text12,
+                      color: Theme.of(context).colorScheme.onErrorContainer,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -376,16 +394,21 @@ class _RpcScreenState extends ConsumerState<RpcScreen> {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(AppSizes.corner8),
           ),
           child: SelectableText(
             resultText,
-            style: const TextStyle(fontSize: 12, fontFamily: 'monospace'),
+            style: const TextStyle(
+              fontSize: AppSizes.text12,
+              fontFamily: 'monospace',
+            ),
           ),
         ),
 
         // If result is a list, show as table
-        if (_result is List && (_result as List).isNotEmpty && (_result as List).first is Map)
+        if (_result is List &&
+            (_result as List).isNotEmpty &&
+            (_result as List).first is Map)
           Padding(
             padding: const EdgeInsets.only(top: 16),
             child: _buildResultTable(_result as List),
@@ -406,11 +429,17 @@ class _RpcScreenState extends ConsumerState<RpcScreen> {
         dataRowMinHeight: 32,
         dataRowMaxHeight: 56,
         columns: columns
-            .map((c) => DataColumn(
-                  label: Text(c,
-                      style: const TextStyle(
-                          fontWeight: FontWeight.bold, fontSize: 12)),
-                ))
+            .map(
+              (c) => DataColumn(
+                label: Text(
+                  c,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: AppSizes.text12,
+                  ),
+                ),
+              ),
+            )
             .toList(),
         rows: typedRows.map((row) {
           return DataRow(
@@ -424,7 +453,7 @@ class _RpcScreenState extends ConsumerState<RpcScreen> {
                     overflow: TextOverflow.ellipsis,
                     maxLines: 2,
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: AppSizes.text12,
                       color: value == null
                           ? Theme.of(context).colorScheme.outline
                           : null,

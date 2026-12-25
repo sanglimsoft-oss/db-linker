@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:sanglimsoft_design/sanglimsoft_design.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../core/theme/db_colors.dart';
 import '../../models/db_connection.dart';
@@ -12,18 +13,18 @@ import '../../providers/query_provider.dart';
 /// Hive-backed connection group provider.
 final connectionGroupsProvider =
     StateNotifierProvider<ConnectionGroupsNotifier, Map<String, String>>((ref) {
-  final raw = Hive.box('settings')
-      .get('connection_groups', defaultValue: <String, String>{});
-  final map = Map<String, String>.from(raw as Map? ?? {});
-  return ConnectionGroupsNotifier(map);
-});
+      final raw = Hive.box(
+        'settings',
+      ).get('connection_groups', defaultValue: <String, String>{});
+      final map = Map<String, String>.from(raw as Map? ?? {});
+      return ConnectionGroupsNotifier(map);
+    });
 
 class ConnectionGroupsNotifier extends StateNotifier<Map<String, String>> {
   ConnectionGroupsNotifier(super.initial);
 
   void setGroup(String connectionId, String groupName) {
-    final next = Map<String, String>.from(state)
-      ..[connectionId] = groupName;
+    final next = Map<String, String>.from(state)..[connectionId] = groupName;
     Hive.box('settings').put('connection_groups', next);
     state = next;
   }
@@ -36,8 +37,9 @@ class ConnectionGroupsNotifier extends StateNotifier<Map<String, String>> {
 }
 
 /// Per-connection online status provider.
-final connectionStatusProvider =
-    StateProvider.family<bool?, String>((ref, id) => null);
+final connectionStatusProvider = StateProvider.family<bool?, String>(
+  (ref, id) => null,
+);
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -63,22 +65,16 @@ class HomeScreen extends ConsumerWidget {
         return a.compareTo(b);
       });
 
-    // Flatten into a single list (group header or connection) so
-    // ListView.builder can lazily build only the visible rows.
-    final items = <Object>[];
-    for (final groupName in sortedGroups) {
-      if (groupName.isNotEmpty) items.add(groupName);
-      items.addAll(grouped[groupName]!);
-    }
-
     return Scaffold(
       appBar: AppBar(
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Image.asset('assets/images/app_logo.png', height: 28),
-            const SizedBox(width: 8),
-            Text(tr('home_title')),
+            const SizedBox(width: SlGap.s),
+            Flexible(
+              child: Text(tr('home_title'), overflow: TextOverflow.ellipsis),
+            ),
           ],
         ),
         actions: [
@@ -91,63 +87,63 @@ class HomeScreen extends ConsumerWidget {
       ),
       body: connections.isEmpty
           ? Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Image.asset('assets/images/app_logo.png',
-                      width: 130, height: 130),
-                  const SizedBox(height: 12),
-                  Text(
-                    tr('no_connections'),
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.outline,
-                        ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    tr('no_connections_sub'),
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.outline,
-                        ),
-                  ),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.all(SlGap.l),
+                child: Text(
+                  tr('no_connections'),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
               ),
             )
-          : ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: items.length,
-              itemBuilder: (context, index) {
-                final item = items[index];
-                if (item is String) {
-                  return Padding(
-                    padding: const EdgeInsets.only(top: 8, bottom: 4, left: 4),
-                    child: Row(
-                      children: [
-                        Icon(Icons.folder_outlined,
-                            size: 14,
-                            color: Theme.of(context).colorScheme.primary),
-                        const SizedBox(width: 6),
-                        Text(
-                          item,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelMedium
-                              ?.copyWith(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontWeight: FontWeight.bold,
-                              ),
+          : CustomScrollView(
+              slivers: [
+                for (final groupName in sortedGroups) ...[
+                  if (groupName.isNotEmpty)
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(
+                        SlGap.m,
+                        SlGap.m,
+                        SlGap.m,
+                        0,
+                      ),
+                      sliver: SliverToBoxAdapter(
+                        child: Text(
+                          groupName,
+                          style: Theme.of(context).textTheme.titleSmall,
                         ),
-                      ],
+                      ),
                     ),
-                  );
-                }
-                return _ConnectionCard(connection: item as DbConnection);
-              },
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(
+                      SlGap.m,
+                      SlGap.s,
+                      SlGap.m,
+                      0,
+                    ),
+                    sliver: SliverGrid.builder(
+                      gridDelegate: tileGrid(context, captions: true),
+                      itemCount: grouped[groupName]!.length,
+                      itemBuilder: (context, index) {
+                        final connection = grouped[groupName]![index];
+                        return _ConnectionCard(
+                          key: ValueKey(connection.id),
+                          connection: connection,
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ],
             ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => context.push('/connections/add'),
-        icon: const Icon(Icons.add),
-        label: Text(tr('add_connection')),
+      bottomNavigationBar: ActionDock(
+        action: ActionDot(
+          icon: Icons.add,
+          tooltip: tr('add_connection'),
+          onPressed: () => context.push('/connections/add'),
+        ),
+        title: tr('add_connection'),
+        onTap: () => context.push('/connections/add'),
       ),
     );
   }
@@ -155,7 +151,7 @@ class HomeScreen extends ConsumerWidget {
 
 class _ConnectionCard extends ConsumerStatefulWidget {
   final DbConnection connection;
-  const _ConnectionCard({required this.connection});
+  const _ConnectionCard({super.key, required this.connection});
 
   @override
   ConsumerState<_ConnectionCard> createState() => _ConnectionCardState();
@@ -176,25 +172,29 @@ class _ConnectionCardState extends ConsumerState<_ConnectionCard> {
       if (apiKey != null) {
         if (widget.connection.dbType == DbType.supabase) {
           final svc = await ref.read(
-              supabaseServiceProvider(widget.connection.id).future);
+            supabaseServiceProvider(widget.connection.id).future,
+          );
           online = await svc.ping();
         } else {
           final svc = await ref.read(
-              pineconeServiceProvider(widget.connection.id).future);
+            pineconeServiceProvider(widget.connection.id).future,
+          );
           online = await svc.ping();
         }
       }
 
       if (mounted) {
         ref
-            .read(connectionStatusProvider(widget.connection.id).notifier)
-            .state = online;
+                .read(connectionStatusProvider(widget.connection.id).notifier)
+                .state =
+            online;
       }
     } catch (_) {
       if (mounted) {
         ref
-            .read(connectionStatusProvider(widget.connection.id).notifier)
-            .state = false;
+                .read(connectionStatusProvider(widget.connection.id).notifier)
+                .state =
+            false;
       }
     } finally {
       if (mounted) setState(() => _isChecking = false);
@@ -203,9 +203,8 @@ class _ConnectionCardState extends ConsumerState<_ConnectionCard> {
 
   void _showGroupDialog() {
     final ctrl = TextEditingController(
-        text: ref
-            .read(connectionGroupsProvider)[widget.connection.id] ??
-            '');
+      text: ref.read(connectionGroupsProvider)[widget.connection.id] ?? '',
+    );
 
     showDialog(
       context: context,
@@ -220,8 +219,7 @@ class _ConnectionCardState extends ConsumerState<_ConnectionCard> {
           autofocus: true,
         ),
         actions: [
-          if ((ref.read(connectionGroupsProvider)[widget.connection.id] ??
-                  '')
+          if ((ref.read(connectionGroupsProvider)[widget.connection.id] ?? '')
               .isNotEmpty)
             TextButton(
               onPressed: () {
@@ -230,9 +228,10 @@ class _ConnectionCardState extends ConsumerState<_ConnectionCard> {
                     .removeGroup(widget.connection.id);
                 Navigator.pop(ctx);
               },
-              child: Text(tr('remove_from_group'),
-                  style: TextStyle(
-                      color: Theme.of(context).colorScheme.error)),
+              child: Text(
+                tr('remove_from_group'),
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             ),
           TextButton(
             onPressed: () => Navigator.pop(ctx),
@@ -261,86 +260,61 @@ class _ConnectionCardState extends ConsumerState<_ConnectionCard> {
 
   @override
   Widget build(BuildContext context) {
-    final isSupabase =
-        widget.connection.dbType == DbType.supabase;
-    final status =
-        ref.watch(connectionStatusProvider(widget.connection.id));
+    final isSupabase = widget.connection.dbType == DbType.supabase;
+    final status = ref.watch(connectionStatusProvider(widget.connection.id));
 
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        leading: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            CircleAvatar(
-              backgroundColor: isSupabase
-                  ? DbColors.supabase.withValues(alpha: 0.12)
-                  : DbColors.pinecone.withValues(alpha: 0.12),
-              child: Icon(
-                isSupabase ? Icons.cloud : Icons.hub,
-                color: isSupabase ? DbColors.supabase : DbColors.pinecone,
-                size: 22,
-              ),
+    final type = isSupabase ? 'Supabase' : 'Pinecone';
+    final icon = isSupabase ? Icons.cloud : Icons.hub;
+
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        SlTile(
+          icon: icon,
+          label: widget.connection.name,
+          caption: '$type · ${widget.connection.hostUrl}',
+          onTap: () => context.push('/connections/${widget.connection.id}'),
+          onLongPress: _showGroupDialog,
+        ),
+        // Drawn over the tile's own icon to keep the database type color.
+        PositionedDirectional(
+          start: 12,
+          top: 12,
+          child: IgnorePointer(
+            child: Icon(
+              icon,
+              size: 22,
+              color: isSupabase ? DbColors.supabase : DbColors.pinecone,
             ),
-            // Status dot
-            if (status != null)
-              Positioned(
-                right: -2,
-                bottom: -2,
-                child: Container(
-                  width: 10,
-                  height: 10,
-                  decoration: BoxDecoration(
-                    color: status ? Colors.green : Colors.red,
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: Theme.of(context).colorScheme.surface,
-                      width: 1.5,
-                    ),
+          ),
+        ),
+        PositionedDirectional(
+          end: 0,
+          top: 0,
+          child: _isChecking
+              ? const Padding(
+                  padding: EdgeInsets.all(SlGap.m),
+                  child: SizedBox.square(
+                    dimension: SlGap.m,
+                    child: CircularProgressIndicator(strokeWidth: 2),
                   ),
+                )
+              : IconButton(
+                  // Green or red after a check, as the last known state.
+                  icon: Icon(
+                    Icons.wifi_tethering,
+                    size: 18,
+                    color: switch (status) {
+                      true => Colors.green,
+                      false => Colors.red,
+                      null => null,
+                    },
+                  ),
+                  tooltip: tr('check_connection'),
+                  onPressed: _pingConnection,
                 ),
-              ),
-          ],
         ),
-        title: Text(widget.connection.name),
-        subtitle: Text(
-          widget.connection.hostUrl,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (_isChecking)
-              const SizedBox(
-                  width: 16,
-                  height: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2))
-            else
-              IconButton(
-                icon: const Icon(Icons.wifi_tethering, size: 18),
-                tooltip: tr('check_connection'),
-                onPressed: _pingConnection,
-                padding: EdgeInsets.zero,
-                constraints:
-                    const BoxConstraints(minWidth: 32, minHeight: 32),
-              ),
-            Chip(
-              label: Text(
-                isSupabase ? 'Supabase' : 'Pinecone',
-                style: const TextStyle(fontSize: 11),
-              ),
-              padding: EdgeInsets.zero,
-              visualDensity: VisualDensity.compact,
-            ),
-          ],
-        ),
-        onTap: () => context.push('/connections/${widget.connection.id}'),
-        onLongPress: _showGroupDialog,
-      ),
+      ],
     );
   }
 }

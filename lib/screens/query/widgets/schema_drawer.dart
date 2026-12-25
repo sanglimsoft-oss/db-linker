@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../services/supabase_query_service.dart';
+import '../../../core/theme/app_sizes.dart';
 
 class SchemaDrawer extends StatelessWidget {
   final String tableName;
@@ -27,8 +28,10 @@ class SchemaDrawer extends StatelessWidget {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.3),
-                borderRadius: BorderRadius.circular(2),
+                color: Theme.of(
+                  context,
+                ).colorScheme.outline.withValues(alpha: 0.3),
+                borderRadius: BorderRadius.circular(AppSizes.corner2),
               ),
             ),
             // Title
@@ -38,11 +41,15 @@ class SchemaDrawer extends StatelessWidget {
                 children: [
                   const Icon(Icons.schema_outlined, size: 20),
                   const SizedBox(width: 8),
-                  Text('$tableName schema',
-                      style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    '$tableName schema',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   const Spacer(),
-                  Text('${columns.length} columns',
-                      style: Theme.of(context).textTheme.bodySmall),
+                  Text(
+                    '${columns.length} columns',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
                 ],
               ),
             ),
@@ -66,31 +73,39 @@ class SchemaDrawer extends StatelessWidget {
                     ),
                     title: Row(
                       children: [
-                        Text(col.name,
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: col.isPrimaryKey
-                                  ? FontWeight.bold
-                                  : FontWeight.normal,
-                            )),
+                        Text(
+                          col.name,
+                          style: TextStyle(
+                            fontSize: AppSizes.text13,
+                            fontWeight: col.isPrimaryKey
+                                ? FontWeight.bold
+                                : FontWeight.normal,
+                          ),
+                        ),
                         if (col.isPrimaryKey) ...[
                           const SizedBox(width: 6),
                           Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 4, vertical: 1),
-                            decoration: BoxDecoration(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .primaryContainer,
-                              borderRadius: BorderRadius.circular(4),
+                              horizontal: 4,
+                              vertical: 1,
                             ),
-                            child: Text('PK',
-                                style: TextStyle(
-                                  fontSize: 9,
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onPrimaryContainer,
-                                )),
+                            decoration: BoxDecoration(
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.primaryContainer,
+                              borderRadius: BorderRadius.circular(
+                                AppSizes.corner4,
+                              ),
+                            ),
+                            child: Text(
+                              'PK',
+                              style: TextStyle(
+                                fontSize: AppSizes.text9,
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onPrimaryContainer,
+                              ),
+                            ),
                           ),
                         ],
                       ],
@@ -98,7 +113,7 @@ class SchemaDrawer extends StatelessWidget {
                     subtitle: Text(
                       col.displayType,
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: AppSizes.text11,
                         color: Theme.of(context).colorScheme.outline,
                         fontFamily: 'monospace',
                       ),

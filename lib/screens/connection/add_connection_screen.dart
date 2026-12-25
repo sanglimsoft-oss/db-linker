@@ -7,6 +7,7 @@ import '../../core/l10n/app_strings.dart';
 import '../../models/db_connection.dart';
 import '../../providers/connection_provider.dart';
 import '../../providers/locale_provider.dart';
+import '../../core/theme/app_sizes.dart';
 
 class AddConnectionScreen extends ConsumerStatefulWidget {
   final String? editConnectionId;
@@ -302,7 +303,7 @@ class _AddConnectionScreenState extends ConsumerState<AddConnectionScreen> {
                           : Theme.of(
                               context,
                             ).colorScheme.errorContainer.withValues(alpha: 0.4),
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(AppSizes.corner8),
                       border: Border.all(
                         color: _testSuccess == true
                             ? const Color(0xFF16A34A).withValues(alpha: 0.3)

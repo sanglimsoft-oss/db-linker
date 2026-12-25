@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../l10n/app_strings.dart';
+import '../theme/app_sizes.dart';
 
 /// Displays a simple bar chart for a numeric column in table data.
 class ChartView extends StatefulWidget {
@@ -41,10 +42,9 @@ class _ChartViewState extends State<ChartView> {
       return Center(
         child: Text(
           tr('chart_no_numeric'),
-          style: Theme.of(context)
-              .textTheme
-              .bodyMedium
-              ?.copyWith(color: Theme.of(context).colorScheme.outline),
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            color: Theme.of(context).colorScheme.outline,
+          ),
         ),
       );
     }
@@ -61,8 +61,10 @@ class _ChartViewState extends State<ChartView> {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
           child: Row(
             children: [
-              Text('${tr('column')}: ',
-                  style: Theme.of(context).textTheme.labelMedium),
+              Text(
+                '${tr('column')}: ',
+                style: Theme.of(context).textTheme.labelMedium,
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: SingleChildScrollView(
@@ -73,9 +75,13 @@ class _ChartViewState extends State<ChartView> {
                       return Padding(
                         padding: const EdgeInsets.only(right: 6),
                         child: ChoiceChip(
-                          label: Text(col, style: const TextStyle(fontSize: 12)),
+                          label: Text(
+                            col,
+                            style: const TextStyle(fontSize: AppSizes.text12),
+                          ),
                           selected: isSelected,
-                          onSelected: (_) => setState(() => _selectedColumn = col),
+                          onSelected: (_) =>
+                              setState(() => _selectedColumn = col),
                           visualDensity: VisualDensity.compact,
                         ),
                       );
@@ -110,10 +116,9 @@ class _StatsRow extends StatelessWidget {
     final min = values.reduce((a, b) => a < b ? a : b);
     final max = values.reduce((a, b) => a > b ? a : b);
     final avg = values.reduce((a, b) => a + b) / values.length;
-    final style = Theme.of(context)
-        .textTheme
-        .bodySmall
-        ?.copyWith(color: Theme.of(context).colorScheme.outline);
+    final style = Theme.of(context).textTheme.bodySmall?.copyWith(
+      color: Theme.of(context).colorScheme.outline,
+    );
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
@@ -146,11 +151,12 @@ class _Stat extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(value,
-            style: Theme.of(context)
-                .textTheme
-                .titleSmall
-                ?.copyWith(fontWeight: FontWeight.bold)),
+        Text(
+          value,
+          style: Theme.of(
+            context,
+          ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+        ),
         Text(label, style: style),
       ],
     );
@@ -166,11 +172,15 @@ class _BarChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = Theme.of(context).colorScheme.primary;
-    final gridColor =
-        Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.3);
+    final gridColor = Theme.of(
+      context,
+    ).colorScheme.outlineVariant.withValues(alpha: 0.3);
 
     // Build histogram buckets (max 20 bars)
-    final buckets = _buildHistogram(values, bucketCount: min(values.length, 20));
+    final buckets = _buildHistogram(
+      values,
+      bucketCount: min(values.length, 20),
+    );
     if (buckets.isEmpty) return const SizedBox.shrink();
 
     return CustomPaint(
@@ -184,7 +194,10 @@ class _BarChart extends StatelessWidget {
     );
   }
 
-  List<_Bucket> _buildHistogram(List<double> values, {required int bucketCount}) {
+  List<_Bucket> _buildHistogram(
+    List<double> values, {
+    required int bucketCount,
+  }) {
     if (values.isEmpty || bucketCount <= 0) return [];
     final minVal = values.reduce((a, b) => a < b ? a : b);
     final maxVal = values.reduce((a, b) => a > b ? a : b);
@@ -202,10 +215,7 @@ class _BarChart extends StatelessWidget {
 
     return List.generate(
       bucketCount,
-      (i) => _Bucket(
-        label: _fmt(minVal + i * step),
-        count: counts[i],
-      ),
+      (i) => _Bucket(label: _fmt(minVal + i * step), count: counts[i]),
     );
   }
 
@@ -275,13 +285,16 @@ class _BarChartPainter extends CustomPainter {
       final count = (maxCount * i / 4).round();
       labelPainter.text = TextSpan(
         text: count.toString(),
-        style: TextStyle(fontSize: 9, color: labelColor),
+        style: TextStyle(fontSize: AppSizes.text9, color: labelColor),
       );
       labelPainter.layout();
       labelPainter.paint(
-          canvas,
-          Offset(paddingLeft - labelPainter.width - 4,
-              y - labelPainter.height / 2));
+        canvas,
+        Offset(
+          paddingLeft - labelPainter.width - 4,
+          y - labelPainter.height / 2,
+        ),
+      );
     }
 
     // Draw bars
@@ -296,28 +309,26 @@ class _BarChartPainter extends CustomPainter {
       canvas.drawRRect(
         RRect.fromRectAndCorners(
           Rect.fromLTRB(left, top, right, bottom),
-          topLeft: const Radius.circular(3),
-          topRight: const Radius.circular(3),
+          topLeft: const Radius.circular(AppSizes.corner3),
+          topRight: const Radius.circular(AppSizes.corner3),
         ),
         barPaint,
       );
 
       // X-axis label (show every Nth label to avoid overlap)
-      final showLabel = buckets.length <= 8 ||
+      final showLabel =
+          buckets.length <= 8 ||
           i % (buckets.length ~/ 6 + 1) == 0 ||
           i == buckets.length - 1;
       if (showLabel) {
         labelPainter.text = TextSpan(
           text: bucket.label,
-          style: TextStyle(fontSize: 9, color: labelColor),
+          style: TextStyle(fontSize: AppSizes.text9, color: labelColor),
         );
         labelPainter.layout(maxWidth: barWidth * 1.5);
         labelPainter.paint(
           canvas,
-          Offset(
-            left + (barWidth * 0.8 - labelPainter.width) / 2,
-            bottom + 4,
-          ),
+          Offset(left + (barWidth * 0.8 - labelPainter.width) / 2, bottom + 4),
         );
       }
     }
