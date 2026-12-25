@@ -15,6 +15,10 @@
 DB Linker is an open-source app by SanglimSoft for iOS and Android. It connects directly from your device to
 **Supabase** projects and **Pinecone** indexes. No backend server of ours, no login, no data collection.
 
+| Connections | Connection | Shell |
+|---|---|---|
+| <img src="docs/home.png" width="240" alt="List of saved connections"> | <img src="docs/detail.png" width="240" alt="Actions for one Supabase connection"> | <img src="docs/shell.png" width="240" alt="psql-style shell showing connection info"> |
+
 ## Features
 
 - **Connections**: Supabase (project URL + anon key) or Pinecone (index host + API key), with folders and a
